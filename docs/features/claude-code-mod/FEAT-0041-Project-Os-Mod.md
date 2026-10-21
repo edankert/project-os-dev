@@ -25,10 +25,10 @@ release: ""
 acceptance_exception: ""
 acceptance: "[[TST-0047-A-Claude-Session-Shows-The-Project-Line-And-Names-A-Wrong-Model-And-A-Shell-Edit]]"
 design: ""
-reviewed_by: ["model:claude-opus-5-5 (independent-reviewer, round 1, A)", "model:claude-opus-5-5 (independent-reviewer, round 1, B)"]
+reviewed_by: ["model:claude-opus-5-5 (independent-reviewer, round 1, A)", "model:claude-opus-5-5 (independent-reviewer, round 1, B)", "model:claude-opus-5-5 (independent-reviewer, round 2)"]
 review_date: 2026-10-21
 review_verdict: changes-requested
-review_round: 1
+review_round: 2
 related:
   - "[[ISS-0106-Project-Os-As-A-Plugin]]"
   - "[[REFERENCE-PROJECT-LINE-CONTRACT]]"
@@ -67,6 +67,8 @@ Written 2026-10-21, after round 1 of the review found the note had none. Each re
 | S4 | The line's facts, read in the background | holds; refuted for "stays current" | Both: the parsers match the scripts' output. B: replacing `if (after.docs !== before.docs) refresh($)` with nothing left 16 of 16 passing, and a change made between turns is never picked up. |
 | S5 | Another plugin's segment is joined | holds (tests) | Both. |
 | T | TST-0047 guards the behaviour | not checked: never walked | Both. Its step 4 edits a tracked file, so it would not catch the untracked gap. |
+
+**Round 2, 2026-10-21: changes-requested, for the walk alone.** One `independent-reviewer` session checked project-os ca2a22d and 195f398 from a round-2 packet. **Fixed:** the criteria (0); the untracked-file gap (S2), shown by deleting the `git hash-object` line, which fails exactly the three untracked cases in `test-plugin-fingerprint.sh`, a test CI runs; and the line staying current (S4), where each of the two re-reads, removed, now fails a test. **Not fixed: T**, because TST-0047 has not been walked. S1b (every repo) stays unchecked until the fleet syncs.
 
 **Other observations, and what was done:**
 
