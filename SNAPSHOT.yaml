@@ -39,7 +39,7 @@ counters:
   REL: 0
   REQ: 37
   RISK: 6
-  TASK: 208
+  TASK: 210
   TST: 47
   WF: 3
 
@@ -163,7 +163,7 @@ items:
       owner: user:edwin
       phase: ""
       requirements: []
-      tasks: [TASK-0198, TASK-0199, TASK-0200, TASK-0201, TASK-0202, TASK-0203, TASK-0204]
+      tasks: [TASK-0198, TASK-0199, TASK-0200, TASK-0201, TASK-0202, TASK-0203, TASK-0204, TASK-0209]
       tests: [TST-0047]
       related: [ISS-0106, RISK-0006, REFERENCE-PROJECT-LINE-CONTRACT]
       note: "STARTED 2026-10-14 on Edwin's decision in project-os-cockpit ('Build FEAT-0041 too'): the project-os mod and its line are built upstream first, then cockpit FEAT-0157, then both are tested. No phase: one feature and one issue (CLAUDE.md phase rule). Loading is ISS-0106 option (a), in scope as TASK-0199. The cockpit adds its facts to the line through the render chain, never through project-os (REFERENCE-PROJECT-LINE-CONTRACT)."
@@ -221,7 +221,7 @@ items:
       status: done
       owner: user:edwin
       phase: "[[PHASE-0007]]"
-      tasks: [TASK-0126, TASK-0127, TASK-0128, TASK-0129, TASK-0130, TASK-0131, TASK-0145, TASK-0146]
+      tasks: [TASK-0126, TASK-0127, TASK-0128, TASK-0129, TASK-0130, TASK-0131, TASK-0145, TASK-0146, TASK-0210]
       related: [ADR-0047]
     FEAT-0033:
       file: docs/features/walk-preparation/FEAT-0033-A-Walk-Keeps-Required-Preparation.md
@@ -2550,8 +2550,8 @@ metrics:
     features_done: 37
     phases_total: 11
     phases_done: 8
-    tasks_total: 208
-    tasks_done: 200
+    tasks_total: 210
+    tasks_done: 202
     tests_total: 37
     tests_passing: 0
     tests_failing: 0

@@ -26,7 +26,7 @@ related: ["[[REFERENCE-PROJECT-LINE-CONTRACT]]", "[[RISK-0006-The-Project-Os-Mod
 After its next template sync, every project-os repo shows one line above the Claude Code prompt, for example `FEAT-0157 doing · PHASE-046 · 0 validator errors · 11 review-stale · route: implement here`. The line is drawn by a small plugin that project-os now ships, and the model never reads it, so it costs no tokens. The same plugin does two more things:
 
 - **A session on a model other than the pin is named.** A warning row sits above the line, and the same sentence goes into the model's context.
-- **A file changed through the shell counts as a write at close-out.** Before, only the Edit, Write and NotebookEdit tools reminded the close-out check.
+- **A file changed through the shell counts as a write at close-out.** Before, only the Edit, Write and NotebookEdit tools reminded the close-out check. Since 2026-10-21 (TASK-0209, after FEAT-0041's review) this covers a second change to an untracked file too, and a turn that ran no tool leaves no reminder, so a file someone else changed while Claude only answered does not block it.
 
 Nobody installs anything. The sync copies the plugin and the generator registers it in the repo's own `.claude/settings.json`.
 

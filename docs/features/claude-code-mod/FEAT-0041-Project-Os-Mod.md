@@ -7,7 +7,7 @@ status: doing
 phase: ""
 owner: user:edwin
 created: 2026-10-14
-updated: 2026-10-14
+updated: 2026-10-21
 source: ["project-os-cockpit, 2026-10-08: Edwin asked for a review of Claude Code mods for project-os and the cockpit; the plan, cockpit PHASE-046, recorded two follow-ups for project-os and filed neither", "project-os-dev, 2026-10-14: Edwin asked which parts belong in project-os and which in the cockpit, then: 'yes, file them and update FEAT-0157'", "project-os-cockpit, 2026-10-14, Edwin choosing how to finish PHASE-046: 'Build FEAT-0041 too' (build project-os's mod and its line upstream first, then FEAT-0157, then test); he rejected building only the cockpit parts now, and the cockpit drawing its own temporary line"]
 goal: "A Claude Code session in any project-os repo loads a small project-os mod that shows where the project stands on one line above the prompt, notices files changed from the shell, and warns when the session runs on a model other than the pinned one, in every repo and not only in cockpit terminals."
 requirements: []
@@ -19,15 +19,16 @@ tasks:
   - "[[TASK-0202-The-Project-Line-Above-The-Prompt]]"
   - "[[TASK-0203-The-Mod-Is-Pinned-Tested-In-CI-And-Synced-To-The-Cockpit]]"
   - "[[TASK-0204-The-Committed-State-Check-Copies-The-Repo-Under-Its-Own-Folder-Name]]"
+  - "[[TASK-0209-FEAT-0041-Review-Round-1-Fixes]]"
 issues: ["[[ISS-0106-Project-Os-As-A-Plugin]]"]
 release: ""
 acceptance_exception: ""
 acceptance: "[[TST-0047-A-Claude-Session-Shows-The-Project-Line-And-Names-A-Wrong-Model-And-A-Shell-Edit]]"
 design: ""
-reviewed_by: ""
-review_date: ""
-review_verdict: ""
-review_round: ""
+reviewed_by: ["model:claude-opus-5-5 (independent-reviewer, round 1, A)", "model:claude-opus-5-5 (independent-reviewer, round 1, B)"]
+review_date: 2026-10-21
+review_verdict: changes-requested
+review_round: 1
 related:
   - "[[ISS-0106-Project-Os-As-A-Plugin]]"
   - "[[REFERENCE-PROJECT-LINE-CONTRACT]]"
@@ -41,6 +42,42 @@ related:
 # A project-os mod draws the project line, catches shell edits, and names a wrong model
 
 **Started 2026-10-14.** Edwin chose to finish cockpit PHASE-046 by building this feature first, upstream, then cockpit [[project-os-cockpit#FEAT-0157-The-Project-State-Sits-Above-The-Claude-Prompt|FEAT-0157]], then testing both. The delivery plan is `plan/PLAN.md`; the acceptance check is [[TST-0047-A-Claude-Session-Shows-The-Project-Line-And-Names-A-Wrong-Model-And-A-Shell-Edit|TST-0047]].
+
+## Acceptance Criteria
+
+Written 2026-10-21, after round 1 of the review found the note had none. Each restates a Scope item of the first version.
+
+1. After a template sync, a repo's Claude Code sessions load the project-os plugin from the repo folder, with nothing installed per machine. The registration in `.claude/settings.json` uses a marketplace name unique to the project, and a repo that turned the plugin off stays off.
+2. When a main-loop turn that ran a tool leaves any file changed, added, or changed again, tracked or untracked, the HC-006 marker is written before the close-out check runs, as after an Edit-tool write. A turn that ran no tool leaves none.
+3. A session whose model does not honour the repo's pin shows a warning row above the prompt, and the model's context carries the same sentence. A family pin (`opus`) is honoured by any model of that family; a session on the pinned model, or in a repo with no pin, shows nothing.
+4. One line above the prompt shows the focus item with its status and phase, the validator's error count, the REVIEW-STALE count and the route. Each is read by the repo's own scripts in the background, never while drawing; one that could not be read is left out, never shown as zero. The line follows the notes: a change to `SNAPSHOT.yaml` or `docs/`, during a turn or between turns, shows by the end of the next turn at the latest.
+5. Another plugin's `segment:*` nodes are joined to the end of the line, and the line is cut from the right in a narrow terminal.
+
+## Review
+
+**Round 1, 2026-10-21: changes-requested.** Two `independent-reviewer` sessions (A and B) worked from the same packet in clean contexts. Both are the same model as the author (`claude-opus-5-5`); independence here is the clean context (ADR-0013). The packet was made with `--range 30e2486..d813929` in the template, because the template's commit subjects name the task as "project-os-dev TASK-0199" and the script did not find them.
+
+| # | Claim | Combined verdict | Evidence |
+|---|---|---|---|
+| 0 | The feature's acceptance criteria | refuted: none existed | Both. Written above, 2026-10-21. |
+| S1 | The sync places the plugin and registers it | holds | Both: the manifest makes `tools/adapters/` template-owned and `register_plugin` writes the registration. B: three mutations of the generator failed 2, 7 and 4 tests. B saw the plugin load in a live `claude -p` in project-os-cockpit. A: `setdefault` → assignment failed 2 tests. |
+| S1b | It reaches every repo | not checked | Both: 4 of 13 repos carry it today. The rest get it at their next template sync. |
+| S2 | A file changed from the shell counts as a write | refuted in part | Both: a second change to a file that was already untracked is missed (`git status` still shows `?? path`, and `git diff HEAD` leaves untracked files out). B showed it with a new file in an untracked folder: `before=3785544511 17 after=3785544511 17`. A: removing both `git diff` clauses left all 16 tests passing, because the tests fake git's output. |
+| S3 | A wrong model is named, on the line and in context | holds | B, live: `claude -p --model haiku` in the cockpit quoted "This session runs claude-haiku-5-5; this repo pins opus …". |
+| S4 | The line's facts, read in the background | holds; refuted for "stays current" | Both: the parsers match the scripts' output. B: replacing `if (after.docs !== before.docs) refresh($)` with nothing left 16 of 16 passing, and a change made between turns is never picked up. |
+| S5 | Another plugin's segment is joined | holds (tests) | Both. |
+| T | TST-0047 guards the behaviour | not checked: never walked | Both. Its step 4 edits a tracked file, so it would not catch the untracked gap. |
+
+**Other observations, and what was done:**
+
+- The marker counts changes another session or the person made during the turn, so a turn that only answered a question can be blocked (A): **narrowed**, the marker is written only when the turn ran a tool. A turn that ran a tool while someone else edited still counts; that is recorded in the criterion's wording above.
+- `modelKey` keeps a parenthesised suffix such as "(1M context)" (A): **fixed**.
+- A pin of `default` or `opusplan` would warn on every session (A): **fixed**, `default` is honoured by any model and `opusplan` by Opus or Sonnet.
+- From 2026-11-18 a REVIEW-STALE line is an `ERROR` and would count twice (A): **fixed**, the error count leaves REVIEW-STALE lines out.
+- The header said nothing here "ever blocks or slows a turn", but the Stop hook waits for one fingerprint (B): **reworded** to say so.
+- ADAPTER.md says Claude Code writes `plugin/.claude-plugin/types/` each time it loads the plugin, and none was found after a load (B); `claude plugin list` does not show the plugin (B): **ADAPTER.md corrected** to say when the folder appears and how to see that the plugin loaded.
+
+The fixes are [[TASK-0209-FEAT-0041-Review-Round-1-Fixes|TASK-0209]]; the packet script's gap is [[TASK-0210-The-Review-Packet-Reads-A-Block-List-Of-Tasks|TASK-0210]].
 
 ## Goal
 
@@ -86,6 +123,15 @@ A Claude Code session in any project-os repo loads a small mod that project-os s
 - **Open question 3 (Codex parity)** is deferred to "Later". The first version is Claude Code only, like HC-010's budget.
 - **Open question 4 (do the line and the commands stay here?)** The line is in the first version, because cockpit FEAT-0157 needs it. The `/pos-*` commands stay under "Later".
 - **The cockpit's facts arrive through the drawing, not through a call from the mod** ([[REFERENCE-PROJECT-LINE-CONTRACT]]). The cockpit coordinator asked for this on 2026-10-14 so project-os stays free of cockpit knowledge.
+
+## Verification
+
+Full run on 2026-10-21, project-os template 8bac993, where the code lives:
+
+- Every `tools/scripts/test-*.sh`: 34 of 34 pass, `test-plugin-registration.sh` (10 cases) among them.
+- `claude plugin validate` and `claude plugin test tools/adapters/claude-code/plugin` (Claude Code 2.1.303): validation passed with warnings; 16 pass, 0 fail.
+- Template CI on 8bac993 green, including the step that validates and tests the plugin on Claude Code 2.1.300. It is the first run to reach that step: ISS-0107 had stopped every earlier one before it.
+- project-os-dev CI on 158d697 green (44 test commands).
 
 ## Links
 
