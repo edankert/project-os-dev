@@ -33,21 +33,22 @@ counters:
   ADR: 50
   CHG:
     last_date: 20260916
-  FEAT: 41
+  FEAT: 42
   ISS: 110
   PHASE: 10
   REL: 0
-  REQ: 37
-  RISK: 6
-  TASK: 210
-  TST: 47
+  REQ: 39
+  RISK: 8
+  TASK: 216
+  TST: 51
   WF: 3
 
 focus:
   task: ""
-  feature: "FEAT-0041"
+  feature: "FEAT-0042"
   phase: ""
   issue: ""
+  # 2026-10-22: FEAT-0042 is the focus: test runs that can be watched while they run, and a failed CI run named at session start (Edwin: build it in one go). FEAT-0041 waits for Edwin's TST-0047 walk.
   # 2026-10-21: TASK-0205 (ISS-0108) and TASK-0206 (ISS-0109) are done in project-os a76657d, for your-trainer TASK-1127: a command per platform, hand steps, the budget line, the ride script and its import. Not synced anywhere yet; both issues stay open for what is left (CHG-20261021).
   # 2026-10-14: FEAT-0041 is built: TASK-0198 to TASK-0203 done, in project-os 96cfc97, 1e09218 and 5307fd6, synced here and into project-os-cockpit (032a6f8). It waits for Edwin's TST-0047 walk, after cockpit FEAT-0157 is built (Edwin: implement the rest of PHASE-046 first, then test), and then its independent review. Not pushed.
   note: "2026-09-27: PHASE-0010 carries out the release test redesign Edwin approved (ADR-0050). TASK-0187, the rename, is done in the project-os template (not pushed, not synced anywhere). Stage 2 is done: TASK-0188 (Expect lines marked per platform), TASK-0189 (procedure groups with a start line) and TASK-0191 (what changed per section and platform), in the template, not pushed. Stage 3 is done: TASK-0190 (the section page and its JSON, TESTING.md rule 10) and TASK-0194 (the procedure skill). Stage 4 is done: TASK-0192 (the length check, a warning) and TASK-0193 (the release-test-prep skill). Stage 5 is done: the template is synced to project-os-cockpit and your-trainer, each with its own renames (cockpit TASK-0639, your-trainer TASK-0979), and the cockpit's release test page is built (stage 6, FEAT-0155). TASK-0195 stays doing for the Equipment pilot (stage 7, your-trainer TASK-0975). The section word budget waits for the pilot (REQ-0036). PHASE-0009 stays active for its one waiting exit criterion. Open elsewhere: the cockpit's SNAPSHOT.yaml declares items.releases twice."
@@ -157,6 +158,16 @@ items:
       goal: "Forward home for work that is wanted but unscheduled: deferred items descoped from a parent, and tracked-but-unplanned issues that belong to no active phase"
 
   features:
+    FEAT-0042:
+      file: docs/features/test-progress/FEAT-0042-Test-Runs-And-CI-Results-Can-Be-Seen.md
+      status: doing
+      owner: user:edwin
+      phase: ""
+      requirements: [REQ-0038, REQ-0039]
+      tasks: [TASK-0211, TASK-0212, TASK-0213, TASK-0214, TASK-0215, TASK-0216]
+      tests: [TST-0048, TST-0049, TST-0050, TST-0051]
+      related: [ADR-0025, RISK-0007, RISK-0008, FEAT-0041]
+      note: "STARTED 2026-10-22 on Edwin's request after your-trainer's long pre-push runs and the Gradle processes a timeout left running. Built in one go (Edwin). No phase: one feature (CLAUDE.md phase rule). The Tests page is built in project-os-cockpit and released into the template's tools/cockpit/ (cockpit REQ-0017)."
     FEAT-0041:
       file: docs/features/claude-code-mod/FEAT-0041-Project-Os-Mod.md
       status: doing
@@ -436,6 +447,30 @@ items:
   # Pruned: FEAT-0001 through FEAT-0006 (all done, PHASE-0001). Notes preserved under docs/features/.
 
   tasks:
+    TASK-0211:
+      file: docs/features/test-progress/plan/tasks/TASK-0211-The-Runner-Writes-A-Progress-File-And-One-Log-Per-Command.md
+      status: backlog
+      parent: FEAT-0042
+    TASK-0212:
+      file: docs/features/test-progress/plan/tasks/TASK-0212-A-Timed-Out-Command-Leaves-No-Process-And-The-Runners-Lines-Arrive-As-Printed.md
+      status: backlog
+      parent: FEAT-0042
+    TASK-0213:
+      file: docs/features/test-progress/plan/tasks/TASK-0213-A-Terminal-View-And-A-Status-Line-Segment-Read-The-Progress-File.md
+      status: backlog
+      parent: FEAT-0042
+    TASK-0214:
+      file: docs/features/test-progress/plan/tasks/TASK-0214-CI-Results-Are-Fetched-And-Named-At-Session-Start-And-After-A-Push.md
+      status: backlog
+      parent: FEAT-0042
+    TASK-0215:
+      file: docs/features/test-progress/plan/tasks/TASK-0215-The-Project-Line-Shows-The-Tests-And-CI-Segment.md
+      status: backlog
+      parent: FEAT-0042
+    TASK-0216:
+      file: docs/features/test-progress/plan/tasks/TASK-0216-The-Cockpits-Tests-Page-Shows-The-Live-Run-And-The-Latest-CI-Run.md
+      status: backlog
+      parent: FEAT-0042
     TASK-0207:
       file: docs/features/release-test/plan/tasks/TASK-0207-A-Step-Shared-By-Two-Platforms-May-Cite-A-Check-One-Of-Them-Tests.md
       status: done
@@ -1796,6 +1831,20 @@ items:
   # Pruned: ISS-0001 (closed, PHASE-0001). Note preserved under docs/issues/.
 
   requirements:
+    REQ-0039:
+      file: docs/requirements/REQ-0039-A-Failed-CI-Run-Reaches-The-User-Without-Asking.md
+      status: approved
+      owner: user:edwin
+      priority: high
+      phase: ""
+      implements: [FEAT-0042]
+    REQ-0038:
+      file: docs/requirements/REQ-0038-A-Test-Run-Can-Be-Watched-From-Outside-The-Runner.md
+      status: approved
+      owner: user:edwin
+      priority: high
+      phase: ""
+      implements: [FEAT-0042]
     REQ-0033:
       file: docs/requirements/REQ-0033-A-Section-Prints-Each-Check-As-One-Action-And-One-Expected-Line.md
       status: implemented
@@ -2083,6 +2132,20 @@ items:
       related: [ADR-0024, REQ-0018, ISS-0041, ISS-0042, ISS-0043]
       note: "ADR-0024 option 1: widens REQ-0018 from state rules to every normative rule. Supersedes it rather than reopening a terminal requirement."
   risks:
+    RISK-0008:
+      file: docs/risks/RISK-0008-Killing-A-Timed-Out-Commands-Process-Group-Can-Reach-Further-Than-The-Test.md
+      status: open
+      owner: user:edwin
+      likelihood: low
+      impact: medium
+      related: [FEAT-0042, REQ-0038]
+    RISK-0007:
+      file: docs/risks/RISK-0007-Session-Start-And-The-Status-Line-Depend-On-GitHub-And-Gh.md
+      status: open
+      owner: user:edwin
+      likelihood: medium
+      impact: medium
+      related: [FEAT-0042, REQ-0039]
     RISK-0006:
       file: docs/risks/RISK-0006-The-Project-Os-Mod-Runs-Unsandboxed-In-Every-Session-On-A-New-Interface.md
       status: open
@@ -2133,6 +2196,30 @@ items:
       related: [FEAT-0015, TASK-0060, ADR-0009, REQ-0019]
 
   tests:
+    TST-0051:
+      file: docs/tests/acceptance/TST-0051-A-Push-Shows-Its-Test-Progress-And-A-Red-CI-Run-Is-Named-At-Session-Start.md
+      status: active
+      scope: feature
+      level: acceptance
+      features: [FEAT-0042]
+    TST-0050:
+      file: docs/features/test-progress/plan/tests/TST-0050-The-CI-Status-Script-Names-A-Failed-Run-And-Fails-Nothing-Without-Gh.md
+      status: active
+      scope: feature
+      level: integration
+      features: [FEAT-0042]
+    TST-0049:
+      file: docs/features/test-progress/plan/tests/TST-0049-The-Terminal-View-And-The-Segment-Read-The-Progress-File.md
+      status: active
+      scope: feature
+      level: integration
+      features: [FEAT-0042]
+    TST-0048:
+      file: docs/features/test-progress/plan/tests/TST-0048-The-Runner-Writes-A-Progress-File-And-Leaves-No-Process-Behind.md
+      status: active
+      scope: feature
+      level: integration
+      features: [FEAT-0042]
     TST-0047:
       file: docs/tests/acceptance/TST-0047-A-Claude-Session-Shows-The-Project-Line-And-Names-A-Wrong-Model-And-A-Shell-Edit.md
       status: active
@@ -2546,21 +2633,21 @@ items:
 
 metrics:
   counts:
-    features_total: 41
+    features_total: 42
     features_done: 37
     phases_total: 11
     phases_done: 8
-    tasks_total: 210
+    tasks_total: 216
     tasks_done: 202
-    tests_total: 37
+    tests_total: 40
     tests_passing: 0
     tests_failing: 0
     issues_open: 14
     issues_triage: 0
     tasks_deferred: 0
     issues_deferred: 5
-    requirements_total: 37
+    requirements_total: 39
     requirements_implemented: 34
-    risks_open: 2
+    risks_open: 4
     releases_total: 0
     decisions_total: 36
