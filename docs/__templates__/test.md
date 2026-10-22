@@ -11,6 +11,7 @@ scope: feature
 level: system       # values: tools/instructions/TAXONOMY.md, `level` (tests)
 entrypoint: ""
 command: ""         # a runnable check; when set, the note records no verdict (tools/instructions/STATUSES.md, [[test]]; ADR-0025)
+# needs: [network]   # optional, with a command: what it needs beyond the commit; the pre-push run skips network checks (tools/instructions/TAXONOMY.md, `needs`)
 last_verified: ""    # manual tests only (no `command:`) — date the procedure was last performed; goes stale
 covers: []           # THE verification link (ADR-0032): [[FEAT-...]] / [[ISS-...]] / [[REQ-...]]. One direction, one encoding.
 issues: []           # context only — what this test VERIFIES goes in covers:

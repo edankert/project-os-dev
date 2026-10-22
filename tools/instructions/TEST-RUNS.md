@@ -54,12 +54,14 @@ The first script that creates `.project-os/` writes its `.gitignore`. The repo's
 }
 ```
 
-- `source` is `pre-push`, `local` or `ci`. `run-tests.py --source` sets it; without the flag it is `ci` when the `CI` variable is set, else `local`.
+- `source` is `pre-push`, `local` or `ci`. `run-tests.py --source` sets it, and `--pre-push` sets `pre-push`; without either it is `ci` when the `CI` variable is set, else `local`.
 - The run's `state` is `running` until it ends, then `passing` or `failing` (the runner's exit code: 0 or 1), or `interrupted` when the runner was stopped by a signal. A reader that finds `running` on the same `host` with a `pid` that is no longer alive shows the run as stopped.
 - `commands` lists every command once, in the order it runs. Notes that share a command share one entry, and `tests` names them all. The `--ci` suite run is one entry naming every test note it covers.
-- A command's `state` is `waiting`, `running`, `passing`, `failing`, `unrunnable` or `timed_out`, or `interrupted` for the command that was running when the runner was stopped. A timed-out command still counts as unrunnable for the runner's exit code and printed summary, as before.
+- A command's `state` is `waiting`, `running`, `passing`, `failing`, `unrunnable` or `timed_out`, or `interrupted` for the command that was running when the runner was stopped, or `skipped` for a command the pre-push run did not run. A timed-out command still counts as unrunnable for the runner's exit code and printed summary, as before. A command that exits 75 is `unrunnable`: it said its environment was not usable (`TESTING.md`, "Automated tests").
+- `skipped` comes only from `run-tests.py --pre-push` (project-os-dev FEAT-0043). Its `reason` says why: "needs network" for a note whose `needs:` the run skips, or "the pre-push budget of 15 min ran out". A skipped command never makes the run fail, and is not finished in the sense of having a verdict; CI runs it.
+- `label` is present on an entry that names no test notes, such as a declared pre-push suite ("suite 1"). A reader shows it where it would show the first test ID.
 - `started` and `seconds` are empty until the command starts and ends. `exit` is its exit code, or empty when it timed out or could not start.
-- `reason` is one short line: the last line of output, "timed out after 600 s", or "command not found".
+- `reason` is one short line: the last line of output, "timed out after 600 s", "command not found", "the environment was not usable (exit 75)", or a skipped command's reason.
 - `progress` is the newest line the command reported (below), or empty.
 - The runner rewrites the file when each command starts and ends, and when a command's progress line changes, at most about once a second.
 

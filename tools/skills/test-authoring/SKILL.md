@@ -67,3 +67,17 @@ Every key is optional: `done` and `total` count whatever the command runs, `fail
 
   A project that wants a `total` counts its test cases before the run and adds it to each line.
 - Don't change a project's tests to report progress; report it from the command line that runs them, as above.
+
+## A command that needs more than the commit
+The pre-push run should answer in minutes and refuse a push only for a real failure in the pushed code (`../../instructions/HOOKS.md` HC-009). Two fields on the note keep it that way:
+
+- **`needs:`** names what the command needs beyond the commit: `network`, `simulator`, `emulator`, `device` or `hardware` (`../../instructions/TAXONOMY.md`). A check that reads a live website or API gets `needs: [network]`, and the pre-push run skips it.
+- **Exit 75** means the environment was not usable. Wrap a simulator or emulator run in `env-guard.py`, so a simulator that would not boot or a runner that crashed before connecting is unrunnable, not failing:
+
+  ```
+  command: "cd ios && python3 ../tools/scripts/env-guard.py --preset xcodebuild -- xcodebuild test -scheme App -destination 'platform=iOS Simulator,name=iPhone 16'"
+  ```
+
+  `env-guard.py --list` prints the patterns. Add one with `--match REGEX` only for a failure that happens before any test runs.
+
+When many notes run slow, filtered commands, declare the covering suites in `SNAPSHOT.yaml`'s `prepush.suite_commands`, so the pre-push run runs those once each (`../../instructions/SNAPSHOT.md`, `prepush`).

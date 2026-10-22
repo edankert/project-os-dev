@@ -41,13 +41,13 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 VERSION = 1
 GLYPH = {"passing": "■", "failing": "✗", "timed_out": "⧗", "unrunnable": "?",
-         "running": "▶", "waiting": "□", "interrupted": "‖"}
+         "running": "▶", "waiting": "□", "interrupted": "‖", "skipped": "–"}
 # The grid keeps to one-column glyphs so its rows wrap evenly; the lines under
 # it may use the wider ⏱.
 LINE_GLYPH = {**GLYPH, "timed_out": "⏱"}
 LABEL = {"timed_out": "timed out", "interrupted": "stopped"}
 COLOUR = {"passing": "32", "failing": "31", "timed_out": "33", "unrunnable": "35",
-          "running": "36", "waiting": "2", "interrupted": "31"}
+          "running": "36", "waiting": "2", "interrupted": "31", "skipped": "2"}
 # The order of the lines under the blocks: what needs looking at first.
 LISTED = ("failing", "interrupted", "timed_out", "unrunnable", "running")
 
@@ -152,7 +152,8 @@ def elapsed(run, now):
 
 def tests_label(c, width=9):
     ids = c.get("tests") or []
-    label = ids[0] if ids else "#%s" % c.get("index")
+    # A declared pre-push suite names no notes; its entry carries a label.
+    label = ids[0] if ids else (c.get("label") or "#%s" % c.get("index"))
     if len(ids) > 1:
         label += " +%d" % (len(ids) - 1)
     return label.ljust(width)
@@ -203,6 +204,16 @@ def view(run, now, width=80, colour=False):
                 extra = extra[len("timed out "):]
         line = "%s %s %s  %s" % (LINE_GLYPH[wanted], tests_label(c, label_width), what.rstrip(), extra)
         lines.append(paint(line.rstrip()[:max(width, 40)], wanted, colour))
+    # Skipped commands are one line per reason, not one each: a budget that ran
+    # out can leave a hundred of them (project-os-dev FEAT-0043).
+    skipped = {}
+    for c in commands:
+        if c.get("state") == "skipped":
+            skipped.setdefault(c.get("reason") or "skipped", []).append(c)
+    for reason, group in skipped.items():
+        first = tests_label(group[0], 0).strip()
+        who = first if len(group) == 1 else "%d commands" % len(group)
+        lines.append(paint(("%s %s skipped  %s" % (GLYPH["skipped"], who, reason))[:max(width, 40)], "skipped", colour))
     if any(c.get("state") in ("failing", "timed_out", "interrupted") for c in commands):
         lines.append("logs: %s" % os.path.dirname(commands[0].get("log") or "") + "/")
     return lines

@@ -3,7 +3,7 @@ type: "[[requirement]]"
 id: REQ-0040
 aliases: ["REQ-0040"]
 title: "The pre-push hook holds a push for no longer than its budget, and refuses it only when a test that needs nothing outside the commit fails"
-status: approved
+status: implemented
 phase: ""
 owner: user:edwin
 created: 2026-10-22
@@ -30,10 +30,10 @@ The pre-push hook SHALL finish within the repo's pre-push budget, 15 minutes by 
 
 ## Acceptance Criteria
 
-- [ ] With `prepush.suite_commands` declared, the pre-push run runs those commands and no note's own command — evidence:
-- [ ] The pre-push run ends within its budget plus the grace period, marks the rest `skipped`, and exits 0 for it — evidence:
-- [ ] A note whose `needs:` include a skipped need is `skipped` in the pre-push run and runs in a plain run — evidence:
-- [ ] Exit 75 is `unrunnable` in every mode — evidence:
+- [x] With `prepush.suite_commands` declared, the pre-push run runs those commands and no note's own command — evidence: `test-prepush.sh` (TST-0052), 45 assertions passing 2026-10-22
+- [x] The pre-push run ends within its budget plus the grace period, marks the rest `skipped`, and exits 0 for it — evidence: `test-prepush.sh` (TST-0052), 45 assertions passing 2026-10-22
+- [x] A note whose `needs:` include a skipped need is `skipped` in the pre-push run and runs in a plain run — evidence: `test-prepush.sh` (TST-0052), 45 assertions passing 2026-10-22
+- [x] Exit 75 is `unrunnable` in every mode — evidence: `test-prepush.sh` (TST-0052), 45 assertions passing 2026-10-22
 
 ## Traceability
 

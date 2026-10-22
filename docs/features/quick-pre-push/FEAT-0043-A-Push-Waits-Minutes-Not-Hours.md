@@ -65,6 +65,14 @@ Out of scope: any change in CI's behaviour. `run-tests.py` without `--pre-push` 
 6. `validate-docs.sh` reports a `needs:` value TAXONOMY.md does not list.
 7. `test-status.py` shows a `skipped` command with its own symbol and its reason, and does not count it as failing.
 
+## Verification
+
+On 2026-10-22, in the template (project-os ad7b307):
+
+- `test-prepush.sh`: 45 assertions, 0 failed (TST-0052, also run through `run-tests.py --filter TST-0052` here).
+- Every `tools/scripts/test-*.sh` and `test-*.py` passes; `generate-adapters.py --check`: 68 current; `validate-docs.sh`: OK.
+- Synced into this repo and into your-trainer on 2026-10-22. Not yet: the independent review.
+
 ## Links
 
 - Plan: `plan/PLAN.md`

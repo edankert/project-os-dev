@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# project-os pre-push hook: run every TST-* command: before the push leaves.
+# project-os pre-push hook: run the pre-push tests (run-tests.py --pre-push) before the push leaves.
 # Installed by tools/scripts/install-git-hooks.sh (do not edit the copy in .git/hooks;
 # edit this file and reinstall).
 #
@@ -24,9 +24,14 @@ if [[ ! -f "$RUNNER" ]] || ! command -v python3 >/dev/null 2>&1; then
   exit 0
 fi
 
-echo "pre-push: running every TST-* command: (PROJECT_OS_SKIP_PREPUSH=1 skips)." >&2
+# --pre-push runs SNAPSHOT.yaml's prepush.suite_commands when the repo declares
+# them, skips notes that need the network, and stops at a budget (15 minutes
+# unless prepush.budget_minutes says otherwise). Only a command that ran and
+# failed refuses the push; what it skipped or could not run, CI runs
+# (project-os-dev FEAT-0043). your-trainer's run of 2026-10-22 took 2.5 hours.
+echo "pre-push: running the pre-push tests (PROJECT_OS_SKIP_PREPUSH=1 skips)." >&2
 echo "pre-push: watch it from another terminal with python3 tools/scripts/test-status.py" >&2
-if ! python3 "$RUNNER" --repo-root "$ROOT" --source pre-push; then
+if ! python3 "$RUNNER" --repo-root "$ROOT" --pre-push; then
   echo "pre-push: a test command failed; push refused. Fix it, or push with --no-verify" >&2
   echo "          if you have a reason and are prepared to say what it was." >&2
   exit 1

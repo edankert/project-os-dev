@@ -16,7 +16,7 @@ covers: ["[[REQ-0040-A-Push-Is-Held-Only-By-A-Real-Failure-And-Only-For-A-Set-Ti
 issues: []
 tasks: ["[[TASK-0217-The-Pre-Push-Run-Uses-The-Declared-Suites-And-Keeps-To-A-Budget]]", "[[TASK-0218-A-Test-Note-Says-What-It-Needs-And-The-Pre-Push-Run-Skips-Network-Checks]]", "[[TASK-0219-A-Broken-Environment-Exits-75-And-Counts-As-Unrunnable]]"]
 artifacts: []
-adequacy: ""
+adequacy: "45 assertions passing 2026-10-22. Each rule has an assertion that would fail without it: the budget-cut run must end in under 12 s against a 30 s command; the network note must leave no marker in a pre-push run and must leave one in a plain run; exit 75 must be unrunnable locally and red in CI; a test failure through env-guard must keep its exit code."
 mutation_score: ""
 reviewed_by: ""
 review_date: ""

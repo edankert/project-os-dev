@@ -28,6 +28,7 @@ tags: [instructions, snapshot]
 - `items` (object): Canonical state for each tracked item type.
 - `releases` (object, optional): Lightweight latest-release context (`releases.latest`, `releases.history`) for agents; full history stays in `REL-*` notes. Ships commented out in the template and is uncommented at the first release by `../skills/release-verification/SKILL.md`.
 - `ci` (object, optional): `ci.suite_command` is the one command CI runs instead of every `TST-*` `command:` (`HOOKS.md` HC-009). Declare it where the test notes carry filtered commands that the suite already covers, e.g. `suite_command: "./gradlew test --rerun-tasks"`. Absent means CI runs every command.
+- `prepush` (object, optional): what the pre-push hook's run does (`HOOKS.md` HC-009). `suite_commands` is a list of commands it runs, once each, in place of every `TST-*` `command:`; declare the fast suites that cover the notes, such as each platform's unit tests. `budget_minutes` bounds the whole run, 15 by default; what it cuts is skipped, not failed. `skip_needs` lists the `needs:` values whose notes it skips, `[network]` by default (`TAXONOMY.md`, `needs`). Every key is optional, and only `run-tests.py --pre-push` reads the block, so CI and a run by hand are unchanged.
 - `metrics` (object): Derived counts (optional but recommended).
 
 ## Required `items.*` collections

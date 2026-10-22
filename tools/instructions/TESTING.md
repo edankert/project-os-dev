@@ -30,6 +30,8 @@ Most checks leave `kind:` out and take the kind `covers:` gives. Write `kind: fe
 - Carries a non-empty `command:`; it is here because a machine executes it, and leaves when the command is removed.
 - A `commands:` entry makes a check automated on that one platform, and `hand_steps:` keeps some of its steps for a person ("Release gating").
 - **Carries no verdict** (`STATUSES.md` `[[test]]`); a red run is a red build.
+- **Says what it needs beyond the commit**, with `needs:` (`TAXONOMY.md`). A check that reads a live website carries `needs: [network]`, and the pre-push run skips it, because a failure there says nothing about the commit being pushed. CI still runs it.
+- **Exits 75 when its environment was not usable**, never 1. A simulator that would not boot, or a test runner that crashed before it connected, is not a failing test, and `run-tests.py` counts exit 75 as unrunnable. A tool that cannot tell the two apart is wrapped: `python3 tools/scripts/env-guard.py --preset xcodebuild -- xcodebuild test ...`, or `--preset android-device` for a Gradle run on a device or emulator. A pattern names a failure that happens before any test runs, never a test's own failure; otherwise a real failure would wait for CI (project-os-dev RISK-0009). your-trainer's TST-0022 refused a push on 2026-10-22 because the simulator killed the app "before establishing connection".
 
 ## Lifecycle rules
 

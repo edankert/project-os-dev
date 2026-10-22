@@ -498,6 +498,9 @@ def _is_acceptance_test(note_id, note_index):
 #: UNCHECKABLE, not resolved and not broken: 5 of the fleet's 139 automated
 #: notes are that shape, and calling them either would be a lie in one
 #: direction or the other.
+#: TAXONOMY.md, `needs` (tests); the same tuple as run-tests.py's NEEDS.
+TEST_NEEDS = ("network", "simulator", "emulator", "device", "hardware")
+
 CMD_RESOLVES, CMD_BROKEN, CMD_UNCHECKABLE = "resolves", "broken", "uncheckable"
 _CMD_JVM_CLASS = re.compile(r"(?:--tests|class=)\s*([A-Za-z_][\w.]*\.[A-Z]\w+)")
 _CMD_JVM_SUFFIXES = (".kt", ".java")
@@ -738,6 +741,7 @@ _NON_STATUS_COLLECTIONS = frozenset({
     "TOOL_WRITTEN_FIELDS",  # frontmatter fields the tools write into old notes (ISS-0097)
     "_OPTIONAL_CITATIONS",  # files a citation may name before a repo has them (ISS-0052)
     "INDEX_COVERAGE",       # index files and the directories they list (ISS-0052)
+    "TEST_NEEDS",           # what a test's command needs beyond the commit (project-os-dev TASK-0218)
     # ADR-0037: the acceptance LEDGER's outcome vocabulary, its reason-bearing
     # subset, and how a result arrived. None is a status, and registering them
     # as one would assert the opposite of what they exist to preserve: a
@@ -4447,6 +4451,20 @@ def validate(root, report):
                     "%s names no FEAT-* or ISS-* in covers:, so its test kind cannot be derived and it "
                     "defaults to a feature check -- name the feature it verifies, or the issue whose "
                     "fix it verifies (ADR-0039) (%s)" % (the_id, rel))
+
+        #: **What a test needs is one of a few words** (project-os-dev TASK-0218).
+        #: The pre-push run skips a note whose `needs:` meet `prepush.skip_needs`,
+        #: so a misspelt need ("netwrok") would quietly run a check that was
+        #: meant to wait for CI. The values are TAXONOMY.md's `needs` (tests).
+        needs = (fm or {}).get("needs")
+        if needs not in (None, "", []):
+            values = needs if isinstance(needs, list) else [needs]
+            unknown = [str(v) for v in values if str(v).strip().lower() not in TEST_NEEDS]
+            if unknown:
+                report.error(
+                    "TEST-NEEDS",
+                    "%s has needs: %s, which TAXONOMY.md's `needs` (tests) does not list; allowed: %s (%s)"
+                    % (the_id, ", ".join(unknown), ", ".join(TEST_NEEDS), rel))
 
         if command:
             # ADR-0025 (project-os-dev) replaces ADR-0010 here: a test that carries

@@ -44,11 +44,11 @@ counters:
   WF: 3
 
 focus:
-  task: "TASK-0217"
+  task: ""
   feature: "FEAT-0043"
   phase: ""
   issue: ""
-  # 2026-10-22, later: FEAT-0043 is the focus: the pre-push run uses declared suites, keeps to a 15-minute budget, skips needs: [network] checks, and counts exit 75 as unrunnable (TASK-0217 to TASK-0219), after your-trainer's push took 2.5 hours and was refused. FEAT-0042 waits for its TST-0051 walk and review.
+  # 2026-10-22, later: FEAT-0043 is the focus and built (project-os ad7b307, synced here and into your-trainer); left: its independent review. The pre-push run uses declared suites, keeps to a 15-minute budget, skips needs: [network] checks, and counts exit 75 as unrunnable (TASK-0217 to TASK-0219), after your-trainer's push took 2.5 hours and was refused. FEAT-0042 waits for its TST-0051 walk and review.
   # 2026-10-22: FEAT-0042 was the focus and is built: TASK-0211 to TASK-0215 done in project-os 7aafe6c..6f31c4f, synced here; TASK-0216 done: built in project-os-cockpit (FEAT-0161) and released into the template in project-os e001738, which is pushed with green CI and synced into every repo under ~/Dev/repos. Left: the TST-0051 walk and the independent review. FEAT-0041 waits for Edwin's TST-0047 walk.
   # 2026-10-21: TASK-0205 (ISS-0108) and TASK-0206 (ISS-0109) are done in project-os a76657d, for your-trainer TASK-1127: a command per platform, hand steps, the budget line, the ride script and its import. Not synced anywhere yet; both issues stay open for what is left (CHG-20261021).
   # 2026-10-14: FEAT-0041 is built: TASK-0198 to TASK-0203 done, in project-os 96cfc97, 1e09218 and 5307fd6, synced here and into project-os-cockpit (032a6f8). It waits for Edwin's TST-0047 walk, after cockpit FEAT-0157 is built (Edwin: implement the rest of PHASE-046 first, then test), and then its independent review. Not pushed.
@@ -460,15 +460,15 @@ items:
   tasks:
     TASK-0217:
       file: docs/features/quick-pre-push/plan/tasks/TASK-0217-The-Pre-Push-Run-Uses-The-Declared-Suites-And-Keeps-To-A-Budget.md
-      status: doing
+      status: done
       parent: FEAT-0043
     TASK-0218:
       file: docs/features/quick-pre-push/plan/tasks/TASK-0218-A-Test-Note-Says-What-It-Needs-And-The-Pre-Push-Run-Skips-Network-Checks.md
-      status: doing
+      status: done
       parent: FEAT-0043
     TASK-0219:
       file: docs/features/quick-pre-push/plan/tasks/TASK-0219-A-Broken-Environment-Exits-75-And-Counts-As-Unrunnable.md
-      status: doing
+      status: done
       parent: FEAT-0043
     TASK-0211:
       file: docs/features/test-progress/plan/tasks/TASK-0211-The-Runner-Writes-A-Progress-File-And-One-Log-Per-Command.md
@@ -2661,7 +2661,7 @@ metrics:
     phases_total: 11
     phases_done: 8
     tasks_total: 219
-    tasks_done: 208
+    tasks_done: 211
     tests_total: 41
     tests_passing: 0
     tests_failing: 0
@@ -2670,7 +2670,7 @@ metrics:
     tasks_deferred: 0
     issues_deferred: 5
     requirements_total: 40
-    requirements_implemented: 34
+    requirements_implemented: 35
     risks_open: 5
     releases_total: 0
     decisions_total: 36

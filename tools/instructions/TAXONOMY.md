@@ -85,6 +85,10 @@ Project-defined free text label, but keep it stable. Examples:
 ## `scope` (tests)
 - `feature`, `system`
 
+## `needs` (tests)
+- `network`, `simulator`, `emulator`, `device`, `hardware`
+- Optional, a list, on a test with a `command:`: what the command needs beyond the commit. `network` is a live service or website; `simulator` an iOS simulator; `emulator` an Android emulator; `device` a connected phone or tablet; `hardware` anything else on the desk, such as a trainer or a heart-rate strap. The pre-push run skips a note whose needs meet `prepush.skip_needs`, `[network]` by default, and every other run ignores the field (`SNAPSHOT.md`, `prepush`; project-os-dev FEAT-0043). The validator refuses any other value (TEST-NEEDS).
+
 ## Acceptance outcomes (the ledger's vocabulary)
 
 The verdict on an acceptance test is **an event in a per-release, single-platform ledger**, not a field on the note (ADR-0037). It is a fact about *(check × platform × release)* and a scalar cannot hold a three-tuple — measured before deciding: 579 of `your-trainer`'s 581 acceptance notes carried no platform at all, while every one of its 513 passes was earned on Android.

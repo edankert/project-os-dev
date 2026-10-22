@@ -120,19 +120,20 @@ Contract IDs are `HC-001`..`HC-012`. (Earlier revisions of this file used `CHC-0
 
 - Trigger: at git pre-push, and in CI.
 - Rule: `QUALITY.md` — an executable test records no verdict; the run is the verdict (project-os-dev ADR-0025).
-- Entrypoint: `python3 tools/scripts/run-tests.py` at pre-push; `run-tests.py --ci` in CI. Install with `bash tools/scripts/install-git-hooks.sh`.
+- Entrypoint: `python3 tools/scripts/run-tests.py --pre-push` at pre-push; `run-tests.py --ci` in CI. Install with `bash tools/scripts/install-git-hooks.sh`.
 - Check logic:
   1. Notes sharing a `command:` run it once and share the outcome.
   2. `--ci` runs the repo's `ci.suite_command` from `SNAPSHOT.yaml` once, when one is declared, and every command when none is.
-  3. The pre-push hook runs the full set locally and refuses the push on a failure.
+  3. The pre-push hook's run (`--pre-push`) runs the repo's `prepush.suite_commands` from `SNAPSHOT.yaml` when it declares them, and every note's command when it does not. It skips a note whose `needs:` meet `prepush.skip_needs` (`[network]` by default), and stops at a budget, `prepush.budget_minutes` or `PROJECT_OS_PREPUSH_BUDGET`, 15 minutes by default. It refuses the push only when a command it ran ended `failing`. What it skipped, what the budget cut and what was unrunnable are printed, and CI runs them (project-os-dev FEAT-0043). your-trainer's pre-push of 2026-10-22 ran 132 commands for 2.5 hours, and was refused for a simulator crash and an unpublished website.
   4. A note at `status: retired` is not run, even under `--filter`. Its subject is gone, and its command often names a file deleted with it (project-os-dev ISS-0105).
   5. While it runs, the runner rewrites `.project-os/runs/latest.json` and keeps each command's whole output in its own log, so `tools/scripts/test-status.py`, the status line and the cockpit can show how far it has got. The formats are in `TEST-RUNS.md`. It never writes to a note.
   6. Each command runs in a process group of its own. A command that runs out of time has its whole group stopped, TERM and then KILL, so nothing it started outlives the runner; stopping the runner stops the running command the same way (project-os-dev TASK-0212).
-  7. When the tests pass, the pre-push hook tells the agent to run `python3 tools/scripts/ci-status.py --wait` after the push, which waits for CI's runs on that commit and reports them.
+  7. A command that exits 75 (`EX_TEMPFAIL`) is unrunnable in every run: its environment was not usable, so no test ran. `tools/scripts/env-guard.py` wraps a command and turns a known simulator or emulator failure into 75 (`TESTING.md`, "Automated tests").
+  8. When the tests pass, the pre-push hook tells the agent to run `python3 tools/scripts/ci-status.py --wait` after the push, which waits for CI's runs on that commit and reports them.
 - Why the split: a repo's test notes carry filtered commands, and a filtered command is a subset of the suite. your-health has 26 notes running the same Gradle task with different `--tests` filters; one by one on a cold runner that is about 45 minutes a push for an answer one suite run already gives. The suite is the covering command, so CI runs that and keeps the non-bypassable verdict; the filtered commands run where the toolchain is already warm.
-- Failure behaviour: pre-push exits non-zero and the push does not happen. `--no-verify` skips it, and `PROJECT_OS_SKIP_PREPUSH=1` skips it without skipping the rest — both leave CI's suite run in place, which is the point of keeping one there.
+- Failure behaviour: pre-push exits non-zero and the push does not happen, only when a command it ran failed. `--no-verify` skips it, and `PROJECT_OS_SKIP_PREPUSH=1` skips it without skipping the rest — both leave CI's suite run in place, which is the point of keeping one there.
 - A repo that declares no `ci.suite_command` is unaffected: CI runs every command exactly as before.
-- Test: `bash tools/scripts/test-verdict-model.sh` and `bash tools/scripts/test-run-progress.sh`.
+- Test: `bash tools/scripts/test-verdict-model.sh`, `bash tools/scripts/test-run-progress.sh` and `bash tools/scripts/test-prepush.sh`.
 
 ## HC-010: Review budget
 
