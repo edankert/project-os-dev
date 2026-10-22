@@ -132,7 +132,8 @@ def yaml_key(text, key, top_level=False):
     if rest.startswith("#"):
         rest = ""
     if rest:
-        return inline_list(rest) if rest.startswith("[") else unquote(rest)
+        flow = re.match(r"^(\[.*\])\s*(?:#.*)?$", rest)
+        return inline_list(flow.group(1)) if flow else unquote(rest)
     items = []
     for line in text[m.end():].splitlines()[1:]:
         if not line.strip() or line.strip().startswith("#"):

@@ -39,4 +39,5 @@ Built in project-os ad7b307.
 
 - `discover()` reads `needs:` at the top level of the frontmatter, inline or as a block list. A shared command is skipped only when every note on it is.
 - `validate-docs.py` refuses an unlisted value as TEST-NEEDS. `TEST_NEEDS` is named in `_NON_STATUS_COLLECTIONS`, and the cockpit's bundled copy of the validator was recopied so the two stay identical.
+- Follow-up in project-os 608b586: `needs: [network]   # a comment` was read as the one need `[network]`, found when your-trainer's TST-0362 got the field. A flow list followed by a comment is now read as the list, and `test-prepush.sh` writes the comment.
 - Evidence: `test-prepush.sh`, the needs and validator assertions.

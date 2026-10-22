@@ -7,7 +7,7 @@ owner: user:edwin
 created: 2026-10-22
 updated: 2026-10-22
 source: ["[[FEAT-0043-A-Push-Waits-Minutes-Not-Hours]]"]
-commit: "project-os ad7b307"
+commit: "project-os ad7b307, 608b586"
 pr: ""
 impacts: ["tools/scripts/run-tests.py", "tools/scripts/env-guard.py", "tools/scripts/test-status.py", "tools/scripts/hooks/pre-push", "tools/scripts/validate-docs.py", "tools/instructions/HOOKS.md", "tools/instructions/SNAPSHOT.md", "tools/instructions/TAXONOMY.md", "tools/instructions/TESTING.md", "tools/instructions/TEST-RUNS.md", "tools/skills/test-authoring/SKILL.md", "docs/__templates__/test.md", "SNAPSHOT.yaml prepush:"]
 platforms: []

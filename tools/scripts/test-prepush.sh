@@ -105,7 +105,7 @@ check "a failure before the budget ran out still refuses the push" "$([[ $code -
 
 # --- needs: --------------------------------------------------------------------------
 R="$TMP/needs"; repo "$R"
-note "$R" TST-0001 "touch web.ran" 'needs: [network]
+note "$R" TST-0001 "touch web.ran" 'needs: [network]   # reads the live website
 '
 note "$R" TST-0002 "touch shared.ran" 'needs:
   - network
@@ -115,7 +115,7 @@ note "$R" TST-0004 "touch sim.ran" 'needs: [simulator]
 '
 out="$(python3 "$RUNNER" --repo-root "$R" --pre-push 2>&1)"; code=$?
 check "a pre-push run with a skipped network check exits 0" "$([[ $code -eq 0 ]]; echo $?)" "$code: $out"
-check "the network check did not run" "$([[ ! -f "$R/web.ran" ]]; echo $?)"
+check "the network check did not run (needs: with a comment after it)" "$([[ ! -f "$R/web.ran" ]]; echo $?)"
 check "it is skipped with the reason 'needs network'" \
   "$([[ "$(entry "$R" 0 state)" == skipped && "$(entry "$R" 0 reason)" == "needs network" ]]; echo $?)" "$(entry "$R" 0 reason)"
 check "a command shared with a note that needs nothing still runs (needs: as a block list)" "$([[ -f "$R/shared.ran" ]]; echo $?)"
