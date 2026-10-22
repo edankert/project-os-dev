@@ -16,7 +16,7 @@ covers: ["[[REQ-0039-A-Failed-CI-Run-Reaches-The-User-Without-Asking]]"]
 issues: []
 tasks: ["[[TASK-0214-CI-Results-Are-Fetched-And-Named-At-Session-Start-And-After-A-Push]]"]
 artifacts: []
-adequacy: ""
+adequacy: "Ignoring the session budget fails the slow-GitHub case; re-downloading a finished run's artifact fails the download count. 28 passing 2026-10-22."
 mutation_score: ""
 reviewed_by: ""
 review_date: ""
@@ -35,4 +35,9 @@ A fake `gh` on PATH answers `run list`, `run view` and `run download` from fixtu
 
 ## Adequacy (who verifies this test?)
 
-Filled in when the harness exists: which assertion fails when each fix is undone.
+Two changed copies of `ci-status.py`, each run under this harness:
+
+- the session line given 60 s instead of its budget: "a slow GitHub: the session line gives up within its budget" fails (10 s).
+- a finished run's details never reused: "but does not download the same run again" fails.
+
+28 assertions passing on 2026-10-22.

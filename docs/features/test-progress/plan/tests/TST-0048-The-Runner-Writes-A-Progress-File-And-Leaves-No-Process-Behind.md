@@ -16,7 +16,7 @@ covers: ["[[REQ-0038-A-Test-Run-Can-Be-Watched-From-Outside-The-Runner]]"]
 issues: []
 tasks: ["[[TASK-0211-The-Runner-Writes-A-Progress-File-And-One-Log-Per-Command]]", "[[TASK-0212-A-Timed-Out-Command-Leaves-No-Process-And-The-Runners-Lines-Arrive-As-Printed]]"]
 artifacts: []
-adequacy: ""
+adequacy: "With os.killpg replaced by killing only the shell, 2 assertions fail (the child is left running); with line buffering removed, 1 fails; against the runner at project-os 195f398, 27 of 32 fail. 32 passing 2026-10-22."
 mutation_score: ""
 reviewed_by: ""
 review_date: ""
@@ -35,4 +35,10 @@ A fixture repo with test notes whose commands pass, fail, time out, report progr
 
 ## Adequacy (who verifies this test?)
 
-Filled in when the harness exists: which assertion fails when each fix is undone.
+Each fix was undone in a copy of the runner and the harness run against it with `RUNNER=`:
+
+- `os.killpg` replaced by killing only the shell: "the child the command started is gone" and "and leaves no child behind" fail.
+- `sys.stdout.reconfigure(line_buffering=True)` removed: "the first test's line is in the file while the second runs" fails.
+- The runner as it was at project-os 195f398: 27 of 32 fail, those three among them.
+
+32 assertions passing on 2026-10-22, on macOS, with `GITHUB_SHA` set as on a CI runner.

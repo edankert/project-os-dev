@@ -16,7 +16,7 @@ covers: ["[[REQ-0038-A-Test-Run-Can-Be-Watched-From-Outside-The-Runner]]"]
 issues: []
 tasks: ["[[TASK-0213-A-Terminal-View-And-A-Status-Line-Segment-Read-The-Progress-File]]"]
 artifacts: []
-adequacy: ""
+adequacy: "Written beside the code; each assertion compares the exact text a reader sees. 22 passing 2026-10-22."
 mutation_score: ""
 reviewed_by: ""
 review_date: ""
@@ -35,4 +35,4 @@ Hand-written progress and CI files in a fixture repo. The harness runs `test-sta
 
 ## Adequacy (who verifies this test?)
 
-Filled in when the harness exists: which assertion fails when each fix is undone.
+Each assertion compares the exact line a reader sees, so a change to the view or the segment fails it. It caught one real case while it was written: a finished run's first failure is shown as `TST-0002 +1` when its command is shared. 22 assertions passing on 2026-10-22, run three times in a row.

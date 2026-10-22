@@ -70,7 +70,15 @@ Out of scope: changing any project's own tests or workflows; creating an `ISS-*`
 
 ## Verification
 
-Filled at close-out.
+On 2026-10-22, in the template:
+
+- `for t in tools/scripts/test-*.sh; do bash "$t"; done`: all 38 scripts pass, among them the three new ones: `test-run-progress.sh` (32 assertions, TST-0048), `test-test-status.sh` (22, TST-0049) and `test-ci-status.sh` (28, TST-0050). The three Python test scripts pass.
+- `claude plugin test tools/adapters/claude-code/plugin`: 28 pass on Claude Code 2.1.308.
+- `generate-adapters.py --check`: 68 artifacts current. `validate-docs.sh`: OK.
+- In project-os-cockpit: `tests/test_test_runs.py`, 27 pass; the full suite 2281 passed, 11 skipped, 1 failed (`test_desktop_build_is_not_stale`, which waits for `npm run build` at the desktop app's next restart).
+- Live: `ci-status.py` against GitHub for project-os and your-trainer; the Gradle init script on a three-test project through `run-tests.py`.
+
+Not yet: the TST-0051 walk, and the cockpit's release into the template's `tools/cockpit/`.
 
 ## Links
 
