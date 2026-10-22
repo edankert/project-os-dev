@@ -7,7 +7,7 @@ owner: user:edwin
 created: 2026-10-22
 updated: 2026-10-22
 source: ["[[FEAT-0042-Test-Runs-And-CI-Results-Can-Be-Seen]]"]
-commit: "project-os 7aafe6c, 857f1be, c5f0da7, 22ed25e, 6f31c4f; project-os-cockpit 80955d1, 98ffb90, d7033c8"
+commit: "project-os 7aafe6c, 857f1be, c5f0da7, 22ed25e, 6f31c4f, e001738; project-os-cockpit 80955d1, 98ffb90, d7033c8, 31b9615"
 pr: ""
 impacts: ["tools/scripts/run-tests.py", "tools/scripts/test-status.py", "tools/scripts/ci-status.py", "tools/scripts/gradle-test-progress.gradle", "tools/scripts/hooks/pre-push", "tools/instructions/TEST-RUNS.md", "tools/instructions/LIFECYCLE.md", "tools/instructions/HOOKS.md", "tools/skills/test-authoring/SKILL.md", "tools/adapters/claude-code/hooks/snapshot-freshness.sh", "tools/adapters/codex/hooks/dispatch.py", "tools/adapters/claude-code/plugin/hooks/register.ts", "tools/adapters/claude-code/ADAPTER.md", ".github/workflows/validate-docs.yml", "tools/scripts/validate-docs.py", ".project-os/"]
 platforms: []
@@ -32,7 +32,7 @@ What changed for someone using a synced repo:
 - **After a push**, the hook says to run `python3 tools/scripts/ci-status.py --wait`, which waits for CI's runs on that commit, names the failing tests, and exits 1 on a failure. LIFECYCLE.md close-out step 9 says the same.
 - **At session start** and on the project line, a red workflow stays shown until a later run of it is green. No issue note is created for it.
 - **A long command can report finer progress** by appending lines to the file `PROJECT_OS_TEST_PROGRESS` names. `tools/scripts/gradle-test-progress.gradle` does it for Gradle with `--init-script`; the test-authoring skill sketches the same for xcodebuild.
-- **The cockpit's Tests page**, in the desktop app, shows the same blocks filling in live, a link from each to its log, and the latest CI runs (project-os-cockpit FEAT-0161). It is not yet in the template's `tools/cockpit/` copy.
+- **The cockpit's Tests page**, in the desktop app, shows the same blocks filling in live, a link from each to its log, and the latest CI runs (project-os-cockpit FEAT-0161). The template's `tools/cockpit/` copy carries it from project-os e001738.
 
 ## Impact
 
@@ -41,7 +41,7 @@ What changed for someone using a synced repo:
 ## What a project does by hand
 
 - **Its own test workflows upload the run file.** The template's `validate-docs.yml` does it already. A workflow such as your-trainer's `android-tests.yml` adds the step in `tools/instructions/TEST-RUNS.md`, "Uploading the run file from a workflow", after its test step. Until it does, `ci-status.py` names the failed job instead of the failing tests, and a workflow that runs plain `./gradlew test` instead of `run-tests.py` writes no run file at all.
-- **A repo that keeps its own `validate-docs.yml`** (`keep_local` in `.project-os-sync`, as here) adds the same step by hand.
+- **A repo that keeps its own `validate-docs.yml`** (`keep_local` in `.project-os-sync`, as here) adds the same step by hand. This repo's was added with the sync of e001738.
 - **`CLAUDE.md` lists the new instruction file.** The validator's INDEX-COVERAGE warning names it until the line `- Test runs and CI results you can watch: tools/instructions/TEST-RUNS.md` is added under "Reference instructions".
 - **A person who wants the segment on their own status line** adds the command in ADAPTER.md, "Tests and CI on the status line". The template never writes `statusLine`.
 - **A Gradle test note that wants finer progress** adds `--init-script tools/scripts/gradle-test-progress.gradle` to its `command:`. Nothing changes until it does.
@@ -61,7 +61,7 @@ What changed for someone using a synced repo:
 
 ## Follow-ups
 
-- [ ] Release the cockpit into the template's `tools/cockpit/` (Edwin's decision: the release also carries FEAT-0157 and FEAT-0159, still in review).
+- [x] Release the cockpit into the template's `tools/cockpit/`: project-os e001738, on Edwin's word on 2026-10-22. It also carries FEAT-0157 and FEAT-0159, whose walks are still owed. The template was pushed, its CI is green, and every repo under ~/Dev/repos took the sync that day; their CLAUDE.md files list TEST-RUNS.md.
 - [ ] `npm run build` in project-os-cockpit's `desktop/` at the next restart of the desktop app; until then the cockpit's stale-build test fails.
 - [ ] Walk TST-0051 on a scratch branch.
-- [ ] Add the upload step to your-trainer's `android-tests.yml` and `ios-tests.yml`. Their latest runs, and link-check's, have been red on cc90d5a since 2026-10-17 and 2026-10-19.
+- [ ] Run your-trainer's `android-tests.yml` and `ios-tests.yml` tests through `run-tests.py`, then add the upload step. They call `./gradlew` and `xcodebuild` directly, so today there is no run file to upload. Their latest runs, and link-check's, have been red on cc90d5a since 2026-10-17 and 2026-10-19.

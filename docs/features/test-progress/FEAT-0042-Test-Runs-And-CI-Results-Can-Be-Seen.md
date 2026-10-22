@@ -78,7 +78,7 @@ On 2026-10-22, in the template:
 - In project-os-cockpit: `tests/test_test_runs.py`, 27 pass; the full suite 2281 passed, 11 skipped, 1 failed (`test_desktop_build_is_not_stale`, which waits for `npm run build` at the desktop app's next restart).
 - Live: `ci-status.py` against GitHub for project-os and your-trainer; the Gradle init script on a three-test project through `run-tests.py`.
 
-Not yet: the TST-0051 walk, and the cockpit's release into the template's `tools/cockpit/`.
+Released: the cockpit's Tests page reached the template's `tools/cockpit/` in project-os e001738, and every repo under ~/Dev/repos synced it on 2026-10-22. Not yet: the TST-0051 walk and the independent review.
 
 ## Links
 
