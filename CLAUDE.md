@@ -27,6 +27,7 @@ These files contain detailed rules. Read them when performing the related operat
 - Hook contracts: tools/instructions/HOOKS.md
 - Markdown formatting: tools/instructions/MARKDOWN.md
 - Acceptance tests and the release walk: tools/instructions/TESTING.md
+- Test runs and CI results you can watch: tools/instructions/TEST-RUNS.md
 
 ## Skill playbooks (read before performing these operations)
 
