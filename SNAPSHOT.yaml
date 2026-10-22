@@ -33,22 +33,23 @@ counters:
   ADR: 50
   CHG:
     last_date: 20260916
-  FEAT: 42
+  FEAT: 43
   ISS: 110
   PHASE: 10
   REL: 0
-  REQ: 39
-  RISK: 8
-  TASK: 216
-  TST: 51
+  REQ: 40
+  RISK: 9
+  TASK: 219
+  TST: 52
   WF: 3
 
 focus:
-  task: ""
-  feature: "FEAT-0042"
+  task: "TASK-0217"
+  feature: "FEAT-0043"
   phase: ""
   issue: ""
-  # 2026-10-22: FEAT-0042 is the focus and built: TASK-0211 to TASK-0215 done in project-os 7aafe6c..6f31c4f, synced here; TASK-0216 done: built in project-os-cockpit (FEAT-0161) and released into the template in project-os e001738, which is pushed with green CI and synced into every repo under ~/Dev/repos. Left: the TST-0051 walk and the independent review. FEAT-0041 waits for Edwin's TST-0047 walk.
+  # 2026-10-22, later: FEAT-0043 is the focus: the pre-push run uses declared suites, keeps to a 15-minute budget, skips needs: [network] checks, and counts exit 75 as unrunnable (TASK-0217 to TASK-0219), after your-trainer's push took 2.5 hours and was refused. FEAT-0042 waits for its TST-0051 walk and review.
+  # 2026-10-22: FEAT-0042 was the focus and is built: TASK-0211 to TASK-0215 done in project-os 7aafe6c..6f31c4f, synced here; TASK-0216 done: built in project-os-cockpit (FEAT-0161) and released into the template in project-os e001738, which is pushed with green CI and synced into every repo under ~/Dev/repos. Left: the TST-0051 walk and the independent review. FEAT-0041 waits for Edwin's TST-0047 walk.
   # 2026-10-21: TASK-0205 (ISS-0108) and TASK-0206 (ISS-0109) are done in project-os a76657d, for your-trainer TASK-1127: a command per platform, hand steps, the budget line, the ride script and its import. Not synced anywhere yet; both issues stay open for what is left (CHG-20261021).
   # 2026-10-14: FEAT-0041 is built: TASK-0198 to TASK-0203 done, in project-os 96cfc97, 1e09218 and 5307fd6, synced here and into project-os-cockpit (032a6f8). It waits for Edwin's TST-0047 walk, after cockpit FEAT-0157 is built (Edwin: implement the rest of PHASE-046 first, then test), and then its independent review. Not pushed.
   note: "2026-09-27: PHASE-0010 carries out the release test redesign Edwin approved (ADR-0050). TASK-0187, the rename, is done in the project-os template (not pushed, not synced anywhere). Stage 2 is done: TASK-0188 (Expect lines marked per platform), TASK-0189 (procedure groups with a start line) and TASK-0191 (what changed per section and platform), in the template, not pushed. Stage 3 is done: TASK-0190 (the section page and its JSON, TESTING.md rule 10) and TASK-0194 (the procedure skill). Stage 4 is done: TASK-0192 (the length check, a warning) and TASK-0193 (the release-test-prep skill). Stage 5 is done: the template is synced to project-os-cockpit and your-trainer, each with its own renames (cockpit TASK-0639, your-trainer TASK-0979), and the cockpit's release test page is built (stage 6, FEAT-0155). TASK-0195 stays doing for the Equipment pilot (stage 7, your-trainer TASK-0975). The section word budget waits for the pilot (REQ-0036). PHASE-0009 stays active for its one waiting exit criterion. Open elsewhere: the cockpit's SNAPSHOT.yaml declares items.releases twice."
@@ -158,6 +159,16 @@ items:
       goal: "Forward home for work that is wanted but unscheduled: deferred items descoped from a parent, and tracked-but-unplanned issues that belong to no active phase"
 
   features:
+    FEAT-0043:
+      file: docs/features/quick-pre-push/FEAT-0043-A-Push-Waits-Minutes-Not-Hours.md
+      status: doing
+      owner: user:edwin
+      phase: ""
+      requirements: [REQ-0040]
+      tasks: [TASK-0217, TASK-0218, TASK-0219]
+      tests: [TST-0052]
+      related: [FEAT-0042, ADR-0025, RISK-0009]
+      note: "STARTED 2026-10-22 on Edwin's request after your-trainer's pre-push ran 132 commands for 2.5 hours and was refused for a simulator crash and an unpublished website: 'We cannot be held hostage to the testing frameworks and the tests'. No phase: one feature."
     FEAT-0042:
       file: docs/features/test-progress/FEAT-0042-Test-Runs-And-CI-Results-Can-Be-Seen.md
       status: doing
@@ -447,6 +458,18 @@ items:
   # Pruned: FEAT-0001 through FEAT-0006 (all done, PHASE-0001). Notes preserved under docs/features/.
 
   tasks:
+    TASK-0217:
+      file: docs/features/quick-pre-push/plan/tasks/TASK-0217-The-Pre-Push-Run-Uses-The-Declared-Suites-And-Keeps-To-A-Budget.md
+      status: doing
+      parent: FEAT-0043
+    TASK-0218:
+      file: docs/features/quick-pre-push/plan/tasks/TASK-0218-A-Test-Note-Says-What-It-Needs-And-The-Pre-Push-Run-Skips-Network-Checks.md
+      status: doing
+      parent: FEAT-0043
+    TASK-0219:
+      file: docs/features/quick-pre-push/plan/tasks/TASK-0219-A-Broken-Environment-Exits-75-And-Counts-As-Unrunnable.md
+      status: doing
+      parent: FEAT-0043
     TASK-0211:
       file: docs/features/test-progress/plan/tasks/TASK-0211-The-Runner-Writes-A-Progress-File-And-One-Log-Per-Command.md
       status: done
@@ -2633,21 +2656,21 @@ items:
 
 metrics:
   counts:
-    features_total: 42
+    features_total: 43
     features_done: 37
     phases_total: 11
     phases_done: 8
-    tasks_total: 216
+    tasks_total: 219
     tasks_done: 208
-    tests_total: 40
+    tests_total: 41
     tests_passing: 0
     tests_failing: 0
     issues_open: 14
     issues_triage: 0
     tasks_deferred: 0
     issues_deferred: 5
-    requirements_total: 39
+    requirements_total: 40
     requirements_implemented: 34
-    risks_open: 4
+    risks_open: 5
     releases_total: 0
     decisions_total: 36

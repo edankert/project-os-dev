@@ -1,0 +1,41 @@
+---
+type: "[[requirement]]"
+id: REQ-0040
+aliases: ["REQ-0040"]
+title: "The pre-push hook holds a push for no longer than its budget, and refuses it only when a test that needs nothing outside the commit fails"
+status: approved
+phase: ""
+owner: user:edwin
+created: 2026-10-22
+updated: 2026-10-22
+source: ["Edwin, 2026-10-22: 'We cannot be held hostage to the testing frameworks and the tests, can you fix this?'"]
+priority: high
+scope: "tools/scripts/run-tests.py --pre-push and tools/scripts/hooks/pre-push"
+acceptance:
+  - "With prepush.suite_commands declared, the pre-push run runs those commands and no note's own command"
+  - "The pre-push run ends within its budget plus the kill grace period, marks what it did not run as skipped, and does not refuse the push for it"
+  - "A note whose needs: include a value in prepush.skip_needs is skipped in the pre-push run, and runs in every other run"
+  - "A command that exits 75 is unrunnable, in every mode"
+implements: "[[FEAT-0043-A-Push-Waits-Minutes-Not-Hours]]"
+verifies: []
+related: ["[[ADR-0025]]", "[[RISK-0009-A-Quicker-Pre-Push-Lets-More-Failures-Reach-CI]]"]
+tests: ["[[TST-0052-The-Pre-Push-Run-Keeps-To-Its-Budget-And-Blocks-Only-On-A-Real-Failure]]"]
+---
+
+# A push is held only by a real failure, and only for a set time
+
+## Statement
+
+The pre-push hook SHALL finish within the repo's pre-push budget, 15 minutes by default, plus the kill grace period. It SHALL refuse a push only when a command it ran ended `failing`. A command it did not reach, a check that needs something outside the commit, and a command that reported a broken environment SHALL NOT refuse a push. Runs other than the pre-push run SHALL behave as before, apart from exit 75, so CI remains the verdict (ADR-0025).
+
+## Acceptance Criteria
+
+- [ ] With `prepush.suite_commands` declared, the pre-push run runs those commands and no note's own command — evidence:
+- [ ] The pre-push run ends within its budget plus the grace period, marks the rest `skipped`, and exits 0 for it — evidence:
+- [ ] A note whose `needs:` include a skipped need is `skipped` in the pre-push run and runs in a plain run — evidence:
+- [ ] Exit 75 is `unrunnable` in every mode — evidence:
+
+## Traceability
+
+- Feature: [[FEAT-0043-A-Push-Waits-Minutes-Not-Hours]]
+- Test: [[TST-0052-The-Pre-Push-Run-Keeps-To-Its-Budget-And-Blocks-Only-On-A-Real-Failure]]
