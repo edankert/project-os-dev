@@ -6,8 +6,8 @@ title: "Requirement lifecycle closure — requirements advance with their featur
 status: done
 owner: user:edwin
 created: 2026-07-21
-updated: 2026-07-21
-verification_waiver: "docs/tooling change set; all three tasks done with mechanical verification recorded per task (validator fixture across six paths, generate-adapters --check, hardened validator clean over project-os and project-os-dev)"
+updated: 2026-10-24
+verification_waiver: "docs/tooling change set; all three tasks done with mechanical verification recorded per task (validator fixture across six paths, generate-adapters --check, hardened validator clean over project-os and project-os-dev) Renewed 2026-10-24 to 2027-01-22: this work finished in July 2026, and the checks recorded above are still the evidence it rests on; no test note was written for it then or since."
 reviewed_by: model:claude-opus-4-8
 review_date: 2026-07-21
 review_verdict: approved
@@ -17,7 +17,7 @@ requirements: [REQ-0014]
 related: [ISS-0004, ADR-0006, REQ-0006]
 tasks: [TASK-0050, TASK-0051, TASK-0052]
 tests: []
-waiver_expires: 2026-10-23
+waiver_expires: 2027-01-22
 
 ---
 

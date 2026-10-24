@@ -8,8 +8,8 @@ phase: "[[PHASE-0001-Documentation-System-Foundations]]"
 platform:
 owner: user:edwin
 created: 2026-07-17
-updated: 2026-07-17
-verification_waiver: "docs/tooling change set; verified mechanically — dry-run against project-os-dev (baseline resolution: 11 diverged files fast-forward with --baseline 77b4d5e), validate-fleet table over 10 repos"
+updated: 2026-10-24
+verification_waiver: "docs/tooling change set; verified mechanically — dry-run against project-os-dev (baseline resolution: 11 diverged files fast-forward with --baseline 77b4d5e), validate-fleet table over 10 repos Renewed 2026-10-24 to 2027-01-22: this work finished in July 2026, and the checks recorded above are still the evidence it rests on; no test note was written for it then or since."
 source: []
 parent: "[[FEAT-0010-Template-Completeness-Program]]"
 fixes: []
@@ -19,7 +19,7 @@ depends: [TASK-0041]
 blocks: []
 related: []
 tests: []
-waiver_expires: 2026-10-23
+waiver_expires: 2027-01-22
 
 ---
 

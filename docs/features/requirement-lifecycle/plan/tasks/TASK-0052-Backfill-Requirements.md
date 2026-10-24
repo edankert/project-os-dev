@@ -7,8 +7,8 @@ status: done
 phase: "[[PHASE-0001-Documentation-System-Foundations]]"
 owner: user:edwin
 created: 2026-07-21
-updated: 2026-07-21
-verification_waiver: "documentation backfill verified by re-running the hardened validator over project-os-dev: REQ-STALE silent on all 15 requirements, REQ-BOXES silent, 0 errors"
+updated: 2026-10-24
+verification_waiver: "documentation backfill verified by re-running the hardened validator over project-os-dev: REQ-STALE silent on all 15 requirements, REQ-BOXES silent, 0 errors Renewed 2026-10-24 to 2027-01-22: this work finished in July 2026, and the checks recorded above are still the evidence it rests on; no test note was written for it then or since."
 source: []
 parent: "[[FEAT-0012-Requirement-Lifecycle-Closure]]"
 effort: M
@@ -17,7 +17,7 @@ depends: [TASK-0050]
 blocks: []
 related: [ADR-0006, ISS-0004]
 tests: []
-waiver_expires: 2026-10-23
+waiver_expires: 2027-01-22
 
 ---
 

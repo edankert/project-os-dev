@@ -7,8 +7,8 @@ status: done
 phase: "[[PHASE-0001-Documentation-System-Foundations]]"
 owner: user:edwin
 created: 2026-07-21
-updated: 2026-07-21
-verification_waiver: "docs-only change set; verified mechanically — validate-docs clean on template + project-os-dev, Allowed: lines byte-identical (load_allowed_status unaffected), generate-adapters --check clean after regeneration"
+updated: 2026-10-24
+verification_waiver: "docs-only change set; verified mechanically — validate-docs clean on template + project-os-dev, Allowed: lines byte-identical (load_allowed_status unaffected), generate-adapters --check clean after regeneration Renewed 2026-10-24 to 2027-01-22: this work finished in July 2026, and the checks recorded above are still the evidence it rests on; no test note was written for it then or since."
 source: []
 parent: "[[FEAT-0011-Deferral-Descoping]]"
 effort: S
@@ -17,7 +17,7 @@ depends: []
 blocks: [TASK-0047, TASK-0048]
 related: [ADR-0005]
 tests: []
-waiver_expires: 2026-10-23
+waiver_expires: 2027-01-22
 
 ---
 

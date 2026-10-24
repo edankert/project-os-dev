@@ -6,15 +6,15 @@ title: "Single state contract — state and transition rules are normative in on
 status: done
 owner: user:edwin
 created: 2026-07-25
-updated: 2026-07-25
+updated: 2026-10-24
 phase: "[[PHASE-0002-State-Model-Simplification]]"
 goal: "Collapse ~604 lines of state rules spread across five instruction files and three skills into one normative STATES.md that every other document links to, removing the duplication that let a corrected rule stay wrong in a fourth copy"
 requirements: [REQ-0018]
 related: [ISS-0006, ADR-0007, ADR-0008]
 tasks: [TASK-0057, TASK-0058, TASK-0059]
 tests: []
-verification_waiver: "docs/tooling change set verified mechanically across the fleet: validate-docs 0 errors on 10 repos, sync-snapshot --check 0 drift on 10 repos, cockpit suite 253 passed, completed-state invariant 2420/2420 with 0 regressions"
-waiver_expires: 2026-10-23
+verification_waiver: "docs/tooling change set verified mechanically across the fleet: validate-docs 0 errors on 10 repos, sync-snapshot --check 0 drift on 10 repos, cockpit suite 253 passed, completed-state invariant 2420/2420 with 0 regressions Renewed 2026-10-24 to 2027-01-22: this work finished in July 2026, and the checks recorded above are still the evidence it rests on; no test note was written for it then or since."
+waiver_expires: 2027-01-22
 
 ---
 

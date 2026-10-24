@@ -7,8 +7,8 @@ status: done
 phase: "[[PHASE-0001-Documentation-System-Foundations]]"
 owner: user:edwin
 created: 2026-07-21
-updated: 2026-07-21
-verification_waiver: "docs-only change set; verified mechanically — generate-adapters --check clean over 32 artifacts after regeneration, validate-docs clean on template"
+updated: 2026-10-24
+verification_waiver: "docs-only change set; verified mechanically — generate-adapters --check clean over 32 artifacts after regeneration, validate-docs clean on template Renewed 2026-10-24 to 2027-01-22: this work finished in July 2026, and the checks recorded above are still the evidence it rests on; no test note was written for it then or since."
 source: []
 parent: "[[FEAT-0012-Requirement-Lifecycle-Closure]]"
 effort: S
@@ -17,7 +17,7 @@ depends: []
 blocks: [TASK-0051, TASK-0052]
 related: [ADR-0006]
 tests: []
-waiver_expires: 2026-10-23
+waiver_expires: 2027-01-22
 
 ---
 

@@ -8,8 +8,8 @@ phase: "[[PHASE-0001-Documentation-System-Foundations]]"
 platform:
 owner: user:edwin
 created: 2026-07-17
-updated: 2026-07-18
-verification_waiver: "verified in the target repo: cockpit TST-0016 passing (11 endpoint tests; suite 201 passed/1 skipped; 2 mutation runs killed), independent review approved (model:claude-opus 2026-07-18); FEAT-0018 held in-review there pending human visual pass of the UI"
+updated: 2026-10-24
+verification_waiver: "verified in the target repo: cockpit TST-0016 passing (11 endpoint tests; suite 201 passed/1 skipped; 2 mutation runs killed), independent review approved (model:claude-opus 2026-07-18); FEAT-0018 held in-review there pending human visual pass of the UI Renewed 2026-10-24 to 2027-01-22: this work finished in July 2026, and the checks recorded above are still the evidence it rests on; no test note was written for it then or since."
 source: []
 parent: "[[FEAT-0010-Template-Completeness-Program]]"
 fixes: []
@@ -20,7 +20,7 @@ blocks: []
 related: []
 external: "../project-os-cockpit/docs/features/verification-health/FEAT-0018-Verification-Health-Surface.md"
 tests: []
-waiver_expires: 2026-10-23
+waiver_expires: 2027-01-22
 
 ---
 

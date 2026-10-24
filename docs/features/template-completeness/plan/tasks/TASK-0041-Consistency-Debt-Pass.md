@@ -8,8 +8,8 @@ phase: "[[PHASE-0001-Documentation-System-Foundations]]"
 platform:
 owner: user:edwin
 created: 2026-07-17
-updated: 2026-07-17
-verification_waiver: "docs/tooling change set; verified mechanically — validate-docs 0 errors on template + project-os-dev, negative-test of METRICS check passed, release taxonomy enforced (10 real violations detected in your-trainer)"
+updated: 2026-10-24
+verification_waiver: "docs/tooling change set; verified mechanically — validate-docs 0 errors on template + project-os-dev, negative-test of METRICS check passed, release taxonomy enforced (10 real violations detected in your-trainer) Renewed 2026-10-24 to 2027-01-22: this work finished in July 2026, and the checks recorded above are still the evidence it rests on; no test note was written for it then or since."
 source: []
 parent: "[[FEAT-0010-Template-Completeness-Program]]"
 fixes: []
@@ -19,7 +19,7 @@ depends: []
 blocks: [TASK-0042]
 related: [REQ-0009]
 tests: []
-waiver_expires: 2026-10-23
+waiver_expires: 2027-01-22
 
 ---
 

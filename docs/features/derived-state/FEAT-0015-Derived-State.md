@@ -6,15 +6,15 @@ title: "Derived state — SNAPSHOT.yaml is generated from the notes, deferral bo
 status: done
 owner: user:edwin
 created: 2026-07-25
-updated: 2026-07-25
+updated: 2026-10-24
 phase: "[[PHASE-0002-State-Model-Simplification]]"
 goal: "Stop writing state twice. Generate items/counters/metrics from note frontmatter at pre-commit, derive deferral provenance rather than hand-maintaining it, and advance routine task transitions from focus and close-out instead of asking an agent to type them"
 requirements: [REQ-0019, REQ-0020, REQ-0021]
 related: [ADR-0009, ADR-0005, ADR-0003, RISK-0002]
 tasks: [TASK-0060, TASK-0061, TASK-0062, TASK-0063, TASK-0064, TASK-0065, TASK-0072, TASK-0074]
 tests: []
-verification_waiver: "docs/tooling change set verified mechanically across the fleet: validate-docs 0 errors on 10 repos, sync-snapshot --check 0 drift on 10 repos, cockpit suite 253 passed, completed-state invariant 2420/2420 with 0 regressions"
-waiver_expires: 2026-10-23
+verification_waiver: "docs/tooling change set verified mechanically across the fleet: validate-docs 0 errors on 10 repos, sync-snapshot --check 0 drift on 10 repos, cockpit suite 253 passed, completed-state invariant 2420/2420 with 0 regressions Renewed 2026-10-24 to 2027-01-22: this work finished in July 2026, and the checks recorded above are still the evidence it rests on; no test note was written for it then or since."
+waiver_expires: 2027-01-22
 
 ---
 

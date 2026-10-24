@@ -7,8 +7,8 @@ status: done
 phase: "[[PHASE-0001-Documentation-System-Foundations]]"
 owner: user:edwin
 created: 2026-07-21
-updated: 2026-07-21
-verification_waiver: "docs-only change set; verified mechanically — generate-adapters regenerated (4 .mdc rules rewritten) and --check clean over all 32 artifacts; generated skills are pointers to the canonical playbooks"
+updated: 2026-10-24
+verification_waiver: "docs-only change set; verified mechanically — generate-adapters regenerated (4 .mdc rules rewritten) and --check clean over all 32 artifacts; generated skills are pointers to the canonical playbooks Renewed 2026-10-24 to 2027-01-22: this work finished in July 2026, and the checks recorded above are still the evidence it rests on; no test note was written for it then or since."
 source: []
 parent: "[[FEAT-0011-Deferral-Descoping]]"
 effort: S
@@ -17,7 +17,7 @@ depends: [TASK-0046]
 blocks: []
 related: [ADR-0005]
 tests: []
-waiver_expires: 2026-10-23
+waiver_expires: 2027-01-22
 
 ---
 

@@ -7,8 +7,8 @@ status: done
 phase: "[[PHASE-0001-Documentation-System-Foundations]]"
 owner: user:edwin
 created: 2026-07-21
-updated: 2026-07-21
-verification_waiver: "tooling change verified mechanically — synthetic fixture exercised REQ-STALE (direct and reverse link), REQ-PREMATURE, REQ-BOXES (incl. boxes outside the acceptance section correctly ignored) and the negative cases (all-ticked, mixed feature statuses, no implementing features); negative test confirmed the checks go quiet once requirements are advanced"
+updated: 2026-10-24
+verification_waiver: "tooling change verified mechanically — synthetic fixture exercised REQ-STALE (direct and reverse link), REQ-PREMATURE, REQ-BOXES (incl. boxes outside the acceptance section correctly ignored) and the negative cases (all-ticked, mixed feature statuses, no implementing features); negative test confirmed the checks go quiet once requirements are advanced Renewed 2026-10-24 to 2027-01-22: this work finished in July 2026, and the checks recorded above are still the evidence it rests on; no test note was written for it then or since."
 source: []
 parent: "[[FEAT-0012-Requirement-Lifecycle-Closure]]"
 effort: M
@@ -17,7 +17,7 @@ depends: [TASK-0050]
 blocks: []
 related: [ADR-0006, REQ-0014]
 tests: []
-waiver_expires: 2026-10-23
+waiver_expires: 2027-01-22
 
 ---
 

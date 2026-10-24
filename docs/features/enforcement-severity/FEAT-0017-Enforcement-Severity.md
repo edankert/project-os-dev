@@ -6,15 +6,15 @@ title: "Enforcement severity — every validator rule is an error or is deleted;
 status: done
 owner: user:edwin
 created: 2026-07-25
-updated: 2026-07-25
+updated: 2026-10-24
 phase: "[[PHASE-0002-State-Model-Simplification]]"
 goal: "End the permanent warning tier: give every check a disposition (promote with a dated cutover, or delete), clear the ~600 findings the fleet is carrying, and resolve the ADR-0007 cutover that arms today over undismantled debt"
 requirements: [REQ-0024]
 related: [ADR-0011, ADR-0007, ISS-0007]
 tasks: [TASK-0069, TASK-0070, TASK-0071]
 tests: []
-verification_waiver: "docs/tooling change set verified mechanically across the fleet: validate-docs 0 errors on 10 repos, sync-snapshot --check 0 drift on 10 repos, cockpit suite 253 passed, completed-state invariant 2420/2420 with 0 regressions"
-waiver_expires: 2026-10-23
+verification_waiver: "docs/tooling change set verified mechanically across the fleet: validate-docs 0 errors on 10 repos, sync-snapshot --check 0 drift on 10 repos, cockpit suite 253 passed, completed-state invariant 2420/2420 with 0 regressions Renewed 2026-10-24 to 2027-01-22: this work finished in July 2026, and the checks recorded above are still the evidence it rests on; no test note was written for it then or since."
+waiver_expires: 2027-01-22
 
 ---
 

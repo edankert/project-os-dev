@@ -7,8 +7,8 @@ status: done
 phase: "[[PHASE-0001-Documentation-System-Foundations]]"
 owner: user:edwin
 created: 2026-07-21
-updated: 2026-07-21
-verification_waiver: "one-line ordering change; verified by the cockpit repo's full test suite (223 passed, 1 skipped) after the edit; the deferral edit is mirrored identically in both copies (the canonical file otherwise carries newer unrelated work — do not wholesale-copy over it when syncing)"
+updated: 2026-10-24
+verification_waiver: "one-line ordering change; verified by the cockpit repo's full test suite (223 passed, 1 skipped) after the edit; the deferral edit is mirrored identically in both copies (the canonical file otherwise carries newer unrelated work — do not wholesale-copy over it when syncing) Renewed 2026-10-24 to 2027-01-22: this work finished in July 2026, and the checks recorded above are still the evidence it rests on; no test note was written for it then or since."
 source: []
 parent: "[[FEAT-0011-Deferral-Descoping]]"
 effort: XS
@@ -17,7 +17,7 @@ depends: []
 blocks: []
 related: [ADR-0005]
 tests: []
-waiver_expires: 2026-10-23
+waiver_expires: 2027-01-22
 
 ---
 

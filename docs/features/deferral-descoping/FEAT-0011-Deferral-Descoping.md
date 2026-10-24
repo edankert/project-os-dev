@@ -6,8 +6,8 @@ title: "Deferral as descoping — deferred items detach from parents and stay tr
 status: done
 owner: user:edwin
 created: 2026-07-21
-updated: 2026-07-21
-verification_waiver: "docs/tooling change set; all four tasks done with mechanical verification recorded per task (validator fixture, adapter --check, cockpit suite 223 passed); independent review approved"
+updated: 2026-10-24
+verification_waiver: "docs/tooling change set; all four tasks done with mechanical verification recorded per task (validator fixture, adapter --check, cockpit suite 223 passed); independent review approved Renewed 2026-10-24 to 2027-01-22: this work finished in July 2026, and the checks recorded above are still the evidence it rests on; no test note was written for it then or since."
 reviewed_by: model:claude-opus-4-8
 review_date: 2026-07-21
 review_verdict: approved
@@ -17,7 +17,7 @@ requirements: [REQ-0013]
 related: [ISS-0002, ADR-0005, REQ-0006]
 tasks: [TASK-0046, TASK-0047, TASK-0048, TASK-0049]
 tests: []
-waiver_expires: 2026-10-23
+waiver_expires: 2027-01-22
 
 ---
 
