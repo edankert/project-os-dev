@@ -8,7 +8,7 @@
 // `session.*` are the session's root, id and model.
 
 import type { On } from 'claude-code'
-import { describe, expect, test } from 'claude-code/testing'
+import { describe, expect, mock, test } from 'claude-code/testing'
 import { honoursPin, lineText, modelKey, parseHint, parseSegment, parseValidator, takeSegments } from '../hooks/register.ts'
 
 const ROOT = '/repo'
@@ -355,5 +355,67 @@ describe('the tests and CI segment on the line (FEAT-0042, TASK-0215)', () => {
     const before = segmentRuns(w)
     await new Promise(r => setTimeout(r, 3300))
     expect(segmentRuns(w)).toBe(before)
+  })
+})
+
+describe('a terminal that turns the line off (project-os-dev TASK-0220)', () => {
+  test('no line is drawn, and a segment beneath is left as it was', async ($, on) => {
+    mock.env(on, { PROJECT_OS_NO_LINE: '1' })
+    world(on, { band: false })
+    on('ui.render', { component: 'AbovePrompt' }, ($, e) => {
+      const { Box, Text } = $.ui.resolve(e)
+      return h(Box, { key: 'segment:test', flexDirection: 'row' }, h(Text, {}, ' · 3 need you'))
+    })
+    await $.session.start({ cwd: ROOT, surface: null, isInteractive: true } as any)
+    await settle()
+    const ui = await $.ui.mount({ plugin: 'project-os', surface: 'terminal', ...BAND })
+    expect(await ui.find({ key: 'project-os:line' })).toBeUndefined()
+    expect(await ui.find({ type: 'Text', text: /FEAT-0157/ })).toBeUndefined()
+    expect((await ui.find({ key: 'segment:test' }))!.text).toBe(' · 3 need you')
+  })
+
+  test('the wrong-model warning is still drawn and still told to the model', async ($, on) => {
+    mock.env(on, { PROJECT_OS_NO_LINE: '1' })
+    world(on, { model: 'claude-sonnet-5-5' })
+    on('prompt.context', () => ({ blocks: [] }))
+    await $.session.start({ cwd: ROOT, surface: null, isInteractive: true } as any)
+    await settle()
+    const ui = await $.ui.mount({ plugin: 'project-os', surface: 'terminal', ...BAND })
+    expect(await ui.find({ key: 'project-os:line' })).toBeUndefined()
+    expect(await ui.find({ type: 'Text', text: /This session runs claude-sonnet-5-5/ })).toBeDefined()
+    const ctx = await $.prompt.context({ blocks: [] } as any)
+    expect(ctx.blocks.some(b => b.name === 'projectOsModel')).toBe(true)
+  })
+
+  test('CI is still fetched, and nothing else the line needs is run', async ($, on) => {
+    mock.env(on, { PROJECT_OS_NO_LINE: '1' })
+    const w = world(on, { toolMs: 50 })
+    await $.session.start({ cwd: ROOT, surface: null, isInteractive: true } as any)
+    await sed($)
+    await settle()
+    expect(w.runs.some(r => r[1] === 'tools/scripts/ci-status.py')).toBe(true)
+    expect(hintRuns(w)).toBe(0)
+    expect(segmentRuns(w)).toBe(0)
+    expect(w.runs.some(r => r[1] === 'tools/scripts/validate-docs.sh')).toBe(false)
+  })
+
+  test('the close-out marker is still left', async ($, on) => {
+    mock.env(on, { PROJECT_OS_NO_LINE: '1' })
+    const w = world(on, { prints: ['all-1\ndocs-1\n', 'all-1\ndocs-1\n', 'all-2\ndocs-1\n'] })
+    await $.session.start({ cwd: ROOT, surface: null, isInteractive: true } as any)
+    await settle()
+    await $.turn.start({ turnId: 't1', text: 'go' } as any)
+    await sed($)
+    await $.classic.Stop({ session_id: 's-1' } as any)
+    expect(markers(w)).toHaveLength(1)
+  })
+
+  test('an empty value leaves the line on', async ($, on) => {
+    mock.env(on, { PROJECT_OS_NO_LINE: '' })
+    world(on)
+    await $.session.start({ cwd: ROOT, surface: null, isInteractive: true } as any)
+    await settle()
+    const ui = await $.ui.mount({ plugin: 'project-os', surface: 'terminal', ...BAND })
+    expect((await ui.find({ key: 'project-os:line' }))!.text).toContain('FEAT-0157 doing')
   })
 })

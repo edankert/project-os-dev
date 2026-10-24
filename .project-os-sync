@@ -1,5 +1,5 @@
-baseline_sha: "608b586c7f941e19cd4d65611db1217ac6fa4327"
-synced: "2026-10-22T18:52Z"
+baseline_sha: "fbf672e385fc0daf7f23679e7c374d2bc2d01b06"
+synced: "2026-10-24T19:19Z"
 source: "/Users/Edwin/Dev/repos/project-os"
 keep_local:
   - ".github/workflows/validate-docs.yml"   # checks out ../project-os beside the repo, because its TST-* commands run the template's harnesses

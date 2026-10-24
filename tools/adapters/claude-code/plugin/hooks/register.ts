@@ -265,7 +265,23 @@ const st: {
   /** Tool calls running now; a push runs its tests inside one. */
   tools?: number
   polling?: boolean
+  /** Whether PROJECT_OS_NO_LINE is set, read once: a process's environment
+   *  does not change. */
+  noLine?: Promise<boolean>
 } = {}
+
+/** Whether this session's terminal turned the line off: `PROJECT_OS_NO_LINE`
+ *  set to any non-empty value, in a terminal that shows the same facts some
+ *  other way (project-os-dev TASK-0220). The wrong-model warning, the
+ *  close-out marker and the CI fetch stay. */
+function lineOff($: EngineInterface): Promise<boolean> {
+  st.noLine ??= Promise.resolve()
+    // The engine wants the name as a literal here, so it can list what a
+    // module reads.
+    .then(() => $.env.get('PROJECT_OS_NO_LINE'))
+    .then(v => typeof v === 'string' && v !== '', () => false)
+  return st.noLine
+}
 
 /** Re-reads the line's facts, one refresh at a time; a request that arrives
  *  while one runs makes it run once more. Never awaited by a hook. */
@@ -280,6 +296,13 @@ async function refreshLoop($: EngineInterface): Promise<void> {
   do {
     st.again = false
     const root = await $.session.root()
+    if (await lineOff($)) {
+      // Nothing draws the line's facts, so only CI is fetched: other readers
+      // use .project-os/ci/latest.json.
+      await run($, ['python3', 'tools/scripts/ci-status.py', '--repo-root', root, '--max-age', '300', '--quiet'], root,
+        { timeoutMs: 30_000 })
+      continue
+    }
     const hint = await run($, ['bash', `${adapterDir($)}/hooks/model-routing-hint.sh`], root,
       { stdin: '{}', env: { CLAUDE_PROJECT_DIR: root } })
     const read = hint && hint.exitCode === 0 ? parseHint(hint.stdout) : {}
@@ -315,6 +338,11 @@ async function readSegment($: EngineInterface, root: string): Promise<void> {
  *  The tests of a push run inside one tool call, and no turn event fires until
  *  it ends. Stops by itself when neither holds. */
 function poll($: EngineInterface): void {
+  if (st.polling) return
+  void lineOff($).then(off => { if (!off) startPoll($) }).catch(() => undefined)
+}
+
+function startPoll($: EngineInterface): void {
   if (st.polling) return
   st.polling = true
   const later = (f: () => void): void => {
@@ -405,6 +433,12 @@ export const register: Register = on => {
     // A plugin reloaded mid-session hears no session.start.
     if (!st.started) refresh($)
     const { Box, Text } = $.ui.resolve(e)
+    if (await lineOff($)) {
+      // No line: what is beneath stays as it was, segments included, and the
+      // warning is a row of its own below it.
+      if (!st.warning) return beneath
+      return h(Box, { flexDirection: 'column' }, beneath, h(Text, { color: 'warning', wrap: 'wrap' }, st.warning)) as typeof beneath
+    }
     const text = lineText(facts)
     const { segments, rest } = takeSegments(beneath)
     const line = h(Box, { key: LINE_KEY, flexDirection: 'row' },

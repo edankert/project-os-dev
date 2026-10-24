@@ -138,6 +138,11 @@ check "--wait exits 0 when the run passed" "$([[ $code -eq 0 ]] && has "$out" "â
 reset_gh; runs 1 '[]'
 out="$(python3 "$CI_STATUS" --repo-root "$R" --wait --interval 0.1 --appear 0.3 2>&1)"; code=$?
 check "--wait gives up, exit 0, when no run starts" "$([[ $code -eq 0 ]] && has "$out" "no CI run started"; echo $?)" "$code: $out"
+R="$TMP/wait-running"; repo "$R"; reset_gh
+runs 1 '[run(51, "validate-docs", "in_progress", "", head, "2026-10-22T13:00:00Z")]'
+out="$(python3 "$CI_STATUS" --repo-root "$R" --wait --interval 0.1 --appear 5 --timeout 0.5 2>&1)"; code=$?
+saved="$(python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); print(d["workflows"][0]["latest"]["status"])' "$R/.project-os/ci/latest.json" 2>&1)"
+check "--wait saves a run in progress while it waits (TASK-0221)" "$([[ $code -eq 0 && "$saved" == "in_progress" ]]; echo $?)" "$code: $saved: $out"
 
 # --- it fails nothing when CI cannot be asked -------------------------------------------
 R="$TMP/nogh"; repo "$R"; reset_gh

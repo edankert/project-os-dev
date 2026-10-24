@@ -203,6 +203,7 @@ Claude Code runs the plugin from the repo's folder; it makes no copy. A sync tha
 - **A session on the wrong model is named** (HC-011): a warning row above the project line, and the same sentence in the model's context.
 - **The project line above the prompt** (HC-012): for example `FEAT-0157 doing · PHASE-046 · 2 validator errors · 61 review-stale · route: implement here`. It is read at session start, when a turn changes `SNAPSHOT.yaml` or `docs/`, and when a turn starts after they changed in between.
 - **The tests and CI segment at the end of that line** (project-os-dev FEAT-0042): for example `tests 44/139 ✗1 ⏱2 ▶ TST-0270 8m` while a test run is in progress, and `CI ✗ android-tests 8bf1562` while the latest CI run of a workflow on the branch is red. It comes from `tools/scripts/test-status.py --segment`, read with the rest of the line. While a tool call runs, as `git push` does while the pre-push hook runs the tests, or while a run is shown as running, it is re-read every three seconds. Between turns the plugin also runs `tools/scripts/ci-status.py --max-age 300` in the background, so the segment knows CI's state without the drawing touching the network.
+- **A terminal can turn the line off** (project-os-dev TASK-0220). With `PROJECT_OS_NO_LINE` set to any non-empty value in the session's environment, the plugin draws no line. It is for a terminal that already shows the same facts some other way, such as one started by a program that draws them beside the terminal. The wrong-model warning is still drawn and still added to the model's context, the close-out marker is still left, and `ci-status.py --max-age 300` still runs between turns. The routing hint, the segment script and the validator are not run for the line, because nothing would show them. An empty value leaves the line on.
 
 Its tests run with `claude plugin test tools/adapters/claude-code/plugin`. Use the binary itself: a shell alias that puts an option before `plugin` makes the command refuse to run.
 
@@ -229,6 +230,7 @@ There is one line above the Claude Code prompt, and the project-os plugin draws 
 7. **Each plugin refreshes the band itself**, with `$.ui.invalidate("ui.render")` when its facts change; the whole chain redraws. No hook computes anything slow while drawing.
 8. **A fact that cannot be read is left out, never shown as zero.**
 9. **The wrong-model warning is not part of the line.** It is a row of its own just above it.
+10. **With `PROJECT_OS_NO_LINE` set, there is no line** ("What the plugin does"). The project-os plugin returns the tree beneath unchanged, adding only the warning row below it when there is one. Another plugin's segment is then drawn alone, as when the project-os plugin is not loaded (rule 4).
 
 ## Tests and CI on the status line
 

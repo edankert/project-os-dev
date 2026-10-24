@@ -34,12 +34,12 @@ counters:
   CHG:
     last_date: 20260916
   FEAT: 43
-  ISS: 110
+  ISS: 111
   PHASE: 10
   REL: 0
   REQ: 40
   RISK: 9
-  TASK: 219
+  TASK: 223
   TST: 52
   WF: 3
 
@@ -222,7 +222,7 @@ items:
       status: done
       owner: user:edwin
       phase: "[[PHASE-0007]]"
-      tasks: [TASK-0134, TASK-0135, TASK-0136, TASK-0137, TASK-0142]
+      tasks: [TASK-0134, TASK-0135, TASK-0136, TASK-0137, TASK-0142, TASK-0223]
       issues: [ISS-0068]
     FEAT-0036:
       file: docs/features/backlog-clearance/FEAT-0036-The-Backlogs-Are-Cleared-Once.md
@@ -2660,8 +2660,8 @@ metrics:
     features_done: 37
     phases_total: 11
     phases_done: 8
-    tasks_total: 219
-    tasks_done: 211
+    tasks_total: 221
+    tasks_done: 213
     tests_total: 41
     tests_passing: 0
     tests_failing: 0

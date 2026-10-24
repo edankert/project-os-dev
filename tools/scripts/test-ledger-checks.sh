@@ -95,6 +95,16 @@ def gate(entries):
     return "[VERIFY-ACCEPTANCE] FEAT-0001" in out
 check("the gate is quiet when the ledger passes the check", not gate([good]))
 check("the gate warns when the ledger has no verdict for it", gate([]))
+# project-os-dev ISS-0111: a check CI runs on one platform, through `commands:`,
+# is settled by CI, as release-test.py counts it, and its command is still checked
+(e2e / "tests").mkdir(exist_ok=True); (e2e / "tests/test_a.py").write_text("def test_a():\n    pass\n")
+def per_platform(cmd):
+    (e2e / "docs/tests/TST-0001-A.md").write_text('---\ntype: "[[test]]"\nid: TST-0001\ntitle: "A"\nstatus: active\nlevel: acceptance\ncovers: ["[[FEAT-0001-X]]"]\ncommands:\n  app: "%s"\nowner: user:edwin\ncreated: 2026-09-18\nupdated: 2026-09-18\n---\n# A\n' % cmd)
+    (e2e / "docs/releases/ledgers/WORKING-app.json").write_text(json.dumps({"platform": "app", "entries": []}))
+    return subprocess.run([sys.executable, sys.argv[1], "--repo-root", str(e2e)], capture_output=True, text=True).stdout
+out = per_platform("python3 -m pytest tests/test_a.py")
+check("a check CI runs on one platform settles the gate with no ledger verdict", "[VERIFY-ACCEPTANCE] FEAT-0001" not in out and "[VERIFY-COMMAND] FEAT-0001" not in out)
+check("a per-platform command that names a missing file draws VERIFY-COMMAND", "[VERIFY-COMMAND] FEAT-0001" in per_platform("python3 -m pytest tests/test_gone.py"))
 # project-os-dev ISS-0063: a manual check lives under docs/tests/acceptance/
 loc = Path(tempfile.mkdtemp())
 def placed(rel, **fm):

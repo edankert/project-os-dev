@@ -382,6 +382,25 @@ def _ledger_cleared(root):
     return cleared
 
 
+def _test_commands(fm):
+    """The commands that test a note: its `command:`, or each platform's in `commands:`.
+
+    `commands.<platform>` is a command CI runs on that platform
+    (project-os-dev ISS-0108), and `release-test.py` counts the check as
+    automated there. The gate has to agree, or a check CI runs on Android is
+    reported unsettled although no sheet will ever owe it (ISS-0111). An empty
+    value is skipped: CHECK-COMMANDS already reports it.
+    """
+    command = str(fm.get("command", "") or "").strip()
+    if command:
+        return [command]
+    commands = fm.get("commands")
+    if not isinstance(commands, dict):
+        return []
+    return [v.strip() for _, v in sorted(commands.items(), key=lambda kv: str(kv[0]))
+            if isinstance(v, str) and v.strip()]
+
+
 def _acceptance_is_settled(note_id, note_index, ledger_cleared=None):
     """Whether a manual test's verdict settles it (ADR-0034).
 
@@ -4262,13 +4281,15 @@ def validate(root, report):
                         # because an acceptance check with a command: is automated
                         # (TESTING.md, "When to create", rule 3) and has no mark to
                         # settle. A manual test is still held to `passing` and freshness.
-                        if tst in note_index and has_value((note_index[tst][1] or {}).get("command")):
+                        # A per-platform `commands:` map counts the same way: CI runs
+                        # it on that platform, as `release-test.py` reads it (ISS-0111).
+                        tst_commands = _test_commands(note_index[tst][1] or {}) if tst in note_index else []
+                        if tst_commands:
                             # ...unless the command names something that no longer
                             # exists (ported from project-os-cockpit's ADR-0038):
                             # a renamed test file leaves a command that runs
                             # nothing, and nothing would say so.
-                            tst_command = str((note_index[tst][1] or {}).get("command", "") or "").strip()
-                            if resolve_command(tst_command, root) == CMD_BROKEN:
+                            if any(resolve_command(c, root) == CMD_BROKEN for c in tst_commands):
                                 promotion_emit(report, "VERIFY-COMMAND", grandfathered, item_id)(
                                     "VERIFY-COMMAND",
                                     "%s is %s but linked automated test %s has a broken command -- "

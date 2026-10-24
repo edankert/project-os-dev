@@ -407,10 +407,16 @@ def wait(root, interval, timeout, appear):
             return 0
         if runs:
             states = ", ".join("%s %s" % (r.get("workflowName"), r.get("conclusion") or r.get("status")) for r in runs)
+            done = all(r.get("status") == "completed" for r in runs)
             if states != last:
                 print("   %s" % states, flush=True)
                 last = states
-            if all(r.get("status") == "completed" for r in runs):
+                # Save what runs now, so a reader of the saved file shows CI
+                # running while this waits, not only after it ends
+                # (project-os-dev TASK-0221).
+                if not done:
+                    refresh(root, None, 30)
+            if done:
                 break
         elif time.monotonic() - start > appear:
             print("ci-status: no CI run started for %s after %ds; is the commit pushed, and does a workflow run on %s?"

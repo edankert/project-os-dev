@@ -105,6 +105,7 @@ Every key is optional: `done` and `total` are counts of whatever the command run
 ```
 
 - `ci-status.py` writes it from `gh run list` on the current branch: for each workflow, the newest run and the newest completed one.
+- `ci-status.py --wait` also writes it each time a run on the pushed commit changes state, while any is still running, so a reader shows CI running during the wait and not only after it.
 - A workflow is **red** when `last_finished.conclusion` is `failure`, `timed_out` or `startup_failure`, and stays red until a later run of it succeeds. It is **running** when `latest.status` is not `completed`.
 - `failing_tests` comes from the run's `project-os-test-run-*` artifacts, the run file above uploaded by the workflow (`details: "artifact"`). Without the artifact, `failing_jobs` names the failed jobs from `gh run view` (`details: "jobs"`). Both stay empty for a run that passed.
 - `error` is empty, or one sentence saying why the fetch did not happen: no `gh`, not logged in, no network, or an `origin` that is not on GitHub. The previous `workflows` are kept beside it.

@@ -111,7 +111,8 @@ out="$(validate "$TMP/acceptance")"; code=$?
 check "an acceptance-level command: test at active owes no mark" "$(printf '%s' "$out" | grep -q 'VERIFY-ACCEPTANCE'; [[ $? -ne 0 ]]; echo $?)" "$(printf '%s' "$out" | grep VERIFY | head -1)"
 
 # 2. the same test stamped passing with last_run: COMMAND-VERDICT warns, exit 0
-fixture "$TMP/stamped" $'status: passing\nlast_run: "2026-09-03T00:00Z"\nexit_code: 0'
+# A test at passing carries its review (REVIEW, an error since 2026-10-23, ADR-0011).
+fixture "$TMP/stamped" $'status: passing\nlast_run: "2026-09-03T00:00Z"\nexit_code: 0\nreviewed_by: user:edwin\nreview_verdict: approved'
 out="$(validate "$TMP/stamped")"; code=$?
 check "a stamped command: test draws COMMAND-VERDICT" "$(printf '%s' "$out" | grep -q 'COMMAND-VERDICT'; echo $?)" "$(printf '%s' "$out" | tail -2 | tr '\n' ' ')"
 check "COMMAND-VERDICT is a warning before the cutover" "$(printf '%s' "$out" | grep -q 'WARN.*COMMAND-VERDICT'; echo $?)"
@@ -129,7 +130,9 @@ out="$(validate "$TMP/manual-empty")"; code=$?
 check "an empty command: is a manual test; at ready it still fails the gate" "$( { [[ $code -ne 0 ]] && printf '%s' "$out" | grep -q 'VERIFY\].*TST-0001'; }; echo $?)"
 # 3c. a manual test at passing with a fresh last_verified: passes; a stale one fails
 fixture "$TMP/manual-fresh" "status: passing
-last_verified: \"$(date -u +%Y-%m-%d)\"" 'entrypoint: ""'
+last_verified: \"$(date -u +%Y-%m-%d)\"
+reviewed_by: user:edwin
+review_verdict: approved" 'entrypoint: ""'
 out="$(validate "$TMP/manual-fresh")"; code=$?
 check "a manual test at passing with a fresh last_verified passes the gate" "$code" "$(printf '%s' "$out" | grep ERROR | head -1)"
 fixture "$TMP/manual-stale" $'status: passing\nlast_verified: "2025-01-01"' 'entrypoint: ""'
