@@ -127,3 +127,29 @@ The template's `validate-docs.yml` uploads `.project-os/runs/` after the test st
 ```
 
 `include-hidden-files` is needed because the folder's name starts with a dot. The job's name in the artifact's name keeps two jobs of one run from colliding; a matrix job adds `-${{ strategy.job-index }}`. `ci-status.py` downloads every artifact whose name starts with `project-os-test-run` and reads each one's `latest.json`. A workflow that runs its tests without `run-tests.py`, such as a plain `./gradlew test`, writes no run file; `ci-status.py` then names its failed jobs instead of its tests.
+
+## Long commands
+
+A sub-agent's prompt cache expires after five minutes without a request, and an agent sends no requests while its own command runs. So the step after a command longer than five minutes writes the agent's whole conversation into the cache again, at 1.25 times the input price instead of the 0.1 times a warm read costs. A main session on a Claude subscription keeps a one-hour cache, and the same habit costs it almost nothing.
+
+A command that may run longer than four minutes therefore runs in the background, and the agent checks on it at least every four minutes. Examples are a full Gradle build, an `xcodebuild` test run, and a wait for an emulator to connect. Each check is one cheap request that keeps the cache warm.
+
+Start the command in the background with its output and exit code in files. In Claude Code, that is the Bash tool's `run_in_background`; elsewhere, `nohup sh -c '…' &`.
+
+```bash
+L=${TMPDIR:-/tmp}/gradle-test; rm -f "$L.exit"
+./gradlew testDebugUnitTest > "$L.log" 2>&1; echo $? > "$L.exit"
+```
+
+Then check in the foreground, and repeat until the exit file appears. Each check returns when the command ends, or after at most 230 seconds:
+
+```bash
+L=${TMPDIR:-/tmp}/gradle-test
+for i in $(seq 1 46); do [ -e "$L.exit" ] && break; sleep 5; done
+tail -n 5 "$L.log"; cat "$L.exit" 2>/dev/null || echo "still running"
+```
+
+- **Do not raise a foreground command's timeout to cover the run.** A 30-minute timeout on a foreground build is exactly the wait that lets the cache expire.
+- **A wait loop is a long command too.** `until adb devices | grep -q device; do sleep 5; done` gets the same limit of 46 rounds, and is run again until it succeeds.
+- **Do not end the turn to wait for the completion notice.** A sub-agent that the notice wakes after more than five minutes starts on a cold cache.
+- **A test run started with `run-tests.py` reports its progress at each check:** `python3 tools/scripts/test-status.py`.

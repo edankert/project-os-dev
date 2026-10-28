@@ -1,5 +1,5 @@
 ---
-description: "Each lifecycle rule is stated once here, with a reason and a link (project-os-dev REQ-0026)."
+description: "Each rule is stated once (project-os-dev REQ-0026)."
 globs: ["**/*"]
 ---
 
@@ -7,20 +7,20 @@ globs: ["**/*"]
 
 # Lifecycle rules (LLM-maintained documentation system)
 
-Each lifecycle rule is stated once here, with a reason and a link (project-os-dev REQ-0026).
+Each rule is stated once (project-os-dev REQ-0026).
 
 ## Source of truth
 - `../../SNAPSHOT.yaml` is the canonical, machine-readable active context for agents. Notes under `../../docs/` are the durable human record, and the snapshot's derived fields follow them. Bases views are for people.
 - Search with the Grep tool or `rg`, not `grep -r`; they honour `.ignore`, which excludes `docs/archive/` (ISS-0102).
 
-## Test storage (hybrid)
+## Test storage
 - Feature-scoped: `docs/features/<feature-slug>/plan/tests/TST-####-*.md`; system-wide: `docs/tests/TST-####-*.md`. A manual acceptance check lives under `docs/tests/acceptance/`; one with a `command:` may sit beside its feature.
 
 ## Statuses
 - Statuses and transitions are stated once, in `STATUSES.md`.
 
 ## The inbox
-- `inbox/` at the repo root is gitignored staging for external material nobody has decided about. Triage it with `../skills/inbox-triage/SKILL.md` whenever the directory is not empty. Reason: `docs/` is the curated record the validator walks.
+- `inbox/` at the repo root is gitignored staging for undecided external material. Triage it with `../skills/inbox-triage/SKILL.md` whenever it is not empty. Reason: `docs/` is the curated record the validator walks.
 
 ## Preflight (must happen before code changes)
 When a prompt implies work (bugfix, feature, refactor, behaviour change):
@@ -31,7 +31,7 @@ When a prompt implies work (bugfix, feature, refactor, behaviour change):
 5. **Impact analysis**: run `../skills/impact-analysis/SKILL.md` for a new or materially changed requirement, and for work touching a constrained area. A conflict is the user's decision ("When to pause for the user" below).
 6. Keep note frontmatter consistent with the snapshot.
 
-A prompt that is only a question needs no preflight.
+A question alone needs no preflight.
 
 ## Phase alignment (optional gating)
 When the project uses phases (`../../docs/PHASES.md`):
@@ -46,7 +46,8 @@ When the project uses phases (`../../docs/PHASES.md`):
 - **Counters rise on their own**: allocating an ID means creating a note, and a deleted note never frees its number.
 - **Write a relationship once, on the child** (`parent:`, `phase:`); with `retention.derive_lists` the sync writes reverse lists and live tasks' snapshot entries (ADR-0048). Other membership and `note:` prose stay yours; `goal:` comes from the note (ADR-0018).
 
-## Execution (implementation phase)
+## Execution
+Run a command over four minutes in the background; check it at least every four minutes (`TEST-RUNS.md`). Reason: sub-agent caches expire after five idle minutes.
 
 ### When to pause for the user
 Pause for the user only when the work genuinely requires them: a destructive or irreversible action, a real scope change, or input that only they can provide. First do everything that does not depend on the answer; then put the question at the end of a turn that also delivers that progress. These are not pauses; do the next thing instead: a summary naming the next step without taking it; an offer to carry on unless told otherwise; a list of decisions none of which blocks the work; a report because a milestone is done or the turn is long. Reason: an early stop hands the task back unfinished.
@@ -66,8 +67,8 @@ Pause for the user only when the work genuinely requires them: a destructive or 
 9. After pushing, `python3 tools/scripts/ci-status.py --wait` reports CI's verdict; until it is green the change has not landed.
 10. At the review gates `QUALITY.md` states ("Independent review"), run `../skills/independent-review/SKILL.md`.
 
-## Snapshot retention (active + recent)
+## Snapshot retention
 - Keep the snapshot to active and recent items (`SNAPSHOT.md`).
 
-## Risk scan triggers (create/update a `RISK-*`)
+## Risk scan triggers
 - A new external dependency or version constraint; a new required env var or configuration surface; a directory layout or artifact path change; a runtime increase or new long-running step; a security, credential or licence exposure. If none applies, say so; the negative result is part of the scan.

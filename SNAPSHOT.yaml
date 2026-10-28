@@ -39,7 +39,7 @@ counters:
   REL: 0
   REQ: 40
   RISK: 9
-  TASK: 223
+  TASK: 224
   TST: 52
   WF: 3
 
@@ -175,7 +175,7 @@ items:
       owner: user:edwin
       phase: ""
       requirements: [REQ-0038, REQ-0039]
-      tasks: [TASK-0211, TASK-0212, TASK-0213, TASK-0214, TASK-0215, TASK-0216]
+      tasks: [TASK-0211, TASK-0212, TASK-0213, TASK-0214, TASK-0215, TASK-0216, TASK-0224]
       tests: [TST-0048, TST-0049, TST-0050, TST-0051]
       related: [ADR-0025, RISK-0007, RISK-0008, FEAT-0041]
       note: "STARTED 2026-10-22 on Edwin's request after your-trainer's long pre-push runs and the Gradle processes a timeout left running. Built in one go (Edwin). No phase: one feature (CLAUDE.md phase rule). The Tests page is built in project-os-cockpit and released into the template's tools/cockpit/ (cockpit REQ-0017)."
@@ -2660,8 +2660,8 @@ metrics:
     features_done: 37
     phases_total: 11
     phases_done: 8
-    tasks_total: 221
-    tasks_done: 213
+    tasks_total: 222
+    tasks_done: 214
     tests_total: 41
     tests_passing: 0
     tests_failing: 0
