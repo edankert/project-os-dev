@@ -14,7 +14,7 @@ Each rule is stated once (project-os-dev REQ-0026).
 
 ## Source of truth
 - `../../SNAPSHOT.yaml` is the canonical, machine-readable active context for agents. Notes under `../../docs/` are the durable human record, and the snapshot's derived fields follow them. Bases views are for people.
-- Search with the Grep tool or `rg`, not `grep -r`; they honour `.ignore`, which excludes `docs/archive/` (ISS-0102).
+- Search with the Grep tool or `rg`, not `grep -r`; they honour `.ignore`, excluding `docs/archive/` (ISS-0102).
 
 ## Test storage
 - Feature-scoped: `docs/features/<feature-slug>/plan/tests/TST-####-*.md`; system-wide: `docs/tests/TST-####-*.md`. A manual acceptance check lives under `docs/tests/acceptance/`; one with a `command:` may sit beside its feature.
@@ -23,7 +23,7 @@ Each rule is stated once (project-os-dev REQ-0026).
 - Statuses and transitions are stated once, in `STATUSES.md`.
 
 ## The inbox
-- `inbox/` at the repo root is gitignored staging for undecided external material. Triage it with `../skills/inbox-triage/SKILL.md` whenever it is not empty. Reason: `docs/` is the curated record the validator walks.
+- `inbox/` at the repo root is gitignored staging for undecided external material. Triage it with `../skills/inbox-triage/SKILL.md` when not empty. Reason: `docs/` is the curated record the validator walks.
 
 ## Preflight (must happen before code changes)
 When a prompt implies work (bugfix, feature, refactor, behaviour change):
@@ -44,13 +44,15 @@ When the project uses phases (`../../docs/PHASES.md`):
 4. Keep `focus.phase` on the current milestone.
 
 ## Mandatory Automated Documentation
-- **No orphaned code**: every functional code change (feature, fix, behaviour change, API or dependency change) has a task under `docs/features/<slug>/plan/tasks/`. Typo, comment, formatting and documentation-only changes are exempt.
+- **No orphaned code**: every code change to behaviour, an API or a dependency has a task under `docs/features/<slug>/plan/tasks/`. Typo, comment, formatting and documentation-only changes are exempt.
 - **Notes are the authored source of state** (ADR-0009): write a status once, in the note. `tools/scripts/sync-snapshot.py` propagates statuses, `counters` and `metrics.counts` into the snapshot at pre-commit; CI checks it with `--check`.
 - **Counters rise on their own**: allocating an ID means creating a note, and a deleted note never frees its number.
 - **Write a relationship once, on the child** (`parent:`, `phase:`); with `retention.derive_lists` the sync writes reverse lists and live tasks' snapshot entries (ADR-0048). Other membership and `note:` prose stay yours; `goal:` comes from the note (ADR-0018).
 
 ## Execution
 Run a command over four minutes in the background; check it at least every four minutes (`TEST-RUNS.md`). Reason: sub-agent caches expire after five idle minutes.
+
+A `/goal` ends at the hand-over; word it so an agent can meet it (`HANDOFF.md`).
 
 ### When to pause for the user
 Pause for the user only when the work genuinely requires them: a destructive or irreversible action, a real scope change, or input that only they can provide. First do everything that does not depend on the answer; then put the question at the end of a turn that also delivers that progress. These are not pauses; do the next thing instead: a summary naming the next step without taking it; an offer to carry on unless told otherwise; a list of decisions none of which blocks the work; a report because a milestone is done or the turn is long. Reason: an early stop hands the task back unfinished.
@@ -66,7 +68,7 @@ Pause for the user only when the work genuinely requires them: a destructive or 
 5. Never delete a completed note. Once released, finished tickets move to `docs/archive/` (`../scripts/archive-notes.py`).
 6. Apply the verification gate in `QUALITY.md`: a terminal status needs its required `[[test]]` notes `passing`.
 7. Run `bash tools/scripts/validate-docs.sh` and fix what it reports.
-8. Before pushing, run `bash tools/scripts/validate-docs.sh --as-committed`. Reason: CI reads the commit, so an ignored or unstaged file passes locally and is absent there.
+8. Before pushing, run `bash tools/scripts/validate-docs.sh --as-committed`. Reason: CI reads the commit, not the working tree.
 9. After pushing, `python3 tools/scripts/ci-status.py --wait` reports CI's verdict; until it is green the change has not landed.
 10. At the review gates `QUALITY.md` states ("Independent review"), run `../skills/independent-review/SKILL.md`.
 

@@ -4,7 +4,7 @@ id: INSTR-HANDOFF
 status: active
 owner: group:maintainers
 created: 2026-01-29
-updated: 2026-09-03
+updated: 2026-10-30
 tags: [instructions, handoff]
 ---
 
@@ -27,3 +27,13 @@ The durable handoff surface is the snapshot plus the notes; anything a successor
 2. Run `tools/skills/snapshot-sync/SKILL.md` to reconcile notes vs snapshot, then `bash tools/scripts/validate-docs.sh` to find drift mechanically.
 3. Inspect the working tree (`git status`, `git log`) and recent `docs/changes/` notes to see what actually landed.
 4. Resume from the focused item's "Next Actions", or pick the next item by status if `focus` is empty.
+
+## A goal ends at the hand-over
+A Claude Code `/goal` has a separate checker. After every turn, it reads the goal's condition and keeps the session going until the condition holds. If the condition needs a step only the person can do, such as a manual walk, an acceptance or a decision, the checker never passes. The session then loops, one short turn after another, until the person clears the goal.
+
+1. Word a goal so an agent can meet it, ending at the hand-over. For example: "PHASE-047's tasks are done, the automated suites pass, and the manual checks are handed to the owner."
+2. When a goal is set, read its condition for steps only the person can do. If it has one, say so before starting, and suggest wording like the example above.
+3. When only the person's input remains, say so once. List what is left, one decision per item, and say that `/goal clear` ends the goal; a bare `/goal` does not. Answer each later check in one line.
+4. Before listing what waits on the person, check what they have already answered: the notes, and the cockpit's open cards if the project has one.
+
+Reason: on 2026-10-30, a project-os-cockpit goal, "implement and test phase-0018 fully", counted the owner's manual walks as part of "test". It looped for hours after the agent's work was done, and the owner answered the same question eight times.
