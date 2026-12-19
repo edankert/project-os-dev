@@ -44,7 +44,7 @@ counters:
   WF: 3
 
 focus:
-  task: "TASK-0225"
+  task: ""
   feature: "FEAT-0044"
   # 2026-12-19, later: FEAT-0044 is built in project-os a2092db..9119609, pushed with green CI in both jobs, and synced here. Edwin decided the three open points the same day: a rule past its date is an error only under validate-docs.sh --release (TASK-0231, ADR-0011 amended), the pre-push hook refuses a commit that fails the docs checks (TASK-0226), and CI runs a failing test a second time (TASK-0227; REQ-0040 and ADR-0025 amended). TASK-0230 to TASK-0233 are done. TASK-0225 to TASK-0229 stay doing until the TST-0053 walk; then the independent review. The other repos get the changes at their next template sync.
   # 2026-12-19: FEAT-0044 is the focus: a red validate-docs run should mean the pushed code is broken, and say whether the docs or the tests failed. TASK-0225 (the weekly link check) is doing. Before TASK-0226 and TASK-0227 are built, Edwin decides how REQ-0040 changes (see the feature note, Open questions). FEAT-0043 still waits for its independent review.
