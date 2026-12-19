@@ -33,19 +33,21 @@ counters:
   ADR: 50
   CHG:
     last_date: 20260916
-  FEAT: 43
+  FEAT: 44
   ISS: 111
   PHASE: 10
   REL: 0
   REQ: 40
-  RISK: 9
-  TASK: 224
-  TST: 52
+  RISK: 10
+  TASK: 233
+  TST: 53
   WF: 3
 
 focus:
-  task: ""
-  feature: "FEAT-0043"
+  task: "TASK-0225"
+  feature: "FEAT-0044"
+  # 2026-12-19, later: FEAT-0044 is built in project-os a2092db..9119609, pushed with green CI in both jobs, and synced here. Edwin decided the three open points the same day: a rule past its date is an error only under validate-docs.sh --release (TASK-0231, ADR-0011 amended), the pre-push hook refuses a commit that fails the docs checks (TASK-0226), and CI runs a failing test a second time (TASK-0227; REQ-0040 and ADR-0025 amended). TASK-0230 to TASK-0233 are done. TASK-0225 to TASK-0229 stay doing until the TST-0053 walk; then the independent review. The other repos get the changes at their next template sync.
+  # 2026-12-19: FEAT-0044 is the focus: a red validate-docs run should mean the pushed code is broken, and say whether the docs or the tests failed. TASK-0225 (the weekly link check) is doing. Before TASK-0226 and TASK-0227 are built, Edwin decides how REQ-0040 changes (see the feature note, Open questions). FEAT-0043 still waits for its independent review.
   phase: ""
   issue: ""
   # 2026-10-22, later: FEAT-0043 is the focus and built (project-os ad7b307, synced here and into your-trainer); left: its independent review. The pre-push run uses declared suites, keeps to a 15-minute budget, skips needs: [network] checks, and counts exit 75 as unrunnable (TASK-0217 to TASK-0219), after your-trainer's push took 2.5 hours and was refused. FEAT-0042 waits for its TST-0051 walk and review.
@@ -159,6 +161,16 @@ items:
       goal: "Forward home for work that is wanted but unscheduled: deferred items descoped from a parent, and tracked-but-unplanned issues that belong to no active phase"
 
   features:
+    FEAT-0044:
+      file: docs/features/ci-survives-github/FEAT-0044-CI-Goes-Red-Only-For-A-Real-Failure.md
+      status: doing
+      owner: user:edwin
+      phase: ""
+      requirements: []
+      tasks: [TASK-0225, TASK-0226, TASK-0227, TASK-0228, TASK-0229, TASK-0230, TASK-0231, TASK-0232, TASK-0233]
+      tests: [TST-0053]
+      related: [FEAT-0042, FEAT-0043, ADR-0025, REQ-0039, REQ-0040, RISK-0009, RISK-0010]
+      note: "STARTED 2026-12-19 on Edwin's request: 'The validate-docs keep failing in all the different repos'. Of about 60 failed validate-docs runs across 16 repos, 4 were documentation rules; the rest were product tests, about 10 of them flaky. All code lands in the template. No phase: one feature. REQ-0040 conflicts with TASK-0226 and TASK-0227 and waits for Edwin's decision."
     FEAT-0043:
       file: docs/features/quick-pre-push/FEAT-0043-A-Push-Waits-Minutes-Not-Hours.md
       status: doing
@@ -175,7 +187,7 @@ items:
       owner: user:edwin
       phase: ""
       requirements: [REQ-0038, REQ-0039]
-      tasks: [TASK-0211, TASK-0212, TASK-0213, TASK-0214, TASK-0215, TASK-0216, TASK-0224]
+      tasks: [TASK-0211, TASK-0212, TASK-0213, TASK-0214, TASK-0215, TASK-0216, TASK-0224, TASK-0221]
       tests: [TST-0048, TST-0049, TST-0050, TST-0051]
       related: [ADR-0025, RISK-0007, RISK-0008, FEAT-0041]
       note: "STARTED 2026-10-22 on Edwin's request after your-trainer's long pre-push runs and the Gradle processes a timeout left running. Built in one go (Edwin). No phase: one feature (CLAUDE.md phase rule). The Tests page is built in project-os-cockpit and released into the template's tools/cockpit/ (cockpit REQ-0017)."
@@ -185,7 +197,7 @@ items:
       owner: user:edwin
       phase: ""
       requirements: []
-      tasks: [TASK-0198, TASK-0199, TASK-0200, TASK-0201, TASK-0202, TASK-0203, TASK-0204, TASK-0209]
+      tasks: [TASK-0198, TASK-0199, TASK-0200, TASK-0201, TASK-0202, TASK-0203, TASK-0204, TASK-0209, TASK-0220]
       tests: [TST-0047]
       related: [ISS-0106, RISK-0006, REFERENCE-PROJECT-LINE-CONTRACT]
       note: "STARTED 2026-10-14 on Edwin's decision in project-os-cockpit ('Build FEAT-0041 too'): the project-os mod and its line are built upstream first, then cockpit FEAT-0157, then both are tested. No phase: one feature and one issue (CLAUDE.md phase rule). Loading is ISS-0106 option (a), in scope as TASK-0199. The cockpit adds its facts to the line through the render chain, never through project-os (REFERENCE-PROJECT-LINE-CONTRACT)."
@@ -458,6 +470,38 @@ items:
   # Pruned: FEAT-0001 through FEAT-0006 (all done, PHASE-0001). Notes preserved under docs/features/.
 
   tasks:
+    TASK-0231:
+      file: docs/features/ci-survives-github/plan/tasks/TASK-0231-A-Rule-Past-Its-Date-Is-An-Error-Only-At-A-Release.md
+      status: done
+      parent: FEAT-0044
+    TASK-0230:
+      file: docs/features/ci-survives-github/plan/tasks/TASK-0230-Two-Template-Test-Scripts-Fail-Since-Their-Cutover-Dates-Passed.md
+      status: done
+      parent: FEAT-0044
+    TASK-0225:
+      file: docs/features/ci-survives-github/plan/tasks/TASK-0225-The-Weekly-Link-Check-Fails-Only-On-A-Dead-Link-In-A-Living-Document.md
+      status: doing
+      parent: FEAT-0044
+    TASK-0226:
+      file: docs/features/ci-survives-github/plan/tasks/TASK-0226-The-Pre-Push-Hook-Refuses-A-Commit-That-Fails-The-Docs-Checks.md
+      status: doing
+      parent: FEAT-0044
+    TASK-0227:
+      file: docs/features/ci-survives-github/plan/tasks/TASK-0227-CI-Runs-A-Failing-Test-Twice-And-Names-A-Flaky-One.md
+      status: doing
+      parent: FEAT-0044
+    TASK-0228:
+      file: docs/features/ci-survives-github/plan/tasks/TASK-0228-The-Validate-Docs-Workflow-Reports-Docs-And-Tests-As-Two-Jobs.md
+      status: doing
+      parent: FEAT-0044
+    TASK-0229:
+      file: docs/features/ci-survives-github/plan/tasks/TASK-0229-TESTING-Says-What-A-Test-Needs-To-Pass-On-GitHubs-Runner.md
+      status: doing
+      parent: FEAT-0044
+    TASK-0220:
+      file: docs/features/claude-code-mod/plan/tasks/TASK-0220-A-Terminal-Can-Turn-Off-The-Project-Line.md
+      status: done
+      parent: FEAT-0041
     TASK-0217:
       file: docs/features/quick-pre-push/plan/tasks/TASK-0217-The-Pre-Push-Run-Uses-The-Declared-Suites-And-Keeps-To-A-Budget.md
       status: done
@@ -2155,6 +2199,13 @@ items:
       related: [ADR-0024, REQ-0018, ISS-0041, ISS-0042, ISS-0043]
       note: "ADR-0024 option 1: widens REQ-0018 from state rules to every normative rule. Supersedes it rather than reopening a terminal requirement."
   risks:
+    RISK-0010:
+      file: docs/risks/RISK-0010-A-Second-Run-Can-Hide-A-Real-Intermittent-Defect.md
+      status: open
+      owner: user:edwin
+      likelihood: medium
+      impact: medium
+      related: [FEAT-0044, TASK-0227, ADR-0025]
     RISK-0008:
       file: docs/risks/RISK-0008-Killing-A-Timed-Out-Commands-Process-Group-Can-Reach-Further-Than-The-Test.md
       status: open
@@ -2219,6 +2270,12 @@ items:
       related: [FEAT-0015, TASK-0060, ADR-0009, REQ-0019]
 
   tests:
+    TST-0053:
+      file: docs/tests/acceptance/TST-0053-A-Push-Gets-A-Docs-Verdict-And-A-Tests-Verdict-And-A-Flaky-Test-Is-Named.md
+      status: active
+      scope: feature
+      level: acceptance
+      features: [FEAT-0044]
     TST-0051:
       file: docs/tests/acceptance/TST-0051-A-Push-Shows-Its-Test-Progress-And-A-Red-CI-Run-Is-Named-At-Session-Start.md
       status: active
@@ -2656,12 +2713,12 @@ items:
 
 metrics:
   counts:
-    features_total: 43
+    features_total: 44
     features_done: 37
     phases_total: 11
     phases_done: 8
-    tasks_total: 222
-    tasks_done: 214
+    tasks_total: 233
+    tasks_done: 220
     tests_total: 41
     tests_passing: 0
     tests_failing: 0
@@ -2671,6 +2728,6 @@ metrics:
     issues_deferred: 5
     requirements_total: 40
     requirements_implemented: 35
-    risks_open: 5
+    risks_open: 6
     releases_total: 0
     decisions_total: 36

@@ -6,7 +6,7 @@ title: "Every validator rule is an error or is deleted — no permanent warning 
 status: accepted
 owner: user:edwin
 created: 2026-07-25
-updated: 2026-07-25
+updated: 2026-12-19
 source: ["review:2026-07-25-fleet-state-audit"]
 decision: "Every check in validate-docs.py is either an error or is removed. `warn` survives only as a dated migration state: a warning must name the cutover date at which it becomes an error, that date must be encoded in the code (the FEATURE_REQ_GATE_FROM pattern) and be no more than 90 days out. A check with no cutover is promoted or deleted"
 context: "All 10 project-os repos currently exit 0 — `validate-docs: OK` — while carrying roughly 600 warnings between them: 206 REVIEW (independent review never ran), 271 REQ-BOXES, 54 FEATURE-REQ, 164 NOTE-STATUS, 47 VERIFY-WAIVED, plus PATH-ALIAS and REQ-PREMATURE. No repo's build has ever failed on any of them and no backlog tracks them"
@@ -120,3 +120,14 @@ The `VERIFY` entries are new debt made *visible*, not new debt created: ADR-0008
 
 - **Done:** `NOTE-STATUS` promoted to error at zero findings (clause 3 honoured — the migration cleared it first) and extended to registered notes; the ledger mechanism; `ITEM-STATUS`/`COUNTER`/`METRICS` retained deliberately (see [[ADR-0009-Snapshot-Is-Generated|ADR-0009]]'s amendment).
 - **Not done:** the full per-code triage ([[TASK-0069-Triage-Validator-Warnings|TASK-0069]]) and the `REVIEW` disposition ([[TASK-0071-Independent-Review-Wiring|TASK-0071]]). **589 warnings remain fleet-wide**, of which 206 are `REVIEW`. Clause 1 is therefore *not yet satisfied* — this ADR is accepted as a decision, not as a completed state.
+
+## Amendment 2026-12-19: a rule past its date is an error only in the release check
+
+> [!note] Amend — 2026-12-19 (user:edwin)
+> "on the cutover date rule, these only needs to be considered when doing a release, they cannot stop a commit or push and should not result in errors."
+
+A rule in the validator's `PROMOTIONS` table still gets a date. After that date it is an error only when the validator runs with `--release`, which the release-prep and release-verification skills do. At a commit, at a push and in CI it prints as a warning on every date. A waiver past its `waiver_expires:` is treated the same way.
+
+Why: on 2026-12-17 nine rules reached their dates at once. Two days later `validate-docs.sh` failed in 11 of the 27 repos, and in ten of them nobody had changed anything. The pre-commit hook runs the validator, so every commit in those repos was refused for findings that were months old. The same would have happened again on 2026-12-23 and 2026-12-24, when five more rules reach their dates.
+
+What this changes in the decision above: the sentence "a migration that stalls fails the build" no longer holds. A stalled migration now fails the release check, not the build. The findings still print at every commit. The exemption file `tools/GRANDFATHERED.yaml` still applies in the release check. Built in [[TASK-0231-A-Rule-Past-Its-Date-Is-An-Error-Only-At-A-Release|TASK-0231]].

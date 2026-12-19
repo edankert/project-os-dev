@@ -47,3 +47,10 @@ Option 2.
 
 > [!note] Accept — 2026-09-03 (user:edwin)
 > On ISS-0046: "If it is possible to automate this let's do so but otherwise we leave it at writing this by hand (either me or you)". Asked in plain language where the verdict of a test with a `command:` lives, with the runner-stamps option recommended: "No verdict on the note". Asked whether to scaffold it for the next pass or do it now: "Do it now under this goal".
+
+## Amendment 2026-12-19: CI runs a failing command a second time
+
+> [!note] Amend — 2026-12-19 (user:edwin)
+> Asked whether CI should run a failing test a second time and report a pass on the second run as flaky instead of red: "go with all your recommendations".
+
+CI is still the verdict. In CI, `run-tests.py` now runs a command that failed once more. If it passes then, the run counts as passing, and the test is named as flaky at the end of the run and in a GitHub warning. `PROJECT_OS_CI_RETRIES=0` turns this off. A local run and a pre-push run never run a command again. The hazard, a real defect that fails only some of the time, is [[RISK-0010-A-Second-Run-Can-Hide-A-Real-Intermittent-Defect|RISK-0010]]. Built in [[TASK-0227-CI-Runs-A-Failing-Test-Twice-And-Names-A-Flaky-One|TASK-0227]].

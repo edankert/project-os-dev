@@ -1,5 +1,10 @@
 # Non-bypassable backstop for the project-os docs invariants.
 # Session hooks and pre-commit can be skipped (--no-verify); CI cannot.
+#
+# Two jobs, so a red run says which half failed (FEAT-0044, TASK-0228): "docs"
+# is the notes and the snapshot, "tests" is the TST-* commands. This workflow is
+# keep_local, because the tests job clones the template beside this repo; the
+# template's changes to its own copy are merged here by hand.
 name: validate-docs
 
 on:
@@ -7,31 +12,12 @@ on:
   pull_request:
 
 jobs:
-  validate-docs:
+  docs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Validate SNAPSHOT.yaml <-> docs consistency
         run: bash tools/scripts/validate-docs.sh --repo-root "$GITHUB_WORKSPACE"
-      - name: Check out the template beside this repo (six TST-* commands run ../project-os/tools/scripts/*)
-        run: git clone --depth 1 https://github.com/edankert/project-os.git "$GITHUB_WORKSPACE/../project-os"
-      - name: Run every TST-* command (an executable test records no verdict; this run is the verdict, ADR-0025)
-        run: |
-          if [ -f tools/scripts/run-tests.py ]; then
-            python3 tools/scripts/run-tests.py --repo-root "$GITHUB_WORKSPACE"
-          fi
-      # The run file run-tests.py wrote, so ci-status.py can name a red run's
-      # failing tests instead of only its job (FEAT-0042; TEST-RUNS.md). This
-      # workflow is keep_local, so the template's copy of the step is added by hand.
-      - name: Upload the test run's progress file, so ci-status.py can name the failing tests
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: project-os-test-run-${{ github.job }}
-          path: .project-os/runs/
-          include-hidden-files: true
-          if-no-files-found: ignore
-          retention-days: 14
       - name: Verify SNAPSHOT.yaml derived fields match the notes
         run: |
           if [ -f tools/scripts/sync-snapshot.py ]; then
@@ -42,3 +28,26 @@ jobs:
           if [ -f tools/scripts/generate-adapters.py ]; then
             python3 tools/scripts/generate-adapters.py --repo-root "$GITHUB_WORKSPACE" --check
           fi
+
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check out the template beside this repo (six TST-* commands run ../project-os/tools/scripts/*)
+        run: git clone --depth 1 https://github.com/edankert/project-os.git "$GITHUB_WORKSPACE/../project-os"
+      - name: Run every TST-* command (an executable test records no verdict; this run is the verdict, ADR-0025)
+        run: |
+          if [ -f tools/scripts/run-tests.py ]; then
+            python3 tools/scripts/run-tests.py --repo-root "$GITHUB_WORKSPACE"
+          fi
+      # The run file run-tests.py wrote, so ci-status.py can name a red run's
+      # failing tests instead of only its job (FEAT-0042; TEST-RUNS.md).
+      - name: Upload the test run's progress file, so ci-status.py can name the failing tests
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: project-os-test-run-${{ github.job }}
+          path: .project-os/runs/
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 14
