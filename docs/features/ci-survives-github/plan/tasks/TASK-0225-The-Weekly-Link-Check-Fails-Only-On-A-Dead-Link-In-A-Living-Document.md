@@ -26,11 +26,11 @@ The weekly link-check workflow is red in 10 repos, for up to 12 weeks in a row, 
 - [x] `.github/workflows/link-check.yml` passes lychee `--accept 200..=299,403,405,406,429`, so a site that refuses robots counts as reachable.
 - [x] It passes `--exclude-path docs/reference --exclude-path docs/archive`, so dated research notes and finished notes are not checked.
 - [x] A comment above the arguments says why, naming the codes and the sites from FEAT-0044's Why section.
-- [ ] A note outside those folders that links to a page answering 404 still fails the run. Checked by a manual run of the workflow (`workflow_dispatch`) on a scratch branch, or by lychee run locally with the same arguments.
+- [x] A note outside those folders that links to a page answering 404 still fails the run. Checked by a manual run of the workflow (`workflow_dispatch`) on a scratch branch, or by lychee run locally with the same arguments. Evidence: the probe run below.
 
 ## Steps
 - [x] Change the workflow's `args:`.
-- [ ] Check it against a note linking to a 403 site and a 404 page.
+- [x] Check it against a note linking to a 403 site and a 404 page. Evidence: the probe run below.
 - [x] Note in the change note that your-health's local `--accept` becomes redundant after the sync.
 
 ## Notes
@@ -45,3 +45,12 @@ The weekly link-check workflow is red in 10 repos, for up to 12 weeks in a row, 
 Not done: the check against a 403 site and a 404 page. lychee is not installed on this Mac, and a manual run of the workflow needs a push, which waits for Edwin. The `--accept` form is the one your-health's copy has run with since ISS-0057.
 
 2026-12-19, after the push: the link-check run started by hand on project-os 19efa3e is green (https://github.com/edankert/project-os/actions/runs/50500398425). The template has no link that answers 403 or 404, so that run does not show the two cases apart; the first weekly run in a repo that has both will. The task stays `doing` until TST-0053 is walked.
+
+2026-12-19, probe run: a scratch branch of project-os-dev held one file at the repo root with two links, a Substack page that answered 403 in the red run four days earlier and a Google address that answers 404. The link check, started by hand on that branch, failed with one error, the 404 link; the Substack link was among the 42 counted as successful (https://github.com/edankert/project-os-dev/actions/runs/50502241465). The branch is deleted.
+
+## Handoff
+
+- **Done:** every box above, in project-os ce7531a, synced here in aa6fab3. The link check is green on project-os and on project-os-dev's main.
+- **Next:** Edwin walks [[TST-0053-A-Push-Gets-A-Docs-Verdict-And-A-Tests-Verdict-And-A-Flaky-Test-Is-Named|TST-0053]]; step 5 covers this task. The task becomes `done` when that check is settled. After the walk, FEAT-0044 gets its independent review.
+- **Set aside:** keeping the workflow `seed`-owned and fixing each repo's copy by hand. Ten repos were red and two had already written their own lists, so the file became template-owned.
+- **Edwin's decision, 2026-12-19:** "go with all your recommendations, commit and push."
