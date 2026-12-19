@@ -68,8 +68,11 @@ All of it is built in the template, `~/Dev/repos/project-os`, and reaches the ot
 9. [[TASK-0233-CI-Tests-The-Plugin-On-The-Claude-Code-Version-It-Was-Changed-For|TASK-0233]]: CI tests the plugin on Claude Code 2.1.330.
 
 10. [[TASK-0234-After-A-Rules-Date-An-Old-Finding-Warns-And-A-New-One-Is-An-Error|TASK-0234]]: after a rule's date an old finding warns and a new finding is an error; narrows TASK-0231.
+11. [[TASK-0235-A-Changed-Picture-Under-Docs-No-Longer-Stops-The-Validator|TASK-0235]]: a changed picture under `docs/` no longer stops the validator.
+12. [[TASK-0236-A-Manual-Test-That-Went-Stale-Warns-Outside-The-Release-Check|TASK-0236]]: a manual test that went stale warns outside the release check.
+13. [[TASK-0237-The-Project-Line-Counts-Review-Stale-Only-When-It-Is-An-Error|TASK-0237]]: the project line counts review-stale only when it is an error.
 
-TASK-0230 to TASK-0234 were found while building the first five and were fixed under QUALITY.md's rule for a defect found elsewhere.
+TASK-0230 to TASK-0237 were found while building the first five and were fixed under QUALITY.md's rule for a defect found elsewhere.
 
 Out of scope:
 

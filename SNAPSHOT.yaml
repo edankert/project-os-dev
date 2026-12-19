@@ -46,6 +46,7 @@ counters:
 focus:
   task: ""
   feature: "FEAT-0044"
+  # 2026-12-19, newest: TASK-0235, TASK-0236 and TASK-0237 are done, in project-os 306770c, 67c5243 and 81d8a86 (green run 50515911914), and synced here. The Supernote repos hold the template's validator.
   # 2026-12-19, last: TASK-0234 is done in project-os e4ad1d8 and synced here: after a rule's date an old finding warns and a new finding is an error (Edwin: "new findings need to be addressed"), and the old ones are listed in tools/GRANDFATHERED.yaml.
   # 2026-12-19, later: FEAT-0044 is built in project-os a2092db..9119609, pushed with green CI in both jobs, and synced here. Edwin decided the three open points the same day: a rule past its date is an error only under validate-docs.sh --release (TASK-0231, ADR-0011 amended), the pre-push hook refuses a commit that fails the docs checks (TASK-0226), and CI runs a failing test a second time (TASK-0227; REQ-0040 and ADR-0025 amended). TASK-0230 to TASK-0233 are done. TASK-0225 to TASK-0229 stay doing until the TST-0053 walk; then the independent review. The other repos get the changes at their next template sync.
   # 2026-12-19: FEAT-0044 is the focus: a red validate-docs run should mean the pushed code is broken, and say whether the docs or the tests failed. TASK-0225 (the weekly link check) is doing. Before TASK-0226 and TASK-0227 are built, Edwin decides how REQ-0040 changes (see the feature note, Open questions). FEAT-0043 still waits for its independent review.
@@ -473,15 +474,15 @@ items:
   tasks:
     TASK-0235:
       file: docs/features/ci-survives-github/plan/tasks/TASK-0235-A-Changed-Picture-Under-Docs-No-Longer-Stops-The-Validator.md
-      status: doing
+      status: done
       parent: FEAT-0044
     TASK-0236:
       file: docs/features/ci-survives-github/plan/tasks/TASK-0236-A-Manual-Test-That-Went-Stale-Warns-Outside-The-Release-Check.md
-      status: doing
+      status: done
       parent: FEAT-0044
     TASK-0237:
       file: docs/features/ci-survives-github/plan/tasks/TASK-0237-The-Project-Line-Counts-Review-Stale-Only-When-It-Is-An-Error.md
-      status: doing
+      status: done
       parent: FEAT-0044
     TASK-0231:
       file: docs/features/ci-survives-github/plan/tasks/TASK-0231-A-Rule-Past-Its-Date-Is-An-Error-Only-At-A-Release.md
@@ -2718,7 +2719,7 @@ metrics:
     phases_total: 11
     phases_done: 8
     tasks_total: 237
-    tasks_done: 221
+    tasks_done: 224
     tests_total: 41
     tests_passing: 0
     tests_failing: 0
