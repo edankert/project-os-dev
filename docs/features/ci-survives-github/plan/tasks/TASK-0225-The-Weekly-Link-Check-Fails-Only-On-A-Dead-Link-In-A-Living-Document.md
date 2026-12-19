@@ -7,7 +7,7 @@ status: doing
 phase: ""
 owner: user:edwin
 created: 2026-12-19
-updated: 2026-12-19
+updated: "2026-12-19"
 source: ["[[FEAT-0044-CI-Goes-Red-Only-For-A-Real-Failure]]"]
 parent: "[[FEAT-0044-CI-Goes-Red-Only-For-A-Real-Failure]]"
 effort: "XS"
@@ -54,3 +54,15 @@ Not done: the check against a 403 site and a 404 page. lychee is not installed o
 - **Next:** Edwin walks [[TST-0053-A-Push-Gets-A-Docs-Verdict-And-A-Tests-Verdict-And-A-Flaky-Test-Is-Named|TST-0053]]; step 5 covers this task. The task becomes `done` when that check is settled. After the walk, FEAT-0044 gets its independent review.
 - **Set aside:** keeping the workflow `seed`-owned and fixing each repo's copy by hand. Ten repos were red and two had already written their own lists, so the file became template-owned.
 - **Edwin's decision, 2026-12-19:** "go with all your recommendations, commit and push."
+
+## Decision record
+
+> [!note] Answered in the bar, asked by agent:claude — 2026-12-19 (user:edwin)
+> 4 questions
+> → Accept:
+> 1. FEAT-0044: when a validator rule's cutover date passes, what should happen to findings a repo already has? → Old stays a warning (Recommended): Existing findings stay warnings; only a new finding is an error. Clears nine of the ten failing repos and stops the 23 and 24 December batches. Changes ADR-0011.
+> 2. TASK-0226: should the pre-push hook refuse a push whose commit fails the docs checks? REQ-0040 must be amended to allow it. → Refuse the push (Recommended): Would have caught all 4 real doc failures on GitHub. Takes seconds. Amend REQ-0040.
+> 3. TASK-0227: should CI run a failing test a second time and report a pass on the second run as flaky instead of red? REQ-0040 must be amended. → Retry once (Recommended): About 10 red runs since July would have been green, each flaky test named in the run. Can hide a real intermittent defect (RISK-0010).
+> 4. May I commit the template changes and push them? The template has 17 earlier unpushed commits that would go out with them. → Commit and push: Commit per task, push the template with its 17 earlier commits, and watch the two workflows run on GitHub.
+
+Answers 2, 3 and 4 match what is built. Answer 1 does not, and the difference is deliberate. In the chat on the same day Edwin wrote: "on the cutover date rule, these only needs to be considered when doing a release, they cannot stop a commit or push and should not result in errors." That is what [[TASK-0231-A-Rule-Past-Its-Date-Is-An-Error-Only-At-A-Release|TASK-0231]] built and [[ADR-0011-No-Permanent-Warning-Tier|ADR-0011]]'s amendment records. Under the card's option a new finding past the rule's date would be refused at the commit; as built it is a warning there and an error only in `validate-docs.sh --release`.
