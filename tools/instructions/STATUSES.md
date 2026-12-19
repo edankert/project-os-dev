@@ -39,7 +39,11 @@ Which snapshot fields are derived from the notes, and by what, is `LIFECYCLE.md`
 
 Items already violating a gate when it was promoted to error are listed by ID in `tools/GRANDFATHERED.yaml` and report as warnings; everything else errors. There is no date-based exemption, because an `updated:`-date heuristic re-arms on every edit (ISS-0007, ADR-0011).
 
-**A date alone refuses no commit and no push.** A rule past its promotion date, and a waiver past its `waiver_expires:`, is an error only in the release check, `bash tools/scripts/validate-docs.sh --release`. At a commit, at a push and in CI it prints as a warning. Reason: on 2026-12-17 nine rules reached their dates, and the validator failed in 11 of 27 repos where nobody had changed anything, so the pre-commit hook refused every commit there (project-os-dev TASK-0231).
+**After a rule's promotion date, a finding the repo already had warns and a new one is an error.** At a commit, at a push and in CI, a finding listed for the rule under `old:` in `tools/GRANDFATHERED.yaml` prints as a warning. Any other finding of that rule is an error. In the release check, `bash tools/scripts/validate-docs.sh --release`, every finding of the rule is an error. An item listed under `gates:` warns everywhere, the release check included.
+
+The `old:` list is the findings the repo had when the date passed. The pre-commit hook writes it with `python3 tools/scripts/grandfather.py --old`, once per rule, and never adds to it; delete an entry when its finding is cleared. Until a rule has a list, all its findings warn and the validator says how to write one. Reason: on 2026-12-17 nine rules reached their dates, and the validator failed in 11 of 27 repos where nobody had changed anything, so the pre-commit hook refused every commit there (project-os-dev TASK-0231, TASK-0234).
+
+A waiver past its `waiver_expires:` is an error only in the release check, and a warning everywhere else. Its expiry is a date passing on a note that already existed, so it is never new.
 
 ---
 

@@ -4,8 +4,11 @@
 # Four assertions against fixture repos under a tempdir:
 #   1. a done task whose linked command: test sits at `active` passes the gate;
 #   2. the same test at `passing` with last_run: draws COMMAND-VERDICT. Its
-#      promotion date, 2026-12-02, has passed: it is a warning and the validator
-#      exits 0, and under --release it is an error (ADR-0011, TASK-0231);
+#      promotion date, 2026-12-02, has passed. With no old: list in
+#      tools/GRANDFATHERED.yaml it warns and the validator exits 0; listed
+#      there it still warns; with a list that does not name it, it is a new
+#      finding and an error; under --release it is an error (ADR-0011,
+#      TASK-0231, TASK-0234);
 #   3. a manual test (no command:) at `ready` under a done task still fails the
 #      gate, so the change loosened nothing for manual tests;
 #   4. run-tests.py leaves every note byte-identical, exits 1 when a command
@@ -112,9 +115,10 @@ out="$(validate "$TMP/acceptance")"; code=$?
 check "an acceptance-level command: test at active owes no mark" "$(printf '%s' "$out" | grep -q 'VERIFY-ACCEPTANCE'; [[ $? -ne 0 ]]; echo $?)" "$(printf '%s' "$out" | grep VERIFY | head -1)"
 
 # 2. the same test stamped passing with last_run: COMMAND-VERDICT, whose date
-# of 2026-12-02 has passed. A date alone refuses no commit, so it warns and the
-# validator exits 0; the release check makes it an error (project-os-dev
-# TASK-0230, TASK-0231).
+# of 2026-12-02 has passed. With no old: list a date alone refuses no commit, so
+# it warns and the validator exits 0; the release check makes it an error
+# (project-os-dev TASK-0230, TASK-0231). Once the list exists, a finding on it
+# warns and one missing from it is an error (TASK-0234).
 # A test at passing carries its review (REVIEW, an error since 2026-10-23, ADR-0011).
 fixture "$TMP/stamped" $'status: passing\nlast_run: "2026-09-03T00:00Z"\nexit_code: 0\nreviewed_by: user:edwin\nreview_verdict: approved'
 out="$(validate "$TMP/stamped")"; code=$?
@@ -124,6 +128,16 @@ check "the stamped fixture still exits 0" "$code"
 out="$(python3 "$VALIDATOR" --repo-root "$TMP/stamped" --release 2>&1)"; code=$?
 check "under --release, COMMAND-VERDICT past its date is an error" "$(printf '%s' "$out" | grep -q 'ERROR.*COMMAND-VERDICT'; echo $?)"
 check "and the release check fails" "$([[ $code -ne 0 ]]; echo $?)"
+mkdir -p "$TMP/stamped/tools"
+printf 'old:\n  COMMAND-VERDICT:\n    - "TST-0001"\n' > "$TMP/stamped/tools/GRANDFATHERED.yaml"
+out="$(validate "$TMP/stamped")"; code=$?
+check "a COMMAND-VERDICT finding on the old: list warns" "$(printf '%s' "$out" | grep -q 'WARN.*COMMAND-VERDICT'; echo $?)"
+check "and the validator exits 0" "$code"
+printf 'old:\n  COMMAND-VERDICT: []\n' > "$TMP/stamped/tools/GRANDFATHERED.yaml"
+out="$(validate "$TMP/stamped")"; code=$?
+check "a COMMAND-VERDICT finding missing from the old: list is an error" "$(printf '%s' "$out" | grep -q 'ERROR.*COMMAND-VERDICT'; echo $?)"
+check "and the validator fails" "$([[ $code -ne 0 ]]; echo $?)"
+rm -f "$TMP/stamped/tools/GRANDFATHERED.yaml"
 
 # 3. a manual test at ready under a done task still fails the gate
 fixture "$TMP/manual" $'status: ready' 'entrypoint: ""'

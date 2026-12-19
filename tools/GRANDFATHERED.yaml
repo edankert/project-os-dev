@@ -1,0 +1,83 @@
+# Grandfather ledger: findings the validator reports as warnings, not errors.
+#
+# Read by tools/scripts/validate-docs.py. It has two sections.
+#
+# gates: lists, for each gate, the items that already broke it when it became
+# an error. A listed item warns for that gate everywhere, the release check
+# included; every other item is an error. Editing a listed note does not
+# re-arm the gate on it, and editing an unlisted note does not exempt it.
+# Regenerate with:
+#     python3 tools/scripts/grandfather.py --write --refresh
+#
+# old: lists, for each rule in the validator's PROMOTIONS table, the findings
+# this repo already had when the rule's date passed. At a commit, a push and
+# in CI a listed finding warns and any other finding of the rule is an error.
+# Under validate-docs.sh --release every finding of the rule is an error.
+# The pre-commit hook writes a rule's list once, with:
+#     python3 tools/scripts/grandfather.py --old
+# and never adds to it.
+#
+# Both sections only shrink. When a finding is cleared, delete its line; a
+# stale entry is inert but misleading.
+#
+# ADR-0011 clause 3 prefers clearing debt to listing it. Entries here are an
+# admission that the debt was not cleared, and each one is a small backlog item.
+version: 1
+gates: {}
+old:
+  CHECK-SUBJECT: []
+  COMMAND-VERDICT: []
+  ISSUE-QUESTION: []
+  ISSUE-REPORTER: []
+  LEDGER-FIELD: []
+  LEDGER-SEALED: []
+  NOTE-FRONTMATTER:
+    - "docs/features/walk-preparation/plan/tests/TST-0023-Declared-Preparation-Is-Kept-And-Bad-Declarations-Are-Refused.md"
+  PLAN-STATE:
+    - "docs/features/backlog-clearance/plan/PLAN.md"
+    - "docs/features/ci-survives-github/plan/PLAN.md"
+    - "docs/features/claude-code-mod/plan/PLAN.md"
+    - "docs/features/deferral-descoping/plan/PLAN.md"
+    - "docs/features/delegation-hint/plan/PLAN.md"
+    - "docs/features/derived-state/plan/PLAN.md"
+    - "docs/features/enforcement-hardening/plan/PLAN.md"
+    - "docs/features/enforcement-severity/plan/PLAN.md"
+    - "docs/features/executable-tests-no-verdict/plan/PLAN.md"
+    - "docs/features/executable-verification/plan/PLAN.md"
+    - "docs/features/fix-before-filing/plan/PLAN.md"
+    - "docs/features/instruction-weight/plan/PLAN.md"
+    - "docs/features/note-relevance/plan/PLAN.md"
+    - "docs/features/opus-5-5-conformance/plan/PLAN.md"
+    - "docs/features/pause-and-scope-rules/plan/PLAN.md"
+    - "docs/features/quick-pre-push/plan/PLAN.md"
+    - "docs/features/release-test/plan/PLAN.md"
+    - "docs/features/release-tracking/plan/PLAN.md"
+    - "docs/features/requirement-lifecycle/plan/PLAN.md"
+    - "docs/features/review-cost/plan/PLAN.md"
+    - "docs/features/rule-adrs/plan/PLAN.md"
+    - "docs/features/screen-surfaces/plan/PLAN.md"
+    - "docs/features/state-contract/plan/PLAN.md"
+    - "docs/features/status-taxonomy-collapse/plan/PLAN.md"
+    - "docs/features/template-completeness/plan/PLAN.md"
+    - "docs/features/test-progress/plan/PLAN.md"
+    - "docs/features/walk-preparation/plan/PLAN.md"
+    - "docs/features/walk-procedure/plan/PLAN.md"
+    - "docs/features/walk-sheet/plan/PLAN.md"
+    - "docs/features/writing-and-length/plan/PLAN.md"
+  REVIEW: []
+  REVIEW-STALE:
+    - "ADR-0017"
+    - "FEAT-0022"
+    - "REQ-0027"
+  STATUS-TYPE: []
+  STATUS-VALUE-NOTE:
+    - "CHG-20260916-Codex-native-project-adapter"
+  SURFACE-ORPHAN: []
+  TEST-ENTRYPOINT: []
+  VERIFY-ACCEPTANCE:
+    - "FEAT-0038: TST-0021"
+    - "FEAT-0040: TST-0040"
+    - "TASK-0150: TST-0021"
+    - "TASK-0151: TST-0021"
+    - "TASK-0152: TST-0021"
+  VERIFY-COMMAND: []

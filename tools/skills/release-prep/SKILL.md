@@ -49,7 +49,7 @@ tags: [skills, release]
 - A section with no procedure is not a defect. It prints per-check rows, which is what every section did before ADR-0045.
 
 ### 2c. Docs consistency audit
-- Run `bash tools/scripts/validate-docs.sh --release` (mechanical; `--release` makes a rule past its promotion date and an expired waiver an error, which they are nowhere else) and `../docs-audit/SKILL.md` (cross-document, one bounded round) before drafting the release note — releases are the last chance to catch stale references before they ship as documentation.
+- Run `bash tools/scripts/validate-docs.sh --release` (mechanical; `--release` makes every finding of a rule past its promotion date an error, the repo's old findings included, and an expired waiver too; elsewhere these old findings and the waiver warn) and `../docs-audit/SKILL.md` (cross-document, one bounded round) before drafting the release note — releases are the last chance to catch stale references before they ship as documentation.
 
 ### 3. Create release note
 1. Allocate `REL-####` from `counters.REL` in SNAPSHOT.

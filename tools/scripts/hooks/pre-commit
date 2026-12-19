@@ -27,6 +27,24 @@ if [[ -f "$SYNC" ]] && command -v python3 >/dev/null 2>&1; then
   done
 fi
 
+# A validator rule past its date splits its findings into old and new
+# (project-os-dev TASK-0234). The repo's old findings are the ones it had when
+# the date passed, and the first commit after that date records them, here,
+# under `old:` in tools/GRANDFATHERED.yaml. From then on a new finding of the
+# rule is an error. grandfather.py writes nothing when every rule past its
+# date already has a list, which is every commit but that first one. CI and
+# the pre-push check never write the file; they read the committed one.
+GRANDFATHER="$ROOT/tools/scripts/grandfather.py"
+if [[ -f "$GRANDFATHER" ]] && command -v python3 >/dev/null 2>&1; then
+  OLD_OUT="$(python3 "$GRANDFATHER" --repo-root "$ROOT" --old --quiet 2>&1)"
+  if printf '%s\n' "$OLD_OUT" | grep -q "^grandfather: wrote"; then
+    git add "$ROOT/tools/GRANDFATHERED.yaml" 2>/dev/null || true
+    echo "pre-commit: $(printf '%s\n' "$OLD_OUT" | sed -n 's/^grandfather: //p' | head -1); staged." >&2
+  elif [[ -n "$OLD_OUT" ]]; then
+    printf '%s\n' "$OLD_OUT" >&2
+  fi
+fi
+
 VALIDATOR="$ROOT/tools/scripts/validate-docs.sh"
 if [[ ! -f "$VALIDATOR" ]]; then
   echo "pre-commit: $VALIDATOR missing; refusing to silently skip docs validation." >&2

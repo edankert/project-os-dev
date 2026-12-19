@@ -48,18 +48,24 @@ check("a unit test is not an acceptance check and is not checked", not any("TST-
 # from the clock: read from the clock, this assertion failed from that day on
 # with no change to the code (project-os-dev TASK-0230).
 import datetime
-def moved_on(day, release):
+def moved_on(day, release, old=None):
     real = vd._today; vd._today = lambda: day; vd.RELEASE_MODE = release
     try:
-        r = vd.Report(); vd.validate_moved_verdict_fields(root, r, {"TST-0002": (note, {"id": "TST-0002", "mark": "done", "type": "[[test]]", "level": "acceptance"})})
+        r = vd.Report(); r.old = old or {}; vd.validate_moved_verdict_fields(root, r, {"TST-0002": (note, {"id": "TST-0002", "mark": "done", "type": "[[test]]", "level": "acceptance"})})
     finally:
         vd._today = real; vd.RELEASE_MODE = False
     return r
 warns = lambda r: any("LEDGER-FIELD" in m for m in r.warnings) and not any("LEDGER-FIELD" in m for m in r.errors)
 check("in a release check, LEDGER-FIELD warns the day before its 2026-12-17 promotion", warns(moved_on(datetime.date(2026, 12, 16), True)))
 check("in a release check, LEDGER-FIELD is an error from 2026-12-17", any("LEDGER-FIELD" in m for m in moved_on(datetime.date(2026, 12, 17), True).errors))
-# A date alone never refuses a commit or a push (project-os-dev TASK-0231).
-check("outside a release check, LEDGER-FIELD still warns after its date", warns(moved_on(datetime.date(2027, 6, 1), False)))
+# After its date, outside a release check, a finding the repo already had warns
+# and a new one is an error. Which is which comes from the old: list in
+# tools/GRANDFATHERED.yaml; with no list yet every finding warns, so a date
+# alone never refuses a commit (project-os-dev TASK-0231, TASK-0234).
+check("outside a release check, with no old: list, LEDGER-FIELD warns after its date", warns(moved_on(datetime.date(2027, 6, 1), False)))
+check("a LEDGER-FIELD finding on the old: list warns after its date", warns(moved_on(datetime.date(2027, 6, 1), False, {"LEDGER-FIELD": {"TST-0002: mark"}})))
+check("a LEDGER-FIELD finding missing from the old: list is an error", any("LEDGER-FIELD" in m for m in moved_on(datetime.date(2027, 6, 1), False, {"LEDGER-FIELD": set()}).errors))
+check("under --release a LEDGER-FIELD finding on the old: list is an error", any("LEDGER-FIELD" in m for m in moved_on(datetime.date(2027, 6, 1), True, {"LEDGER-FIELD": {"TST-0002: mark"}}).errors))
 root2 = Path(tempfile.mkdtemp()); (root2 / "docs").mkdir(); note2 = root2 / "docs" / "TST-0003.md"; note2.write_text("---\nid: TST-0003\nmark: done\n---\n")
 r = vd.Report(); vd.validate_moved_verdict_fields(root2, r, {"TST-0003": (note2, {"id": "TST-0003", "mark": "done"})})
 check("a repo with no ledgers is not checked", r.errors + r.warnings == [])
