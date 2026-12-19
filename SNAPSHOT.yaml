@@ -39,13 +39,14 @@ counters:
   REL: 0
   REQ: 40
   RISK: 10
-  TASK: 233
+  TASK: 234
   TST: 53
   WF: 3
 
 focus:
   task: ""
   feature: "FEAT-0044"
+  # 2026-12-19, last: TASK-0234 is done in project-os e4ad1d8 and synced here: after a rule's date an old finding warns and a new finding is an error (Edwin: "new findings need to be addressed"), and the old ones are listed in tools/GRANDFATHERED.yaml.
   # 2026-12-19, later: FEAT-0044 is built in project-os a2092db..9119609, pushed with green CI in both jobs, and synced here. Edwin decided the three open points the same day: a rule past its date is an error only under validate-docs.sh --release (TASK-0231, ADR-0011 amended), the pre-push hook refuses a commit that fails the docs checks (TASK-0226), and CI runs a failing test a second time (TASK-0227; REQ-0040 and ADR-0025 amended). TASK-0230 to TASK-0233 are done. TASK-0225 to TASK-0229 stay doing until the TST-0053 walk; then the independent review. The other repos get the changes at their next template sync.
   # 2026-12-19: FEAT-0044 is the focus: a red validate-docs run should mean the pushed code is broken, and say whether the docs or the tests failed. TASK-0225 (the weekly link check) is doing. Before TASK-0226 and TASK-0227 are built, Edwin decides how REQ-0040 changes (see the feature note, Open questions). FEAT-0043 still waits for its independent review.
   phase: ""
@@ -167,7 +168,7 @@ items:
       owner: user:edwin
       phase: ""
       requirements: []
-      tasks: [TASK-0225, TASK-0226, TASK-0227, TASK-0228, TASK-0229, TASK-0230, TASK-0231, TASK-0232, TASK-0233]
+      tasks: [TASK-0225, TASK-0226, TASK-0227, TASK-0228, TASK-0229, TASK-0230, TASK-0231, TASK-0232, TASK-0233, TASK-0234]
       tests: [TST-0053]
       related: [FEAT-0042, FEAT-0043, ADR-0025, REQ-0039, REQ-0040, RISK-0009, RISK-0010]
       note: "STARTED 2026-12-19 on Edwin's request: 'The validate-docs keep failing in all the different repos'. Of about 60 failed validate-docs runs across 16 repos, 4 were documentation rules; the rest were product tests, about 10 of them flaky. All code lands in the template. No phase: one feature. REQ-0040 conflicts with TASK-0226 and TASK-0227 and waits for Edwin's decision."
@@ -2717,8 +2718,8 @@ metrics:
     features_done: 37
     phases_total: 11
     phases_done: 8
-    tasks_total: 233
-    tasks_done: 220
+    tasks_total: 234
+    tasks_done: 221
     tests_total: 41
     tests_passing: 0
     tests_failing: 0

@@ -11,7 +11,7 @@ updated: 2026-12-19
 source: ["Edwin, 2026-12-19: 'The validate-docs keep failing in all the different repos, can we please simplify the rules or make sure the actual tests are correct and robust enough to survive the github treatment'"]
 goal: "In every project-os repo, a red validate-docs run means the pushed code or its notes are broken, and the run says which of the two failed. A test that fails once and passes on a second try is named as flaky instead of turning the run red. The weekly link check fails only on a dead link in a document that is still in use."
 requirements: []
-tasks: ["[[TASK-0225]]", "[[TASK-0226]]", "[[TASK-0227]]", "[[TASK-0228]]", "[[TASK-0229]]", "[[TASK-0230]]", "[[TASK-0231]]", "[[TASK-0232]]", "[[TASK-0233]]"]
+tasks: ["[[TASK-0225]]", "[[TASK-0226]]", "[[TASK-0227]]", "[[TASK-0228]]", "[[TASK-0229]]", "[[TASK-0230]]", "[[TASK-0231]]", "[[TASK-0232]]", "[[TASK-0233]]", "[[TASK-0234]]"]
 release: ""
 acceptance_exception: ""
 acceptance: "[[TST-0053-A-Push-Gets-A-Docs-Verdict-And-A-Tests-Verdict-And-A-Flaky-Test-Is-Named]]"
@@ -67,7 +67,9 @@ All of it is built in the template, `~/Dev/repos/project-os`, and reaches the ot
 8. [[TASK-0232-The-Citation-Check-Accepts-A-Persons-Own-Settings-File|TASK-0232]]: the citation check accepts `.claude/settings.local.json`.
 9. [[TASK-0233-CI-Tests-The-Plugin-On-The-Claude-Code-Version-It-Was-Changed-For|TASK-0233]]: CI tests the plugin on Claude Code 2.1.330.
 
-TASK-0230 to TASK-0233 were found while building the first five and were fixed under QUALITY.md's rule for a defect found elsewhere.
+10. [[TASK-0234-After-A-Rules-Date-An-Old-Finding-Warns-And-A-New-One-Is-An-Error|TASK-0234]]: after a rule's date an old finding warns and a new finding is an error; narrows TASK-0231.
+
+TASK-0230 to TASK-0234 were found while building the first five and were fixed under QUALITY.md's rule for a defect found elsewhere.
 
 Out of scope:
 

@@ -40,8 +40,9 @@ All paths are in the template.
 7. [[TASK-0231-A-Rule-Past-Its-Date-Is-An-Error-Only-At-A-Release|TASK-0231]]: a rule past its date warns at a commit and push and is an error only in `validate-docs.sh --release`. Edwin asked for this on 2026-12-19; done.
 8. [[TASK-0232-The-Citation-Check-Accepts-A-Persons-Own-Settings-File|TASK-0232]]: the citation check accepts `.claude/settings.local.json`. Found by the template's first CI run since October; done.
 9. [[TASK-0233-CI-Tests-The-Plugin-On-The-Claude-Code-Version-It-Was-Changed-For|TASK-0233]]: CI tests the plugin on Claude Code 2.1.330. Found by the same run; done.
+10. [[TASK-0234-After-A-Rules-Date-An-Old-Finding-Warns-And-A-New-One-Is-An-Error|TASK-0234]]: after a rule's date an old finding warns and a new finding is an error, as Edwin meant; narrows TASK-0231. Done.
 
-TASK-0230 to TASK-0233 are done and link no test; their evidence is the template's test scripts and the green run 50500977178, named in each task's Result section. TASK-0225 to TASK-0229 stay `doing` until Edwin walks TST-0053 and the independent review is run.
+TASK-0230 to TASK-0234 are done and link no test; their evidence is the template's test scripts and the green run 50500977178, named in each task's Result section. TASK-0225 to TASK-0229 stay `doing` until Edwin walks TST-0053 and the independent review is run.
 
 Then the change note, the template synced into this repo and the other repos, and a check that each repo's next validate-docs run shows two jobs.
 

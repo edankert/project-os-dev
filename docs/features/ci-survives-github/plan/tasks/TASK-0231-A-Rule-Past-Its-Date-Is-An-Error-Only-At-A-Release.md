@@ -37,4 +37,4 @@ Edwin, 2026-12-19: "on the cutover date rule, these only needs to be considered 
 
 ## Result
 
-2026-12-19: `validate-docs.py --release` exists; without it a rule past its date and an expired waiver warn. `test-ledger-checks.sh` and `test-verdict-model.sh` assert both modes. STATUSES.md, DECISIONS.md and the two release skills say so. ADR-0011 is amended.
+2026-12-19: `validate-docs.py --release` exists; without it a rule past its date and an expired waiver warn. `test-ledger-checks.sh` and `test-verdict-model.sh` assert both modes. STATUSES.md, DECISIONS.md and the two release skills say so. ADR-0011 is amended. [[TASK-0234-After-A-Rules-Date-An-Old-Finding-Warns-And-A-New-One-Is-An-Error|TASK-0234]] later narrowed this to old findings only: a new finding past its rule's date is an error again.

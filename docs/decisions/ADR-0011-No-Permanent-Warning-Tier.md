@@ -131,3 +131,12 @@ A rule in the validator's `PROMOTIONS` table still gets a date. After that date 
 Why: on 2026-12-17 nine rules reached their dates at once. Two days later `validate-docs.sh` failed in 11 of the 27 repos, and in ten of them nobody had changed anything. The pre-commit hook runs the validator, so every commit in those repos was refused for findings that were months old. The same would have happened again on 2026-12-23 and 2026-12-24, when five more rules reach their dates.
 
 What this changes in the decision above: the sentence "a migration that stalls fails the build" no longer holds. A stalled migration now fails the release check, not the build. The findings still print at every commit. The exemption file `tools/GRANDFATHERED.yaml` still applies in the release check. Built in [[TASK-0231-A-Rule-Past-Its-Date-Is-An-Error-Only-At-A-Release|TASK-0231]].
+
+### Sub-amendment 2026-12-19: only the findings the repo already had warn
+
+> [!note] Amend — 2026-12-19 (user:edwin)
+> "I was only considering the old findings, new findings need to be addressed."
+
+The paragraphs above went too far where they say a rule past its date warns "on every date" and that every finding of it prints as a warning. That holds only for old findings, meaning those the repo already had when the rule's date passed. A finding that appears after that is an error at a commit, a push and in CI, as well as in `--release`. In `--release` every finding of a rule past its date is an error, old or new.
+
+Which findings are old is recorded in a new `old:` section of `tools/GRANDFATHERED.yaml`, one list of item ids per rule. `grandfather.py --old` writes it, and the pre-commit hook runs that and stages the file, so the first commit after a rule's date records the old findings. A rule past its date with no list yet still warns for every finding, so a date passing cannot turn a repo red by itself. The `gates:` exemption still warns everywhere, and an expired waiver still warns outside `--release`. Built in [[TASK-0234-After-A-Rules-Date-An-Old-Finding-Warns-And-A-New-One-Is-An-Error|TASK-0234]].
