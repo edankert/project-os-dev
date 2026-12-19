@@ -36,6 +36,12 @@ can see how far it has got (project-os-dev FEAT-0042). The format is defined in
 tools/instructions/TEST-RUNS.md. The progress file is runtime state, not a
 verdict, and `.project-os/` is never committed.
 
+In CI a command that fails is run a second time (project-os-dev TASK-0227).
+One that passes then counts as passing and is reported as flaky, by name, at
+the end of the run and as a GitHub warning. About 10 red runs across the fleet
+between July and December 2026 passed on the next run with no fix.
+PROJECT_OS_CI_RETRIES=0 turns it off. A local or pre-push run never retries.
+
 Usage: run-tests.py [--repo-root DIR] [--filter TST-0001 ...] [--timeout SECONDS]
                     [--source pre-push|local|ci] [--ci | --pre-push]
 """
@@ -550,6 +556,48 @@ def ci_strict():
     return ci_value not in ("", "0", "false", "no") and not os.environ.get("PROJECT_OS_ALLOW_UNRUNNABLE")
 
 
+def ci_retries():
+    """How many more times CI runs a command that failed: 1, or
+    PROJECT_OS_CI_RETRIES. 0 outside CI."""
+    ci_value = (os.environ.get("CI") or "").strip().lower()
+    if ci_value in ("", "0", "false", "no"):
+        return 0
+    try:
+        return max(0, int(os.environ.get("PROJECT_OS_CI_RETRIES", "1")))
+    except ValueError:
+        return 1
+
+
+def run_retrying(root, cmd, timeout, progress, n, label):
+    """run_one, and in CI a second run of a command that ended `failing`.
+    Returns (outcome, code, detail, output, flaky). A command that could not
+    run or timed out is not run again: nothing about it would differ."""
+    outcome, code, detail, output = run_one(root, cmd, timeout, progress, n)
+    left = ci_retries()
+    first_detail, first_output = detail, output
+    while outcome == "failing" and left > 0:
+        left -= 1
+        print("   %-12s failed; running it a second time (PROJECT_OS_CI_RETRIES=0 turns this off)" % label)
+        outcome, code, detail, output = run_one(root, cmd, timeout, progress, n)
+        if outcome == "passing":
+            if progress:
+                progress.entry(n).update(
+                    flaky=True, reason=("failed, then passed when run again: %s" % first_detail)[:200])
+                progress.save()
+            return outcome, code, first_detail, first_output, True
+    return outcome, code, detail, output, False
+
+
+def report_flaky(names):
+    """Name every flaky test at the end of the run, and as a GitHub warning."""
+    if not names:
+        return
+    print("   flaky: %s failed, then passed when run again. The run counts as passing; "
+          "the test needs fixing (TESTING.md, \"Passes on GitHub's runner\")" % ", ".join(names))
+    if os.environ.get("GITHUB_ACTIONS"):
+        print("::warning title=Flaky test::%s failed, then passed when run again" % ", ".join(names))
+
+
 def open_progress(root, source, groups, labels=None):
     """The run's progress file, or None when `.project-os/` cannot be written:
     watching a run is a convenience, and must never stop the tests running."""
@@ -629,16 +677,17 @@ def run_all(root, tests, args, source):
               % (root.name, len(tests)))
         progress = open_progress(root, source, [(suite, [t[1] for t in tests])])
         try:
-            outcome, _code, detail, output = run_one(root, suite, args.timeout, progress, 1)
+            outcome, _code, detail, output, flaky = run_retrying(root, suite, args.timeout, progress, 1, "ci.suite")
         except (Interrupted, KeyboardInterrupt):
             if progress:
                 progress.finish("interrupted")
             raise
         outcome = printed(outcome)
         print("   %-12s %-10s %s%s"
-              % ("ci.suite", outcome, suite[:48], ("  — " + detail[:60]) if detail else ""))
+              % ("ci.suite", "flaky" if flaky else outcome, suite[:48], ("  — " + detail[:60]) if detail else ""))
         for line in output:
             print("      | %s" % line)
+        report_flaky(["ci.suite"] if flaky else [])
         if outcome == "passing":
             verdict = 0
         elif outcome == "failing":
@@ -667,23 +716,26 @@ def run_all(root, tests, args, source):
 
     counts = {"passing": 0, "failing": 0, "unrunnable": 0}
     already = {}
+    flaky_ids = []
     print("== RUN  %s ==" % root.name)
     progress = open_progress(root, source, list(groups.items()))
     try:
         for _path, tid, cmd, _needs in tests:
             seen = already.get(cmd)
             if seen is None:
-                outcome, _code, detail, output = run_one(root, cmd, args.timeout, progress, order[cmd])
+                outcome, _code, detail, output, flaky = run_retrying(root, cmd, args.timeout, progress, order[cmd], tid)
                 outcome = printed(outcome)
-                already[cmd] = (outcome, detail, tid)
+                already[cmd] = (outcome, detail, tid, flaky)
                 note = ""
             else:
-                outcome, detail, first = seen
+                outcome, detail, first, flaky = seen
                 note = "  (same command as %s)" % first
                 output = []
             counts[outcome] += 1
+            if flaky:
+                flaky_ids.append(tid)
             print("   %-12s %-10s %s%s%s" % (
-                tid, outcome, cmd[:48], ("  — " + detail[:60]) if detail and not note else "", note))
+                tid, "flaky" if flaky else outcome, cmd[:48], ("  — " + detail[:60]) if detail and not note else "", note))
             for line in output:
                 print("      | %s" % line)
     except (Interrupted, KeyboardInterrupt):
@@ -692,6 +744,7 @@ def run_all(root, tests, args, source):
         raise
 
     print("   passing=%(passing)d failing=%(failing)d unrunnable=%(unrunnable)d" % counts)
+    report_flaky(flaky_ids)
     if len(already) < len(tests):
         print("   %d command(s) ran; %d note(s) shared a result"
               % (len(already), len(tests) - len(already)))

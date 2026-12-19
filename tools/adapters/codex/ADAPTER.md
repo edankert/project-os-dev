@@ -14,10 +14,10 @@ updated: 2026-09-16
 Codex reads the project contract from `AGENTS.md`. `python3 tools/scripts/generate-adapters.py --install-hooks` also creates:
 
 - `.agents/skills/<name>/SKILL.md` from every canonical `tools/skills/<name>/SKILL.md`, matching the Claude skill wrappers.
-- `.codex/agents/planner.toml` and `.codex/agents/independent-reviewer.toml` from the same agent instructions used by the Claude adapter. They inherit the session model; no Codex model is pinned. Call an agent only when the task warrants delegation or independent review.
+- `.codex/agents/planner.toml`, `independent-reviewer.toml`, `implementer.toml`, `closer.toml` and `scout.toml` from the same agent instructions used by the Claude adapter. They inherit the session model; no Codex model is pinned. Call an agent only when the task warrants delegation or independent review.
 - `.codex/hooks.json` from `tools/adapters/codex/hooks.json`, pointing to `tools/adapters/codex/hooks/dispatch.py`.
 
-The generated skills and agents are checked by `python3 tools/scripts/generate-adapters.py --check` at pre-commit and in CI. Edit their canonical sources, then regenerate. The hook installation leaves an existing `.codex/hooks.json` untouched; `--force-hooks` replaces it after a deliberate review. If a repository already has hooks, merge the project-os entries manually to retain both sets.
+The generated skills and agents are checked by `python3 tools/scripts/generate-adapters.py --check` at pre-commit and in CI. Edit their canonical sources, then regenerate. When `.codex/hooks.json` already exists, the hook installation adds each template hook command it lacks under its event and removes or reorders nothing, so a repository's own hooks stay. Review the added hooks in `/hooks` before they run. `--force-hooks` replaces the file with the template's after a deliberate review.
 
 ## Activation
 

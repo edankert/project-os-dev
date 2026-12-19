@@ -6,7 +6,10 @@
 # status and its phase. It recommends the `planner` subagent only for a
 # multi-item scaffold or an ambiguous ask (a single issue or task gets its note
 # written in the main loop), and the `independent-reviewer` only in review
-# states. The hint informs; the harness routes (project-os-dev ADR-0003). It
+# states. In the execution state it names the three execution subagents
+# (`implementer`, `closer`, `scout`) for a run of more than about ten tool
+# calls (tools/adapters/claude-code/ADAPTER.md, "Delegation and model pins").
+# The hint informs; the harness routes (project-os-dev ADR-0003). It
 # stays within 3 lines and 600 characters, asserted by tools/scripts/test-hooks.sh,
 # so it never grows into the SessionStart slice.
 #
@@ -66,7 +69,7 @@ case "$STATUS" in
     HINT="$WHERE (planning). $PREFLIGHT"
     ;;
   doing|active)
-    HINT="$WHERE (execution): implement here. For new work outside it: $PREFLIGHT"
+    HINT="$WHERE (execution): hand a run of more than about ten tool calls to a subagent with the note's path: code to 'implementer', close-out to 'closer', bulk reading to 'scout'. Do a small change here, and check what comes back. New work outside it gets its note first; a multi-item scaffold or an ambiguous ask goes to the 'planner'."
     ;;
   review)
     HINT="$WHERE (review): verification goes to the 'independent-reviewer' subagent, a clean context that starts from the notes and the diff."

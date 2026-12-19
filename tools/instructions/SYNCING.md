@@ -43,5 +43,5 @@ On the first manifest-based sync no baseline exists, so every locally different 
 2. Run `tools/scripts/sync-project-os.sh <path-to-upstream>` (add `--dry-run` first; `--baseline <sha>` on the first manifest-based sync).
 3. Review changes (git diff) and hand-merge anything reported as DIVERGED/MERGE.
 4. Run `bash tools/scripts/validate-docs.sh`, then `tools/skills/snapshot-sync/SKILL.md` for anything it reports.
-5. Re-run `bash tools/scripts/install-git-hooks.sh` (hook scripts may have changed) and `python3 tools/scripts/generate-adapters.py --install-hooks` (regenerates `.claude/skills/`, `.claude/agents/`, `.cursor/rules/` and installs/merges the Claude Code hook set — replaces the old manual `hooks.json` copy step).
+5. Re-run `bash tools/scripts/install-git-hooks.sh` (hook scripts may have changed) and `python3 tools/scripts/generate-adapters.py --install-hooks` (regenerates `.claude/skills/`, `.claude/agents/`, the routing table `.claude/project-os-routing.json`, `.cursor/rules/` and installs the Claude Code hook set, or adds the template hooks an existing `hooks` key lacks — replaces the old manual `hooks.json` copy step).
 6. After large syncs, run `tools/skills/docs-audit/SKILL.md` — template sync is a known source of stale cross-document references.

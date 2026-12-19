@@ -153,5 +153,40 @@ for _ in 1 2 3 4 5 6 7; do python3 "$RUNNER" --repo-root "$R" >/dev/null 2>&1; d
 n=$(find "$R/.project-os/runs" -mindepth 1 -maxdepth 1 -type d | wc -l | tr -d ' ')
 check "five run folders are kept" "$([[ $n -eq 5 ]]; echo $?)" "$n"
 
+# --- in CI a failing command runs a second time (project-os-dev TASK-0227) -----
+R="$TMP/flaky"; repo "$R"
+note "$R" TST-0001 "test -f seen.marker || { touch seen.marker; echo first-run-broke; exit 1; }"
+note "$R" TST-0002 "true"
+out="$(CI=1 GITHUB_ACTIONS=true python3 "$RUNNER" --repo-root "$R" 2>&1)"; code=$?
+check "in CI, a command that passes on its second run does not fail the run" "$([[ $code -eq 0 ]]; echo $?)" "$code: $out"
+check "its line says flaky" "$(grep -qE '^   TST-0001 +flaky' <<<"$out"; echo $?)" "$out"
+check "the end of the run names it" "$(grep -q 'flaky: TST-0001 failed, then passed when run again' <<<"$out"; echo $?)" "$out"
+check "GitHub gets a warning that names it" "$(grep -q '^::warning title=Flaky test::TST-0001' <<<"$out"; echo $?)" "$out"
+check "the first run's output is still printed" "$(grep -q 'first-run-broke' <<<"$out"; echo $?)" "$out"
+check "the run file marks the command flaky and passing" "$([[ "$(json "$R/.project-os/runs/latest.json" 'd["commands"][0]["state"], d["commands"][0].get("flaky")')" == "('passing', True)" ]]; echo $?)"
+check "a command that passed the first time is not marked" "$([[ "$(json "$R/.project-os/runs/latest.json" 'd["commands"][1].get("flaky")')" == None ]]; echo $?)"
+rm -f "$R/seen.marker"
+CI=1 PROJECT_OS_CI_RETRIES=0 python3 "$RUNNER" --repo-root "$R" >/dev/null 2>&1; code=$?
+check "PROJECT_OS_CI_RETRIES=0 turns the second run off" "$([[ $code -eq 1 ]]; echo $?)" "$code"
+rm -f "$R/seen.marker"
+python3 "$RUNNER" --repo-root "$R" >/dev/null 2>&1; code=$?
+check "a local run does not run a failing command again" "$([[ $code -eq 1 ]]; echo $?)" "$code"
+rm -f "$R/seen.marker"
+python3 "$RUNNER" --repo-root "$R" --pre-push >/dev/null 2>&1; code=$?
+check "nor does a pre-push run" "$([[ $code -eq 1 ]]; echo $?)" "$code"
+
+R="$TMP/broken"; repo "$R"
+note "$R" TST-0001 "echo ran >> count.log; exit 1"
+out="$(CI=1 python3 "$RUNNER" --repo-root "$R" 2>&1)"; code=$?
+check "in CI, a command that fails twice fails the run" "$([[ $code -eq 1 ]]; echo $?)" "$code"
+check "it ran twice, not more" "$([[ "$(wc -l < "$R/count.log" | tr -d ' ')" == 2 ]]; echo $?)" "$(cat "$R/count.log" 2>/dev/null | wc -l)"
+check "and is not called flaky" "$(grep -q 'flaky' <<<"$out"; [[ $? -ne 0 ]]; echo $?)" "$out"
+
+R="$TMP/flaky-suite"; mkdir -p "$R/docs/tests"; printf 'version: 1\nci:\n  suite_command: "test -f seen.marker || { touch seen.marker; exit 1; }"\n' > "$R/SNAPSHOT.yaml"
+(cd "$R" && git init -q && git add . && git -c user.email=t@t -c user.name=t commit -q -m init)
+note "$R" TST-0001 "true"
+out="$(CI=1 python3 "$RUNNER" --repo-root "$R" --ci 2>&1)"; code=$?
+check "a declared suite that passes on its second run does not fail CI, and is named" "$([[ $code -eq 0 ]] && grep -q 'flaky: ci.suite' <<<"$out"; echo $?)" "$code: $out"
+
 echo "test-run-progress: $assertions assertions, $failures failure(s)"
 [[ "$failures" -eq 0 ]]

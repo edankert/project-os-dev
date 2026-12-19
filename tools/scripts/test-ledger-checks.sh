@@ -44,7 +44,22 @@ r = vd.Report(); vd.validate_moved_verdict_fields(root, r, {"TST-0002": (note, {
 out = r.errors + r.warnings
 check("a verdict field on a note in a ledger repo draws LEDGER-FIELD", "LEDGER-FIELD" in codes(out))
 check("a unit test is not an acceptance check and is not checked", not any("TST-0004" in m for m in out))
-check("LEDGER-FIELD warns before its 2026-12-17 promotion", any("LEDGER-FIELD" in m for m in r.warnings) and not any("LEDGER-FIELD" in m for m in r.errors))
+# LEDGER-FIELD became an error on 2026-12-17. The date is set here, not read
+# from the clock: read from the clock, this assertion failed from that day on
+# with no change to the code (project-os-dev TASK-0230).
+import datetime
+def moved_on(day, release):
+    real = vd._today; vd._today = lambda: day; vd.RELEASE_MODE = release
+    try:
+        r = vd.Report(); vd.validate_moved_verdict_fields(root, r, {"TST-0002": (note, {"id": "TST-0002", "mark": "done", "type": "[[test]]", "level": "acceptance"})})
+    finally:
+        vd._today = real; vd.RELEASE_MODE = False
+    return r
+warns = lambda r: any("LEDGER-FIELD" in m for m in r.warnings) and not any("LEDGER-FIELD" in m for m in r.errors)
+check("in a release check, LEDGER-FIELD warns the day before its 2026-12-17 promotion", warns(moved_on(datetime.date(2026, 12, 16), True)))
+check("in a release check, LEDGER-FIELD is an error from 2026-12-17", any("LEDGER-FIELD" in m for m in moved_on(datetime.date(2026, 12, 17), True).errors))
+# A date alone never refuses a commit or a push (project-os-dev TASK-0231).
+check("outside a release check, LEDGER-FIELD still warns after its date", warns(moved_on(datetime.date(2027, 6, 1), False)))
 root2 = Path(tempfile.mkdtemp()); (root2 / "docs").mkdir(); note2 = root2 / "docs" / "TST-0003.md"; note2.write_text("---\nid: TST-0003\nmark: done\n---\n")
 r = vd.Report(); vd.validate_moved_verdict_fields(root2, r, {"TST-0003": (note2, {"id": "TST-0003", "mark": "done"})})
 check("a repo with no ledgers is not checked", r.errors + r.warnings == [])

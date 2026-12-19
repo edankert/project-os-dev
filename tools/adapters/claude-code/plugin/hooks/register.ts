@@ -18,11 +18,14 @@
 //   * A session on the wrong model is named (HC-011, TASK-0201). A resumed
 //     session keeps the model its transcript was saved with, whatever the
 //     repo pins; a warning row above the prompt and a context block say so.
+//     A session that runs the model `ANTHROPIC_MODEL` chose is not warned
+//     about (project-os-cockpit FEAT-0187, TASK-0836).
 //   * The project line above the prompt (HC-012, TASK-0202): the focus item,
 //     its status and phase, the validator's counts and the routing hint, and
 //     the tests and CI segment from tools/scripts/test-status.py (FEAT-0042,
 //     TASK-0215). Another plugin may add its facts to the end of the same
-//     line; the rules are in ADAPTER.md, "The project line".
+//     line, drawn in its own row of the band; the rules are in ADAPTER.md,
+//     "The project line".
 //
 // Everything is read from the repo's own scripts, in the background, and kept
 // in memory; drawing never runs a script. A script that fails leaves its fact
@@ -122,12 +125,30 @@ async function pinnedModel($: EngineInterface): Promise<string | undefined> {
   }
 }
 
+/** The model chosen for this terminal with `ANTHROPIC_MODEL`, or undefined.
+ *  Claude Code ranks it above the repo's pin (project-os-cockpit FEAT-0187,
+ *  checked on 2.1.330), and the cockpit sets it for its terminals. */
+async function chosenModel($: EngineInterface): Promise<string | undefined> {
+  try {
+    // The engine wants the name as a literal here, so it can list what a
+    // module reads.
+    const v = await $.env.get('ANTHROPIC_MODEL')
+    return typeof v === 'string' && v.trim() ? v.trim() : undefined
+  } catch {
+    return undefined
+  }
+}
+
 async function modelWarning($: EngineInterface): Promise<string | undefined> {
   const pin = await pinnedModel($)
   if (!pin) return undefined
   try {
     const model = await $.session.model()
-    return honoursPin(model, pin) ? undefined : wrongModelSentence(model, pin)
+    if (honoursPin(model, pin)) return undefined
+    // The person chose this model for the terminal, and the session runs it.
+    const chosen = await chosenModel($)
+    if (chosen && honoursPin(model, chosen)) return undefined
+    return wrongModelSentence(model, pin)
   } catch {
     return undefined
   }
@@ -145,7 +166,7 @@ export type Facts = { focus?: Focus; route?: string; errors?: number; reviewStal
 /** What the routing hint's category in brackets is called on the line. */
 const ROUTES: Record<string, string> = {
   'planning': 'planner',
-  'execution': 'implement here',
+  'execution': 'hand over long runs',
   'review': 'independent-reviewer',
   'parked, not terminal': 'parked',
   'terminal': 'nothing in flight',
@@ -248,10 +269,32 @@ function fillSlot(tree: unknown, node: unknown): unknown {
   return Array.isArray(n.children) ? { ...n, children: n.children.map(c => fillSlot(c, node)) } : tree
 }
 
+/** Whether a segment holds only Boxes and Texts. Claude Code 2.1.330 refuses a
+ *  row that carries a Button another plugin drew, so a segment with a Button,
+ *  or any element other than these two, stays in its plugin's row. */
+export function isPlain(t: unknown): boolean {
+  if (typeof t === 'string' || typeof t === 'number') return true
+  if (!t || typeof t !== 'object') return false
+  const n = t as Node
+  if (n.type !== 'Box' && n.type !== 'Text') return false
+  return (n.children ?? []).every(isPlain)
+}
+
+/** A row that is one segment of Boxes and Texts, which the line can take. */
+export const isSegmentRow = (t: unknown): boolean =>
+  !!t && typeof t === 'object' && typeof (t as Node).props?.key === 'string' && SEGMENT.test((t as Node).props!.key as string) && isPlain(t)
+
 // ---------------------------------------------------------------------------
 
 /** The line's facts and the module's other state; one Claude session per load. */
 const facts: Facts = {}
+
+/** Other plugins' rows that are only a segment, in the band's order, drawn at
+ *  the end of the line (TASK-0838). Claude Code 2.1.330 asks each plugin for a
+ *  row of its own, so another plugin's segment is no longer in the tree
+ *  beneath this plugin's row; the band's list of rows (AbovePromptList) is
+ *  where this plugin sees it. */
+let theirSegments: unknown[] = []
 const st: {
   before?: Promise<Fingerprint | undefined>
   /** Whether the turn so far ran a tool: only then can it have written. */
@@ -265,6 +308,9 @@ const st: {
   /** Tool calls running now; a push runs its tests inside one. */
   tools?: number
   polling?: boolean
+  /** The segments last taken from other plugins' rows, as JSON, to redraw
+   *  only when they change. */
+  theirJson?: string
   /** Whether PROJECT_OS_NO_LINE is set, read once: a process's environment
    *  does not change. */
   noLine?: Promise<boolean>
@@ -440,14 +486,38 @@ export const register: Register = on => {
       return h(Box, { flexDirection: 'column' }, beneath, h(Text, { color: 'warning', wrap: 'wrap' }, st.warning)) as typeof beneath
     }
     const text = lineText(facts)
+    // Segments beneath (an engine that passes every plugin's drawing down one
+    // chain), then those taken from other plugins' rows.
     const { segments, rest } = takeSegments(beneath)
     const line = h(Box, { key: LINE_KEY, flexDirection: 'row' },
       text ? h(Text, { wrap: 'truncate-end' }, text) : null,
-      ...segments)
+      ...segments, ...theirSegments)
     const block = st.warning
       ? h(Box, { flexDirection: 'column' }, h(Text, { color: 'warning', wrap: 'wrap' }, st.warning), line)
       : line
     if (segments.length) return fillSlot(rest, block) as typeof beneath
     return h(Box, { flexDirection: 'column' }, rest, block) as typeof beneath
+  })
+
+  // The band's rows, once every plugin has drawn its own (Claude Code 2.1.330
+  // asks each plugin for a row of its own). A row that is only a segment of
+  // Boxes and Texts is left out of the band, and the segment is drawn at the
+  // end of the line instead. The list sees every row whatever order the
+  // plugins were loaded in, which a hook on another plugin's row does not:
+  // a plugin loaded before this one answers its row above this one's hooks.
+  on('ui.render', { component: 'AbovePromptList' }, async ($, e, next) => {
+    const rows = e.props.rows
+    const moving = e.props.hasSurvey || (await lineOff($))
+      ? []
+      : rows.filter(r => r.plugin !== $.plugin.name && isSegmentRow(r.tree))
+    const json = JSON.stringify(moving.map(r => [r.plugin, r.tree]))
+    if (json !== (st.theirJson ?? '[]')) {
+      st.theirJson = json
+      theirSegments = moving.map(r => r.tree)
+      // This plugin's own row was drawn before the list: draw it again.
+      $.ui.invalidate('ui.render')
+    }
+    if (!moving.length) return next(e)
+    return next({ ...e, props: { ...e.props, rows: rows.filter(r => !moving.includes(r)) } })
   })
 }

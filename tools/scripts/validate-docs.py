@@ -1212,8 +1212,27 @@ REVIEW_ROUND_FROM = "2026-09-18"
 REPORTED_BY_RE = re.compile(r"^(user:\S+|review|agent)$")
 
 
+#: True under `--release`. A rule in PROMOTIONS, and an expired waiver, is an
+#: error only then (project-os-dev TASK-0231, amending ADR-0011). At a commit, a
+#: push and in CI it warns on every date. Before this, a rule became an error on
+#: its date in every repo at once: on 2026-12-19 the validator failed in 11 of
+#: 27 repos, ten of them with no change by anyone, and the pre-commit hook
+#: refused every commit there. Edwin, 2026-12-19: "these only needs to be
+#: considered when doing a release, they cannot stop a commit or push".
+RELEASE_MODE = False
+
+
+def dated_emit(report, strict):
+    """`strict` (report.error or a grandfather-aware emitter) in a release
+    check, report.warn otherwise: for a finding that a date alone can cause."""
+    return strict if RELEASE_MODE else report.warn
+
+
 def promotion_emit(report, gate, grandfathered, item_id):
-    """error / warn for a gate under ADR-0011's dated-promotion rule."""
+    """error / warn for a gate under ADR-0011's dated-promotion rule. Outside a
+    release check (RELEASE_MODE) it is always warn."""
+    if not RELEASE_MODE:
+        return report.warn
     if item_id in grandfathered.get(gate, ()):
         return report.warn
     cutover = PROMOTIONS.get(gate)
@@ -3387,6 +3406,10 @@ def validate_fields_documented(root, grandfathered, report):
 #: Files a citation may name before the repo has them, each with its reason.
 _OPTIONAL_CITATIONS = frozenset({
     "GRANDFATHERED.yaml",   # written the first time a repo grandfathers a finding
+    # A person's own Claude Code settings: on their machine, ignored by git,
+    # never in a clone. HOOKS.md names it, so the check passed on the author's
+    # Mac and failed in CI (project-os-dev TASK-0232).
+    "settings.local.json",
 })
 _CITED_PATH_RE = re.compile(r"`([A-Za-z0-9_.][A-Za-z0-9_./-]*/[A-Za-z0-9_./-]*\.(?:md|py|sh|yaml|yml|json|mjs|base))`")
 _CITED_SECTION_RE = re.compile(r"`([A-Za-z0-9_.][A-Za-z0-9_./-]*\.md)`,?\s+\"([^\"]+)\"")
@@ -4243,7 +4266,9 @@ def validate(root, report):
                         emit_for("WAIVER", item_id)(
                             "WAIVER", "%s waiver_expires is not a YYYY-MM-DD date: %r" % (item_id, expires_raw))
                     elif expires < _today():
-                        emit_for("WAIVER", item_id)(
+                        # The date passing is the only cause, so it is an
+                        # error only in a release check (TASK-0231).
+                        dated_emit(report, emit_for("WAIVER", item_id))(
                             "WAIVER", "%s is %s under a waiver that expired %s; renew it with a reason or "
                             "satisfy the gate" % (item_id, terminal, expires))
                     else:
@@ -5210,8 +5235,13 @@ def main(argv=None):
                     help="Print only findings about files changed since HEAD, with a count of the rest; "
                          "the exit status still counts every error")
     ap.add_argument("--fix-metrics", action="store_true", help="Rewrite metrics.counts to the computed counts before validating")
+    ap.add_argument("--release", action="store_true",
+                    help="The release check: a rule past its PROMOTIONS date, and an expired waiver, is an error. "
+                         "Without it they warn, so a date alone never refuses a commit or a push")
     ap.add_argument("--self-check", action="store_true", help="Run only the validator's internal consistency checks (STATUS-TABLE) and exit; needs no repo")
     args = ap.parse_args(argv)
+    global RELEASE_MODE
+    RELEASE_MODE = bool(args.release)
 
     # Internal-consistency only: no SNAPSHOT.yaml, no docs/, no repo at all.
     #

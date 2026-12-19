@@ -180,5 +180,21 @@ check "a guarded command whose simulator would not boot does not refuse the push
 # --- the hook ----------------------------------------------------------------------------
 check "the pre-push hook calls the runner's pre-push run" "$(grep -q -- '--pre-push' "$HERE/hooks/pre-push"; echo $?)"
 
+# The hook checks the commit's docs first (project-os-dev TASK-0226). The
+# fixture's validate-docs.sh stands in for the real one: it passes unless asked
+# for anything but --as-committed, or a file named BROKEN sits at the repo root.
+R="$TMP/hook"; mkdir -p "$R/tools/scripts"
+printf '#!/usr/bin/env bash\n[[ "$*" == *--as-committed* ]] || exit 9\necho stub-validator-ran\n[[ ! -f "$(dirname "$0")/../../BROKEN" ]]\n' > "$R/tools/scripts/validate-docs.sh"
+(cd "$R" && git init -q && git add . && git -c user.email=t@t -c user.name=t commit -q -m init)
+out="$(cd "$R" && bash "$HERE/hooks/pre-push" 2>&1)"; code=$?
+check "the hook lets a push go when the commit passes the docs checks" "$([[ $code -eq 0 ]]; echo $?)" "$code: $out"
+check "and says the docs checks passed" "$(grep -q 'passes the docs checks' <<<"$out"; echo $?)" "$out"
+touch "$R/BROKEN"
+out="$(cd "$R" && bash "$HERE/hooks/pre-push" 2>&1)"; code=$?
+check "the hook refuses a push when the commit fails the docs checks" "$([[ $code -eq 1 ]]; echo $?)" "$code: $out"
+check "and prints what the checks said" "$(grep -q 'stub-validator-ran' <<<"$out"; echo $?)" "$out"
+out="$(cd "$R" && PROJECT_OS_SKIP_PREPUSH=1 bash "$HERE/hooks/pre-push" 2>&1)"; code=$?
+check "PROJECT_OS_SKIP_PREPUSH skips the tests, not the docs checks" "$([[ $code -eq 1 ]]; echo $?)" "$code: $out"
+
 echo "test-prepush: $assertions assertions, $failures failed"
 [[ $failures -eq 0 ]]

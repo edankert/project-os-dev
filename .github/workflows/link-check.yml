@@ -12,12 +12,30 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # This job fails only on a dead link in a document somebody still keeps
+      # (project-os-dev FEAT-0044, TASK-0225). Before 2026-12-19 it was red in
+      # 10 repos, in some for 12 weeks in a row, on links nobody could fix:
+      #
+      # - 403, 405, 406 and 429 are a site refusing a robot from a datacentre
+      #   address (Substack, Medium, ScienceDirect, Zendesk help centres, Proko,
+      #   Radiopaedia). The page is there for a person, so these count as
+      #   reachable. A page that is gone answers 404 or 410 and still fails.
+      # - docs/reference/ holds dated research notes: what a page said on the
+      #   day it was read. docs/archive/ holds finished notes. A link that dies
+      #   later is not a mistake in either, so neither is read.
+      #
+      # --accept REPLACES lychee's default set, so the 2xx range is restated.
+      # A link this repo alone needs skipped goes in .lycheeignore at the repo
+      # root, one regular expression per line; this file is template-owned.
       - name: Check external links
         uses: lycheeverse/lychee-action@v2
         with:
           args: >-
             --no-progress
             --scheme https --scheme http
+            --accept 200..=299,403,405,406,429
             --exclude-path docs/__templates__
+            --exclude-path docs/reference
+            --exclude-path docs/archive
             "docs/**/*.md" "tools/**/*.md" "*.md"
           fail: true

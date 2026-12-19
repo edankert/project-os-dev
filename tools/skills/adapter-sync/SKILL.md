@@ -27,7 +27,7 @@ tags: [skills, adapters]
 - Adapter docs updated if enforcement contracts (`../../instructions/HOOKS.md`, HC-*) or helper scripts changed.
 
 ## Checklist
-1. **Regenerate derived artifacts:** run `python3 tools/scripts/generate-adapters.py --install-hooks` from the repo root. This rewrites Claude, Codex, and Cursor generated files from the canonical sources, installs/merges the Claude Code hook set, and installs Codex hooks only if `.codex/hooks.json` is absent. Existing Codex hooks require a manual merge or a reviewed `--force-hooks`. Verify with `--check`.
+1. **Regenerate derived artifacts:** run `python3 tools/scripts/generate-adapters.py --install-hooks` from the repo root. This rewrites Claude, Codex, and Cursor generated files from the canonical sources, installs the Claude Code and Codex hook sets, and adds to an existing hook set each template hook it lacks, removing nothing. Review added Codex hooks in `/hooks`; `--force-hooks` replaces either set with the template's. Verify with `--check`.
 2. Review changed files under `../../../tools/instructions/` and `../../../tools/skills/` for contract changes the generator cannot derive (startup order, docs-first rules, verification gates, close-out expectations).
 3. Update `../../../AGENTS.md` if any of those changed (it is the generic/Codex startup contract).
 4. Update `../../../LLM_BRIEF.md` if important paths, commands, or invariants changed.

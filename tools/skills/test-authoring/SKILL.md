@@ -43,6 +43,7 @@ A `TST-*` note is the record of verification: the procedure, the verdict, and th
      - request human feedback (pass/fail + evidence)
    - For a test with a **`command:`**:
      - set `command:` and `entrypoint` (repo path) and the expected artifacts
+     - check it against `../../instructions/TESTING.md`, "Automated tests — executed by CI", the rule "Passes on GitHub's runner": CI runs it on a slower machine that holds only the commit
      - leave `status: active` (`../../instructions/STATUSES.md` `[[test]]` says why); `python3 tools/scripts/run-tests.py --filter TST-####` reproduces the run
 4. Apply the gates in `../../instructions/STATUSES.md`, "The contract at a glance", before any terminal status.
 

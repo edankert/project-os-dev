@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# project-os pre-push hook: run the pre-push tests (run-tests.py --pre-push) before the push leaves.
+# project-os pre-push hook: check the commit's docs as CI will see them, then run the
+# pre-push tests (run-tests.py --pre-push), before the push leaves.
 # Installed by tools/scripts/install-git-hooks.sh (do not edit the copy in .git/hooks;
 # edit this file and reinstall).
 #
@@ -13,6 +14,24 @@
 # skipping anything else. CI still holds the non-bypassable verdict over the suite.
 set -uo pipefail
 ROOT="$(git rev-parse --show-toplevel)"
+
+# The docs checks, on the commit and not on the working tree (project-os-dev
+# TASK-0226). CI reads the commit. A file that is on disk but not staged, or a
+# SNAPSHOT.yaml synced after the commit was made, passes every check here and
+# fails there: project-os-deck 26e7dcd and eb3b7ed, supernote-perspective-guides
+# 48cb82d and supernote-tone-fill 06ede3c all went red that way. LIFECYCLE.md
+# asked for this check by hand before every push. It takes seconds, so
+# PROJECT_OS_SKIP_PREPUSH does not skip it; --no-verify does.
+VALIDATOR="$ROOT/tools/scripts/validate-docs.sh"
+if [[ -f "$VALIDATOR" ]] && command -v python3 >/dev/null 2>&1; then
+  if ! DOCS_OUT="$(bash "$VALIDATOR" --as-committed 2>&1)"; then
+    printf '%s\n' "$DOCS_OUT" >&2
+    echo "pre-push: the commit fails the docs checks CI runs; push refused. Commit what is" >&2
+    echo "          missing (git status shows it), or push with --no-verify if you have a reason." >&2
+    exit 1
+  fi
+  echo "pre-push: the commit passes the docs checks CI runs." >&2
+fi
 
 if [[ -n "${PROJECT_OS_SKIP_PREPUSH:-}" ]]; then
   echo "pre-push: PROJECT_OS_SKIP_PREPUSH set; skipping the test commands." >&2

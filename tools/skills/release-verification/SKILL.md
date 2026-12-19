@@ -89,6 +89,7 @@ Test kinds and gating are stated once, in `../../instructions/TESTING.md` ("The 
 For a **manual test that is not an acceptance check** (no `command:`, any other level): present the procedure to the user, then update the note with `status: passing` or `failing`, `last_verified:`, `updated:` and the evidence. A test carrying a `command:` records nothing (`../../instructions/STATUSES.md` `[[test]]`). The snapshot follows the note (`../../instructions/LIFECYCLE.md`, "Mandatory Automated Documentation"); do not re-type the status.
 
 ### 8. Final release gate
+- Run `bash tools/scripts/validate-docs.sh --release` and clear what it reports. A rule past its promotion date and an expired waiver are errors only in this run (`../../instructions/STATUSES.md`, "Grandfathering").
 - Re-check the matrix: every manual test **CURRENT**, every acceptance check settled in the ledger, and the CI run green.
 - If all pass: "Release verification complete. All N acceptance tests passing."
 

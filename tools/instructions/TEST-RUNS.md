@@ -59,6 +59,7 @@ The first script that creates `.project-os/` writes its `.gitignore`. The repo's
 - `commands` lists every command once, in the order it runs. Notes that share a command share one entry, and `tests` names them all. The `--ci` suite run is one entry naming every test note it covers.
 - A command's `state` is `waiting`, `running`, `passing`, `failing`, `unrunnable` or `timed_out`, or `interrupted` for the command that was running when the runner was stopped, or `skipped` for a command the pre-push run did not run. A timed-out command still counts as unrunnable for the runner's exit code and printed summary, as before. A command that exits 75 is `unrunnable`: it said its environment was not usable (`TESTING.md`, "Automated tests").
 - `skipped` comes only from `run-tests.py --pre-push` (project-os-dev FEAT-0043). Its `reason` says why: "needs network" for a note whose `needs:` the run skips, or "the pre-push budget of 15 min ran out". A skipped command never makes the run fail, and is not finished in the sense of having a verdict; CI runs it.
+- `flaky: true` is present on a command that failed in CI and passed when the runner ran it a second time (project-os-dev TASK-0227). Its `state` is `passing` and its `reason` holds the first run's last line. Only a run in CI runs a failing command again; `PROJECT_OS_CI_RETRIES=0` turns that off.
 - `label` is present on an entry that names no test notes, such as a declared pre-push suite ("suite 1"). A reader shows it where it would show the first test ID.
 - `started` and `seconds` are empty until the command starts and ends. `exit` is its exit code, or empty when it timed out or could not start.
 - `reason` is one short line: the last line of output, "timed out after 600 s", "command not found", "the environment was not usable (exit 75)", or a skipped command's reason.
@@ -112,7 +113,7 @@ Every key is optional: `done` and `total` are counts of whatever the command run
 
 ## Uploading the run file from a workflow
 
-The template's `validate-docs.yml` uploads `.project-os/runs/` after the test step, whether it passed or not. A project's own workflow that runs `run-tests.py`, such as an `android-tests.yml`, adds the same step after its test step:
+The template's `validate-docs.yml` uploads `.project-os/runs/` in its `tests` job, after the test step, whether it passed or not. A project's own workflow that runs `run-tests.py`, such as an `android-tests.yml`, adds the same step after its test step:
 
 ```yaml
       - name: Upload the test run's progress file, so ci-status.py can name the failing tests

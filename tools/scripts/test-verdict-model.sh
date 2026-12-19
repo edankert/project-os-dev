@@ -3,8 +3,9 @@
 #
 # Four assertions against fixture repos under a tempdir:
 #   1. a done task whose linked command: test sits at `active` passes the gate;
-#   2. the same test at `passing` with last_run: draws COMMAND-VERDICT as a
-#      warning (a dated promotion under ADR-0011), and the validator still exits 0;
+#   2. the same test at `passing` with last_run: draws COMMAND-VERDICT. Its
+#      promotion date, 2026-12-02, has passed: it is a warning and the validator
+#      exits 0, and under --release it is an error (ADR-0011, TASK-0231);
 #   3. a manual test (no command:) at `ready` under a done task still fails the
 #      gate, so the change loosened nothing for manual tests;
 #   4. run-tests.py leaves every note byte-identical, exits 1 when a command
@@ -110,13 +111,19 @@ sed -i.bak 's/^level: unit$/level: acceptance/' "$TMP/acceptance/docs/tests/TST-
 out="$(validate "$TMP/acceptance")"; code=$?
 check "an acceptance-level command: test at active owes no mark" "$(printf '%s' "$out" | grep -q 'VERIFY-ACCEPTANCE'; [[ $? -ne 0 ]]; echo $?)" "$(printf '%s' "$out" | grep VERIFY | head -1)"
 
-# 2. the same test stamped passing with last_run: COMMAND-VERDICT warns, exit 0
+# 2. the same test stamped passing with last_run: COMMAND-VERDICT, whose date
+# of 2026-12-02 has passed. A date alone refuses no commit, so it warns and the
+# validator exits 0; the release check makes it an error (project-os-dev
+# TASK-0230, TASK-0231).
 # A test at passing carries its review (REVIEW, an error since 2026-10-23, ADR-0011).
 fixture "$TMP/stamped" $'status: passing\nlast_run: "2026-09-03T00:00Z"\nexit_code: 0\nreviewed_by: user:edwin\nreview_verdict: approved'
 out="$(validate "$TMP/stamped")"; code=$?
 check "a stamped command: test draws COMMAND-VERDICT" "$(printf '%s' "$out" | grep -q 'COMMAND-VERDICT'; echo $?)" "$(printf '%s' "$out" | tail -2 | tr '\n' ' ')"
-check "COMMAND-VERDICT is a warning before the cutover" "$(printf '%s' "$out" | grep -q 'WARN.*COMMAND-VERDICT'; echo $?)"
+check "COMMAND-VERDICT past its date is a warning at a commit" "$(printf '%s' "$out" | grep -q 'WARN.*COMMAND-VERDICT'; echo $?)"
 check "the stamped fixture still exits 0" "$code"
+out="$(python3 "$VALIDATOR" --repo-root "$TMP/stamped" --release 2>&1)"; code=$?
+check "under --release, COMMAND-VERDICT past its date is an error" "$(printf '%s' "$out" | grep -q 'ERROR.*COMMAND-VERDICT'; echo $?)"
+check "and the release check fails" "$([[ $code -ne 0 ]]; echo $?)"
 
 # 3. a manual test at ready under a done task still fails the gate
 fixture "$TMP/manual" $'status: ready' 'entrypoint: ""'
@@ -131,6 +138,7 @@ check "an empty command: is a manual test; at ready it still fails the gate" "$(
 # 3c. a manual test at passing with a fresh last_verified: passes; a stale one fails
 fixture "$TMP/manual-fresh" "status: passing
 last_verified: \"$(date -u +%Y-%m-%d)\"
+kind: manual
 reviewed_by: user:edwin
 review_verdict: approved" 'entrypoint: ""'
 out="$(validate "$TMP/manual-fresh")"; code=$?

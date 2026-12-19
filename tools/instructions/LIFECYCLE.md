@@ -68,7 +68,7 @@ Pause for the user only when the work genuinely requires them: a destructive or 
 5. Never delete a completed note. Once released, finished tickets move to `docs/archive/` (`../scripts/archive-notes.py`).
 6. Apply the verification gate in `QUALITY.md`: a terminal status needs its required `[[test]]` notes `passing`.
 7. Run `bash tools/scripts/validate-docs.sh` and fix what it reports.
-8. Before pushing, run `bash tools/scripts/validate-docs.sh --as-committed`. Reason: CI reads the commit, not the working tree.
+8. The pre-push hook runs `validate-docs.sh --as-committed`. Reason: CI reads the commit, not the working tree.
 9. After pushing, `python3 tools/scripts/ci-status.py --wait` reports CI's verdict; until it is green the change has not landed.
 10. At the review gates `QUALITY.md` states ("Independent review"), run `../skills/independent-review/SKILL.md`.
 

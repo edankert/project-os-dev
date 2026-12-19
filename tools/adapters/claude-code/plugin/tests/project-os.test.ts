@@ -9,10 +9,10 @@
 
 import type { On } from 'claude-code'
 import { describe, expect, mock, test } from 'claude-code/testing'
-import { honoursPin, lineText, modelKey, parseHint, parseSegment, parseValidator, takeSegments } from '../hooks/register.ts'
+import { honoursPin, isPlain, lineText, modelKey, parseHint, parseSegment, parseValidator, takeSegments } from '../hooks/register.ts'
 
 const ROOT = '/repo'
-const HINT_DOING = "project-os: focus item FEAT-0157 is 'doing', phase PHASE-046 (execution): implement here. For new work outside it: ..."
+const HINT_DOING = "project-os: focus item FEAT-0157 is 'doing', phase PHASE-046 (execution): hand a run of more than about ten tool calls to a subagent with the note's path: code to 'implementer', close-out to 'closer', bulk reading to 'scout'. Do a small change here, and check what comes back. New work outside it gets its note first; a multi-item scaffold or an ambiguous ask goes to the 'planner'."
 const VALIDATOR = 'ERROR [ITEM-STATUS] TASK-1 drift\nERROR [LINK] x\nWARN  [REVIEW-STALE] ADR-1 is accepted\nvalidate-docs: FAIL (notes: FAIL)\n'
 
 type World = {
@@ -185,6 +185,40 @@ describe('the session runs on the pinned model (TASK-0201)', () => {
     expect(await ui.find({ type: 'Text', text: /This session runs/ })).toBeUndefined()
   })
 
+  // TST-0120 (project-os-cockpit FEAT-0187): a model chosen for the terminal
+  // with ANTHROPIC_MODEL, and run by the session, is not a wrong model.
+  test('a session on the model ANTHROPIC_MODEL chose draws no warning and adds none to the context', async ($, on) => {
+    mock.env(on, { ANTHROPIC_MODEL: 'opus' })
+    world(on, { model: 'claude-opus-5-5', settings: '{"model": "fable"}' })
+    on('prompt.context', () => ({ blocks: [] }))
+    await $.session.start({ cwd: ROOT, surface: null, isInteractive: true } as any)
+    await settle()
+    const ui = await $.ui.mount({ plugin: 'project-os', surface: 'terminal', ...BAND })
+    expect(await ui.find({ type: 'Text', text: /This session runs/ })).toBeUndefined()
+    const ctx = await $.prompt.context({ blocks: [] } as any)
+    expect(ctx.blocks.some(b => b.name === 'projectOsModel')).toBe(false)
+  })
+
+  test('the same session with ANTHROPIC_MODEL unset is warned, naming the model and the pin', async ($, on) => {
+    world(on, { model: 'claude-opus-5-5', settings: '{"model": "fable"}' })
+    on('prompt.context', () => ({ blocks: [] }))
+    await $.session.start({ cwd: ROOT, surface: null, isInteractive: true } as any)
+    await settle()
+    const ui = await $.ui.mount({ plugin: 'project-os', surface: 'terminal', ...BAND })
+    expect(await ui.find({ type: 'Text', text: /This session runs claude-opus-5-5; this repo pins fable/ })).toBeDefined()
+    const ctx = await $.prompt.context({ blocks: [] } as any)
+    expect(ctx.blocks.some(b => b.name === 'projectOsModel' && b.text.includes('pins fable'))).toBe(true)
+  })
+
+  test('a session that left the model ANTHROPIC_MODEL chose is warned again', async ($, on) => {
+    mock.env(on, { ANTHROPIC_MODEL: 'opus' })
+    world(on, { model: 'claude-sonnet-5-5', settings: '{"model": "fable"}' })
+    await $.session.start({ cwd: ROOT, surface: null, isInteractive: true } as any)
+    await settle()
+    const ui = await $.ui.mount({ plugin: 'project-os', surface: 'terminal', ...BAND })
+    expect(await ui.find({ type: 'Text', text: /This session runs claude-sonnet-5-5; this repo pins fable/ })).toBeDefined()
+  })
+
   test('a repo with no pin draws no warning', async ($, on) => {
     world(on, { model: 'claude-sonnet-5-5', settings: '{"hooks": {}}' })
     await $.session.start({ cwd: ROOT, surface: null, isInteractive: true } as any)
@@ -197,7 +231,7 @@ describe('the session runs on the pinned model (TASK-0201)', () => {
 describe('the project line (TASK-0202)', () => {
   test('its facts come from the hint and the validator', () => {
     const facts = { ...parseHint(HINT_DOING), ...parseValidator({ exitCode: 1, stdout: VALIDATOR, stderr: '' }) }
-    expect(lineText(facts)).toBe('FEAT-0157 doing · PHASE-046 · 2 validator errors · 1 review-stale · route: implement here')
+    expect(lineText(facts)).toBe('FEAT-0157 doing · PHASE-046 · 2 validator errors · 1 review-stale · route: hand over long runs')
     expect(lineText(parseHint('project-os: no focus item resolved: nothing in flight. ...'))).toBe('no focus item')
     expect(parseValidator({ exitCode: 0, stdout: 'validate-docs: OK (x)\n', stderr: '' })).toEqual({ errors: 0, reviewStale: 0 })
   })
@@ -244,7 +278,7 @@ describe('the project line (TASK-0202)', () => {
   test('a validator that did not finish leaves its counts out, never zero', () => {
     expect(parseValidator(undefined)).toBeUndefined()
     expect(parseValidator({ exitCode: 1, stdout: 'Traceback (most recent call last)\n', stderr: '' })).toBeUndefined()
-    expect(lineText({ ...parseHint(HINT_DOING) })).toBe('FEAT-0157 doing · PHASE-046 · route: implement here')
+    expect(lineText({ ...parseHint(HINT_DOING) })).toBe('FEAT-0157 doing · PHASE-046 · route: hand over long runs')
   })
 
   test('the line is drawn from the facts read at session start', async ($, on) => {
@@ -254,7 +288,7 @@ describe('the project line (TASK-0202)', () => {
     const ui = await $.ui.mount({ plugin: 'project-os', surface: 'terminal', ...BAND })
     const line = await ui.find({ key: 'project-os:line' })
     expect(line).toBeDefined()
-    expect(line!.text).toContain('FEAT-0157 doing · PHASE-046 · 2 validator errors · 1 review-stale · route: implement here')
+    expect(line!.text).toContain('FEAT-0157 doing · PHASE-046 · 2 validator errors · 1 review-stale · route: hand over long runs')
   })
 
   test('a validator that times out leaves the count off the drawn line', async ($, on) => {
@@ -266,6 +300,11 @@ describe('the project line (TASK-0202)', () => {
     expect(line!.text).not.toContain('validator')
   })
 
+  // The test's own ui.render hook draws as another plugin would: Claude Code
+  // 2.1.330 asks it for a row of its own (plugin "test"), not beneath this
+  // plugin's row (TASK-0838). Here that row's hook sits beneath this plugin's;
+  // in a session a plugin loaded first sits above it, so the line takes the
+  // segment from the band's list of rows, which sees both orders.
   test("another plugin's segment beneath is joined to the end of the line", async ($, on) => {
     world(on, { band: false })
     on('ui.render', { component: 'AbovePrompt' }, ($, e) => {
@@ -276,7 +315,63 @@ describe('the project line (TASK-0202)', () => {
     await settle()
     const ui = await $.ui.mount({ plugin: 'project-os', surface: 'terminal', ...BAND })
     const line = await ui.find({ key: 'project-os:line' })
-    expect(line!.text).toMatch(/route: implement here.* · 3 need you$/)
+    expect(line!.text).toMatch(/route: hand over long runs.* · 3 need you$/)
+  })
+
+  test("the other plugin's row is left out once its segment is on the line", async ($, on) => {
+    world(on, { band: false })
+    on('ui.render', { component: 'AbovePrompt' }, ($, e) => {
+      const { Box, Text } = $.ui.resolve(e)
+      return h(Box, { key: 'segment:test', flexDirection: 'row' }, h(Text, {}, ' · 3 need you'))
+    })
+    await $.session.start({ cwd: ROOT, surface: null, isInteractive: true } as any)
+    await settle()
+    const ui = await $.ui.mount({ plugin: 'project-os', surface: 'terminal', ...BAND })
+    const drawn = await ui.drawn()
+    expect(JSON.stringify(drawn).split('3 need you').length - 1).toBe(1)
+    // No empty row is left where the other plugin's row was.
+    const empty = (t: any): number => !t || typeof t !== 'object' ? 0
+      : (t.type === 'Box' && !t.children?.length ? 1 : 0) + (t.children ?? []).reduce((n: number, c: any) => n + empty(c), 0)
+    expect(empty(drawn)).toBe(0)
+  })
+
+  test('a segment that is no longer drawn leaves the line', async ($, on) => {
+    world(on, { band: false })
+    let shown = true
+    on('ui.render', { component: 'AbovePrompt' }, ($, e, next) => {
+      const { Box, Text } = $.ui.resolve(e)
+      return shown ? h(Box, { key: 'segment:test', flexDirection: 'row' }, h(Text, {}, ' · 3 need you')) : next(e)
+    })
+    await $.session.start({ cwd: ROOT, surface: null, isInteractive: true } as any)
+    await settle()
+    const ui = await $.ui.mount({ plugin: 'project-os', surface: 'terminal', ...BAND })
+    expect((await ui.find({ key: 'project-os:line' }))!.text).toContain('3 need you')
+    shown = false
+    await ui.redraw()
+    expect((await ui.find({ key: 'project-os:line' }))!.text).not.toContain('3 need you')
+  })
+
+  test('a segment holding a Button stays in its own row, which Claude Code requires', async ($, on) => {
+    world(on, { band: false })
+    let pressed = 0
+    on('ui.render', { component: 'AbovePrompt' }, ($, e) => {
+      const { Box, Button, Text } = $.ui.resolve(e)
+      return h(Box, { key: 'segment:test', flexDirection: 'row' }, h(Text, {}, ' · 3 need you'),
+        h(Button, { key: 'test-open', label: 'open', onPress: () => { pressed++ } }))
+    })
+    await $.session.start({ cwd: ROOT, surface: null, isInteractive: true } as any)
+    await settle()
+    const ui = await $.ui.mount({ plugin: 'project-os', surface: 'terminal', ...BAND })
+    const line = await ui.find({ key: 'project-os:line' })
+    expect(line!.text).toMatch(/route: hand over long runs$/)
+    await ui.press({ key: 'test-open', plugin: 'test' })
+    expect(pressed).toBe(1)
+  })
+
+  test('only a segment of Boxes and Texts is moved', () => {
+    expect(isPlain({ type: 'Box', props: { key: 'segment:x' }, children: [{ type: 'Text', children: [' · 3'] }] })).toBe(true)
+    expect(isPlain({ type: 'Box', props: { key: 'segment:x' }, children: [{ type: 'Button', props: { key: 'x-open' } }] })).toBe(false)
+    expect(isPlain({ type: 'engine', ref: 1 })).toBe(false)
   })
 
   test('a survey passes through untouched', async ($, on) => {
@@ -314,7 +409,7 @@ describe('the project line (TASK-0202)', () => {
 describe('the tests and CI segment on the line (FEAT-0042, TASK-0215)', () => {
   test('the segment ends the project facts', () => {
     const facts = { ...parseHint(HINT_DOING), tests: 'tests 3/5 ✗1 ▶ TST-0004 2m' }
-    expect(lineText(facts)).toBe('FEAT-0157 doing · PHASE-046 · route: implement here · tests 3/5 ✗1 ▶ TST-0004 2m')
+    expect(lineText(facts)).toBe('FEAT-0157 doing · PHASE-046 · route: hand over long runs · tests 3/5 ✗1 ▶ TST-0004 2m')
   })
 
   test('a segment script that failed, or printed nothing, is left out', () => {
@@ -330,7 +425,7 @@ describe('the tests and CI segment on the line (FEAT-0042, TASK-0215)', () => {
     await settle()
     const ui = await $.ui.mount({ plugin: 'project-os', surface: 'terminal', ...BAND })
     const line = await ui.find({ key: 'project-os:line' })
-    expect(line!.text).toContain('route: implement here · CI ✗ android-tests 8bf1562')
+    expect(line!.text).toContain('route: hand over long runs · CI ✗ android-tests 8bf1562')
     const ci = w.runs.find(r => r[1] === 'tools/scripts/ci-status.py')
     expect(ci).toEqual(['python3', 'tools/scripts/ci-status.py', '--repo-root', ROOT, '--max-age', '300', '--quiet'])
   })

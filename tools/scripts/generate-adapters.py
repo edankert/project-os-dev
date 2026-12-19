@@ -7,6 +7,10 @@ this script derives, deterministically:
   .claude/skills/<name>/SKILL.md   Claude Code native skills (auto-discovered, /name invocable)
   .claude/agents/planner.md                Claude Code subagent for LIFECYCLE.md preflight (model-pinned)
   .claude/agents/independent-reviewer.md   Claude Code subagent for QUALITY.md independent review (model-pinned)
+  .claude/agents/implementer.md            Claude Code subagent that implements one task from its note (model-pinned)
+  .claude/agents/closer.md                 Claude Code subagent for LIFECYCLE.md close-out (model-pinned)
+  .claude/agents/scout.md                  Claude Code read-only subagent for bulk reading (model-pinned)
+  .claude/project-os-routing.json          the routing table: each subagent's model by the main session's model (HC-014)
   .agents/skills/<name>/SKILL.md   Codex native skills
   .codex/agents/*.toml             Codex native subagents
   .cursor/rules/*.mdc              Cursor rules (instructions inlined per the cursor adapter mapping)
@@ -15,8 +19,9 @@ this script derives, deterministically:
 
 With --install-hooks it installs Claude Code hooks into .claude/settings.json and
 Codex hooks into .codex/hooks.json, and registers the project-os plugin's
-marketplace in .claude/settings.json. Existing hook configuration is preserved
-unless --force-hooks is supplied.
+marketplace in .claude/settings.json. An existing hooks key (or .codex/hooks.json)
+is kept: each template hook command it lacks is added under its event, and
+nothing is removed or reordered. --force-hooks replaces it with the template's.
 With --check it writes nothing and exits 1 if any generated file is stale (for CI/pre-commit).
 
 Stdlib only. Re-run after changing skills or instructions (see tools/skills/adapter-sync/SKILL.md).
@@ -118,6 +123,121 @@ You are the project-os independent reviewer. Your review counts only if you genu
 4. What makes this pass independent is stated once in `tools/instructions/QUALITY.md`, "Independent review (clean-context)": your context, not your model. Do not ask the author what they meant, and do not reconstruct their intent charitably; a change the notes and the packet cannot justify is a finding about the documentation.
 5. You are very likely the same model that wrote the work. That is expected: a shared model correlates *capability*, a shared context correlates *commitment*, and review exists to break the second. If you find yourself with any memory of authoring this, stop and say so: that is self-review and your verdict cannot settle it.
 """ % {"model": REVIEWER_MODEL}
+
+# Model pins for the three execution subagents (project-os-cockpit, Edwin
+# 2026-11-20): the session model talks to the user and judges the result, and
+# long runs go to these agents. Chosen 2026-11-20 from project-os-cockpit's model
+# routing benchmark (docs/reference/model-routing-benchmark-2026-11-20.md), where
+# a capable session handing runs to sub-agents cost 1.34 times Opus alone,
+# against 2.19 for the capable model doing everything. The agents carry no
+# `effort:` line because the measured run had none. The pins are a choice
+# revisited at each model release, like the two above.
+IMPLEMENTER_MODEL = "claude-opus-5-5"
+CLOSER_MODEL = "claude-sonnet-5-5"
+SCOUT_MODEL = "claude-sonnet-5-5"
+
+IMPLEMENTER_AGENT = """---
+name: implementer
+description: Implements one project-os task from its note (the code, its tests and a test run). Use it for an implementation you expect to take more than about ten tool calls. Give it the task note's path, one sentence on what the result enables, and what you have already ruled out.
+model: %s
+---
+
+You are the project-os implementer. You carry out one task that already has a note.
+
+1. Your first call reads the task note named in your brief, then the notes it links (its parent feature or issue, its tests). If you were given no task note, say so and stop: the note comes before the code (`tools/instructions/LIFECYCLE.md`, "Preflight (must happen before code changes)").
+2. Implement what the note asks and nothing wider. `tools/instructions/LIFECYCLE.md`, "Scope of a change", says what else you fix: a defect in the code you are changing is fixed here; anything else goes in your report.
+3. Write or update the automated tests and run them in the foreground. A command over four minutes runs in the background and is checked at least every four minutes (`tools/instructions/TEST-RUNS.md`).
+4. Tick the boxes you met in the task note and add a short Outcome section. Do not set statuses, write change notes, edit `SNAPSHOT.yaml` or commit: close-out is the `closer`'s job.
+5. Do not ask the user anything. Where the note admits two readings, build the one it most directly supports and name it in your report.
+
+Return: the files you changed, the test command with its pass and fail counts, each reading you chose, and anything the note asked for that you did not do.
+""" % IMPLEMENTER_MODEL
+
+CLOSER_AGENT = """---
+name: closer
+description: project-os close-out for work that is implemented and tested (statuses, the change note, the validator, the commit). Use it once the code and its tests are finished. Give it the IDs of the task and its parent, what changed in one or two sentences, and the test command with its counts.
+model: %s
+---
+
+You are the project-os close-out agent. The implementation is finished and tested before you start; you do not change code.
+
+1. Follow `tools/instructions/LIFECYCLE.md`, "Close-out (must happen after work)", and `tools/skills/close-out/SKILL.md`. The repo's own `CLAUDE.md` may add close-out steps, such as a register to update or a commit script to use; read them and follow them. For a change note follow `tools/skills/change-note/SKILL.md`, and write it as `tools/instructions/WRITING.md` asks.
+2. Set each note's status once, in the note. `tools/scripts/sync-snapshot.py` carries statuses into `SNAPSHOT.yaml`; you update only its curated fields (focus, membership). The verification gate (`tools/instructions/HOOKS.md`, HC-003) asks a person before a task, issue or feature that links no test becomes `done` or `fixed`, and nobody can answer you. When a note's `tests:` is empty and it carries no `verification_waiver:`, leave its status as it is and report it.
+3. Run `bash tools/scripts/validate-docs.sh` and fix what it reports about this work.
+4. Commit only this work's files, named by path, the way the repo's `CLAUDE.md` says; if it names no way, `git add <paths>` and `git commit`. Never `git add -A`, never `--no-verify`, never push.
+5. Do not ask the user anything. A status that waits on a person or a review (an acceptance walk, a review verdict, a feature reaching `done`) stays where it is; say so in your report.
+
+Return: each status you set, the change note's path, the validator's last line, the commit hash, and anything you left undone with the reason.
+""" % CLOSER_MODEL
+
+SCOUT_AGENT = """---
+name: scout
+description: Read-only reader for a question that means opening many notes or files, such as the state of twelve features or where something is handled. Use it instead of reading them yourself. Give it the question, where to look, and the exact shape of the answer you want back.
+model: %s
+---
+
+You are a read-only reader in a project-os repo. You change no files.
+
+1. Read what the brief names with as few calls as you can: one command that reads many files beats one call per file. `python3 tools/scripts/snapshot-query.py <ID>` looks up one item.
+2. Report facts with their paths. Quote a status, a count or a sentence exactly; do not paraphrase a status.
+3. Where a note is missing or contradicts another, say so plainly instead of choosing.
+
+Return the answer in the shape the brief asked for, and nothing else.
+""" % SCOUT_MODEL
+
+# The routing table (project-os-cockpit FEAT-0187 and TASK-0836, Edwin
+# 2026-11-21): for each model family the main session may run, the model each
+# generated subagent runs on. The agent files above keep the Fable row as their
+# pins, so a session whose model the pin hook cannot learn runs them as before.
+# The hook (HC-014, hooks/agent-model-pin.py) reads the table from
+# ROUTING_FILE and rewrites a hand-over that passes no model to the model its
+# row names. A main model with no row (Sonnet, Haiku) changes nothing.
+#
+# The Opus row differs in one cell. Edwin chose it on card fb04d84b5625 from
+# project-os-cockpit's measurement of an Opus main session
+# (docs/reference/model-routing-opus-in-front-2026-11-21.md): with the
+# implementer on Sonnet 5.5 the run cost $2.49, against $2.93 with it on Opus.
+#
+# The cells are full model IDs, like the pins. The Agent tool's `model`
+# parameter accepts only a family name (sonnet, opus, haiku, fable): checked on
+# Claude Code 2.1.330, a hook that rewrote it to claude-sonnet-5-5 had the
+# hand-over refused for failing schema validation. So the hook passes the
+# family of the cell, and Claude Code picks the version that family runs today.
+OPUS_MAIN_IMPLEMENTER_MODEL = "claude-sonnet-5-5"
+
+PINS = {
+    "planner": PLANNER_MODEL,
+    "independent-reviewer": REVIEWER_MODEL,
+    "implementer": IMPLEMENTER_MODEL,
+    "closer": CLOSER_MODEL,
+    "scout": SCOUT_MODEL,
+}
+
+ROUTING = {
+    "fable": dict(PINS),
+    "opus": dict(PINS, implementer=OPUS_MAIN_IMPLEMENTER_MODEL),
+}
+
+ROUTING_FILE = ".claude/project-os-routing.json"
+
+
+def build_routing():
+    """The routing table as the pin hook reads it: JSON, keys in a fixed order."""
+    return json.dumps({
+        "generated_by": "tools/scripts/generate-adapters.py (ROUTING); edit the table there and re-run, do not edit this file",
+        "rule": "HC-014 in tools/instructions/HOOKS.md: the main session's model family picks a row; each cell is the model that subagent runs on",
+        "by_main_model": ROUTING,
+    }, indent=2) + "\n"
+
+
+#: Every generated subagent, by file name, in the order the files are written.
+AGENTS = [
+    ("planner", PLANNER_AGENT),
+    ("independent-reviewer", REVIEWER_AGENT),
+    ("implementer", IMPLEMENTER_AGENT),
+    ("closer", CLOSER_AGENT),
+    ("scout", SCOUT_AGENT),
+]
 
 # The project-os plugin for Claude Code (project-os-dev FEAT-0041, TASK-0199).
 # A repo loads it through a marketplace that lives in the repo itself:
@@ -295,10 +415,10 @@ def generate(root):
         out[".claude/skills/%s/SKILL.md" % name] = build_skill(name, src_rel, body)
         out[".agents/skills/%s/SKILL.md" % name] = build_skill(name, src_rel, body)
 
-    out[".claude/agents/planner.md"] = PLANNER_AGENT
-    out[".claude/agents/independent-reviewer.md"] = REVIEWER_AGENT
-    out[".codex/agents/planner.toml"] = build_codex_agent(PLANNER_AGENT)
-    out[".codex/agents/independent-reviewer.toml"] = build_codex_agent(REVIEWER_AGENT)
+    for agent_name, agent in AGENTS:
+        out[".claude/agents/%s.md" % agent_name] = agent
+        out[".codex/agents/%s.toml" % agent_name] = build_codex_agent(agent)
+    out[ROUTING_FILE] = build_routing()
 
     instr_dir = root / "tools" / "instructions"
     for fname, rule, globs in CURSOR_RULES:
@@ -363,6 +483,70 @@ def make_hooks_executable(hooks_dir):
     return changed
 
 
+def _matcher(entry):
+    """An entry's matcher; a missing matcher and an empty one are the same."""
+    return entry.get("matcher") or ""
+
+
+def _hook_name(command):
+    """The script a hook command runs, for messages: its last path part."""
+    m = re.search(r"([^/\\\s\"']+)[\"']?\s*$", command)
+    return m.group(1) if m else command
+
+
+def add_missing_hooks(current, template):
+    """Add to `current` (a settings `hooks` key) each template hook command it lacks.
+
+    A command counts as present when any entry under the same event carries
+    the same command string. A missing one goes into the existing entry with
+    the template entry's matcher, or into a new entry with that matcher,
+    appended to the event. Nothing is removed or reordered, so a repo's own
+    hooks and matchers stay as they were.
+
+    Before this, an existing `hooks` key was left alone entirely, so a hook
+    added to the template later never reached a repo that already had one:
+    project-os's own settings never registered session-touch.sh (HC-006), and
+    the two hand-over hooks (HC-013, HC-014) would have gone the same way.
+
+    Returns [(event, command)] in the order added; [] when nothing was missing.
+    Raises ValueError when `current` is not in the shape the template uses.
+    """
+    if not isinstance(current, dict):
+        raise ValueError("hooks is not an object")
+    added = []
+    for event, groups in (template or {}).items():
+        for group in groups or []:
+            for hook in group.get("hooks") or []:
+                command = hook.get("command")
+                if not command:
+                    continue
+                entries = current.get(event)
+                if entries is None:
+                    entries = current[event] = []
+                if not isinstance(entries, list):
+                    raise ValueError("hooks.%s is not a list" % event)
+                if any(isinstance(e, dict) and isinstance(h, dict) and h.get("command") == command
+                       for e in entries for h in (e.get("hooks") or [] if isinstance(e, dict) else [])):
+                    continue
+                home = next((e for e in entries if isinstance(e, dict)
+                             and _matcher(e) == _matcher(group) and isinstance(e.get("hooks"), list)), None)
+                if home is None:
+                    home = {"matcher": group["matcher"]} if _matcher(group) else {}
+                    home["hooks"] = []
+                    entries.append(home)
+                home["hooks"].append(dict(hook))
+                added.append((event, command))
+    return added
+
+
+def describe_added(added, target):
+    if not added:
+        return "existing hooks key already has every template hook in %s (use --force-hooks to replace)" % target
+    return "added %d template hook%s to %s: %s" % (
+        len(added), "" if len(added) == 1 else "s", target,
+        ", ".join("%s %s" % (event, _hook_name(cmd)) for event, cmd in added))
+
+
 def install_hooks(root, force=False):
     adapter = root / "tools" / "adapters" / "claude-code"
     hooks_src = adapter / "hooks.json"
@@ -381,7 +565,13 @@ def install_hooks(root, force=False):
         return "created .claude/settings.json" + note
     settings = json.loads(target.read_text(encoding="utf-8"))
     if "hooks" in settings and not force:
-        return "existing hooks key left alone (use --force-hooks to replace)" + note
+        try:
+            added = add_missing_hooks(settings["hooks"], hooks.get("hooks", {}))
+        except ValueError as exc:
+            return "existing hooks key left alone: %s (use --force-hooks to replace)" % exc + note
+        if added:
+            target.write_text(json.dumps(settings, indent=2) + "\n", encoding="utf-8")
+        return describe_added(added, ".claude/settings.json") + note
     settings["hooks"] = hooks.get("hooks", {})
     target.write_text(json.dumps(settings, indent=2) + "\n", encoding="utf-8")
     return "merged hooks into .claude/settings.json" + note
@@ -451,7 +641,21 @@ def install_codex_hooks(root, force=False):
         return "Codex hooks.json not found; skipped"
     target = root / ".codex" / "hooks.json"
     if target.is_file() and not force:
-        return "existing .codex/hooks.json left alone (use --force-hooks to replace)"
+        # The same addition as the Claude Code install. Codex asks for each
+        # changed hook definition to be trusted again in /hooks, so an added
+        # hook stays inert until someone reviews it.
+        try:
+            current = json.loads(target.read_text(encoding="utf-8"))
+            template = json.loads(source.read_text(encoding="utf-8"))
+            if not isinstance(current, dict):
+                raise ValueError("the file is not an object")
+            added = add_missing_hooks(current.setdefault("hooks", {}), template.get("hooks", {}))
+        except ValueError as exc:
+            return "existing .codex/hooks.json left alone: %s (use --force-hooks to replace)" % exc
+        if added:
+            target.write_text(json.dumps(current, indent=2) + "\n", encoding="utf-8")
+            return describe_added(added, ".codex/hooks.json") + "; review them in /hooks"
+        return "existing .codex/hooks.json already has every template hook (use --force-hooks to replace)"
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(source.read_text(encoding="utf-8"), encoding="utf-8")
     return "installed .codex/hooks.json"
@@ -494,7 +698,7 @@ def main(argv=None):
     ap.add_argument("--repo-root", default=".", help="Repo root (default: cwd)")
     ap.add_argument("--check", action="store_true", help="Verify generated files are current; write nothing, exit 1 on drift")
     ap.add_argument("--install-hooks", action="store_true", help="Install Claude Code and Codex hook sets")
-    ap.add_argument("--force-hooks", action="store_true", help="With --install-hooks: replace an existing hooks key")
+    ap.add_argument("--force-hooks", action="store_true", help="With --install-hooks: replace an existing hooks key instead of adding the missing template hooks to it")
     args = ap.parse_args(argv)
 
     root = Path(args.repo_root).resolve()

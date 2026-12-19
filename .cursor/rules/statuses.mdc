@@ -36,6 +36,8 @@ Which snapshot fields are derived from the notes, and by what, is `LIFECYCLE.md`
 
 Items already violating a gate when it was promoted to error are listed by ID in `tools/GRANDFATHERED.yaml` and report as warnings; everything else errors. There is no date-based exemption, because an `updated:`-date heuristic re-arms on every edit (ISS-0007, ADR-0011).
 
+**A date alone refuses no commit and no push.** A rule past its promotion date, and a waiver past its `waiver_expires:`, is an error only in the release check, `bash tools/scripts/validate-docs.sh --release`. At a commit, at a push and in CI it prints as a warning. Reason: on 2026-12-17 nine rules reached their dates, and the validator failed in 11 of 27 repos where nobody had changed anything, so the pre-commit hook refused every commit there (project-os-dev TASK-0231).
+
 ---
 
 If a project needs different states, update this file and the templates in `../../docs/__templates__/`. `done`/`closed`/`cancelled`/`declined` **resolve** an item's place in its parent's scope; `deferred` does not ("Deferral and re-adoption" below).
