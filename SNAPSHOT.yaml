@@ -34,7 +34,7 @@ counters:
   CHG:
     last_date: 20260916
   FEAT: 44
-  ISS: 111
+  ISS: 112
   PHASE: 10
   REL: 0
   REQ: 40
@@ -2724,7 +2724,7 @@ metrics:
     tests_passing: 0
     tests_failing: 0
     issues_open: 14
-    issues_triage: 0
+    issues_triage: 1
     tasks_deferred: 0
     issues_deferred: 5
     requirements_total: 40
