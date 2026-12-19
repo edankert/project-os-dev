@@ -195,11 +195,14 @@ export function parseValidator(r: Ran | undefined): Pick<Facts, 'errors' | 'revi
   const out = `${r.stdout}\n${r.stderr}`
   if (!/^validate-docs: (OK|FAIL)\b/m.test(out)) return undefined
   const lines = out.split('\n')
-  // A REVIEW-STALE line is counted once, as review-stale, whether the
-  // validator prints it as a warning or, from 2026-11-18, as an error.
+  // Review-stale counts only REVIEW-STALE errors, and each once, not also as a
+  // validator error. A REVIEW-STALE finding the repo already had when the rule's
+  // date passed prints as a warning outside the release check, so it adds
+  // nothing to the line (project-os-dev TASK-0234, TASK-0237).
+  const errors = lines.filter(l => /^ERROR\b/.test(l))
   return {
-    errors: lines.filter(l => /^ERROR\b/.test(l) && !l.includes('[REVIEW-STALE]')).length,
-    reviewStale: lines.filter(l => l.includes('[REVIEW-STALE]')).length,
+    errors: errors.filter(l => !l.includes('[REVIEW-STALE]')).length,
+    reviewStale: errors.filter(l => l.includes('[REVIEW-STALE]')).length,
   }
 }
 

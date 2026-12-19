@@ -39,7 +39,7 @@ counters:
   REL: 0
   REQ: 40
   RISK: 10
-  TASK: 234
+  TASK: 237
   TST: 53
   WF: 3
 
@@ -168,7 +168,7 @@ items:
       owner: user:edwin
       phase: ""
       requirements: []
-      tasks: [TASK-0225, TASK-0226, TASK-0227, TASK-0228, TASK-0229, TASK-0230, TASK-0231, TASK-0232, TASK-0233, TASK-0234]
+      tasks: [TASK-0225, TASK-0226, TASK-0227, TASK-0228, TASK-0229, TASK-0230, TASK-0231, TASK-0232, TASK-0233, TASK-0234, TASK-0235, TASK-0236, TASK-0237]
       tests: [TST-0053]
       related: [FEAT-0042, FEAT-0043, ADR-0025, REQ-0039, REQ-0040, RISK-0009, RISK-0010]
       note: "STARTED 2026-12-19 on Edwin's request: 'The validate-docs keep failing in all the different repos'. Of about 60 failed validate-docs runs across 16 repos, 4 were documentation rules; the rest were product tests, about 10 of them flaky. All code lands in the template. No phase: one feature. REQ-0040 conflicts with TASK-0226 and TASK-0227 and waits for Edwin's decision."
@@ -471,6 +471,18 @@ items:
   # Pruned: FEAT-0001 through FEAT-0006 (all done, PHASE-0001). Notes preserved under docs/features/.
 
   tasks:
+    TASK-0235:
+      file: docs/features/ci-survives-github/plan/tasks/TASK-0235-A-Changed-Picture-Under-Docs-No-Longer-Stops-The-Validator.md
+      status: doing
+      parent: FEAT-0044
+    TASK-0236:
+      file: docs/features/ci-survives-github/plan/tasks/TASK-0236-A-Manual-Test-That-Went-Stale-Warns-Outside-The-Release-Check.md
+      status: doing
+      parent: FEAT-0044
+    TASK-0237:
+      file: docs/features/ci-survives-github/plan/tasks/TASK-0237-The-Project-Line-Counts-Review-Stale-Only-When-It-Is-An-Error.md
+      status: doing
+      parent: FEAT-0044
     TASK-0231:
       file: docs/features/ci-survives-github/plan/tasks/TASK-0231-A-Rule-Past-Its-Date-Is-An-Error-Only-At-A-Release.md
       status: done
@@ -543,14 +555,6 @@ items:
       file: docs/features/release-test/plan/tasks/TASK-0207-A-Step-Shared-By-Two-Platforms-May-Cite-A-Check-One-Of-Them-Tests.md
       status: done
       parent: ISS-0108
-    TASK-0198:
-      file: docs/features/claude-code-mod/plan/tasks/TASK-0198-Two-Plugins-Share-The-Line-Above-The-Prompt-Checked-Live.md
-      status: done
-      parent: FEAT-0041
-    TASK-0199:
-      file: docs/features/claude-code-mod/plan/tasks/TASK-0199-The-Mod-Reaches-Every-Repo-Through-The-Template-Sync.md
-      status: done
-      parent: FEAT-0041
     TASK-0200:
       file: docs/features/claude-code-mod/plan/tasks/TASK-0200-A-File-Changed-From-The-Shell-Counts-As-A-Write-At-Close-Out.md
       status: done
@@ -609,11 +613,6 @@ items:
       phase: "[[PHASE-0010]]"
     TASK-0195:
       file: docs/features/release-test/plan/tasks/TASK-0195-Sync-The-Template-To-The-Cockpit-And-Your-Trainer-For-The-Pilot.md
-      status: done
-      parent: FEAT-0040
-      phase: "[[PHASE-0010]]"
-    TASK-0196:
-      file: docs/features/release-test/plan/tasks/TASK-0196-Turn-The-Length-Warning-Into-An-Error.md
       status: done
       parent: FEAT-0040
       phase: "[[PHASE-0010]]"
@@ -2718,7 +2717,7 @@ metrics:
     features_done: 37
     phases_total: 11
     phases_done: 8
-    tasks_total: 234
+    tasks_total: 237
     tasks_done: 221
     tests_total: 41
     tests_passing: 0

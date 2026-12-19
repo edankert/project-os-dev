@@ -23,6 +23,8 @@ note docs/issues/ISS-0001-Fixed.md 'type: "[[issue]]"' 'id: ISS-0001' 'status: f
 note docs/changes/CHG-20260901-A-Change.md 'type: "[[change]]"' 'id: CHG-20260901-A-Change' 'status: merged'
 g() { (cd "$R" && git -c user.email=t@t -c user.name=t "$@"); }
 (cd "$R" && python3 tools/scripts/sync-snapshot.py >/dev/null 2>&1)
+# A picture kept beside the notes: bytes that are not text (project-os-dev TASK-0235).
+printf '\x89PNG\r\n\x1a\n\xff\xfe\x00\xc3\x28' > "$R/docs/features/x/picture.png"
 g init -q; g add -A; g commit -q -m base --no-verify; g tag v1.0
 note docs/releases/REL-0001-v1.0.md 'type: "[[release]]"' 'id: REL-0001' 'status: released' 'tag: "v1.0"' 'date: 2026-09-10'
 (cd "$R" && python3 tools/scripts/sync-snapshot.py >/dev/null 2>&1)
@@ -84,6 +86,13 @@ note docs/features/x/plan/tasks/TASK-0006-Done-Since.md 'type: "[[task]]"' 'id: 
 (cd "$R" && python3 tools/scripts/sync-snapshot.py >/dev/null 2>&1)
 out="$(v)"
 check "the same finding on a task finished since the release is shown" "$(printf '%s' "$out" | grep -E '^(ERROR|WARN)' | grep -q 'REVIEW-STALE.*TASK-0006'; echo $?)" "$out"
+
+# A changed picture under docs/ is not a ticket and is not read as text
+# (project-os-dev TASK-0235; found in seven Supernote repos, 2026-12-18).
+printf '\xff\xd8\xff\xe0\x00\xc3\x28\xa0' > "$R/docs/features/x/picture.png"
+out="$(v)"; code=$?
+check "a changed picture under docs/ does not stop the validator" \
+  "$( { [[ $code -eq 0 ]] && ! printf '%s' "$out" | grep -qi 'internal error\|Traceback'; }; echo $?)" "$(printf '%s' "$out" | tail -3)"
 
 echo "test-frozen-edit: $assertions assertions, $failures failure(s)"
 [[ "$failures" -eq 0 ]]

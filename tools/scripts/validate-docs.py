@@ -1220,7 +1220,9 @@ REPORTED_BY_RE = re.compile(r"^(user:\S+|review|agent)$")
 
 
 #: True under `--release`, the release check. There every finding of a rule
-#: past its PROMOTIONS date is an error, and so is an expired waiver.
+#: past its PROMOTIONS date is an error, and so are an expired waiver and a
+#: linked manual test that is passing but stale. Those two are a date passing
+#: on a note nobody changed, so they warn everywhere else (TASK-0236).
 #:
 #: At a commit, a push and in CI, a rule past its date splits its findings in
 #: two (project-os-dev TASK-0234, which corrects TASK-0231). A finding the repo
@@ -4037,6 +4039,10 @@ def validate_frozen_edits(root, report):
         code, path = parts[0], parts[-1]
         if code.startswith("R100") or code.startswith("A") or code.startswith("D"):
             continue
+        # A ticket is a Markdown note. A changed picture under docs/ is bytes,
+        # not text, and reading it stopped the validator (project-os-dev TASK-0235).
+        if not path.endswith(".md"):
+            continue
         before = parts[1]
         old = _git_out(root, "show", "%s:%s" % (tag, before))
         if old is None:
@@ -4437,8 +4443,11 @@ def validate(root, report):
                             emit_for("VERIFY", item_id)("VERIFY", "%s is %s but linked test %s is '%s', not passing" % (item_id, terminal, tst, tst_status))
                         elif tst in note_index and is_stale(note_index[tst][1], staleness_days):
                             # REQ-0023: verification that was true a year ago is not
-                            # evidence about today's system.
-                            emit_for("VERIFY", item_id)(
+                            # evidence about today's system. Only a date passing makes
+                            # a test stale, so it is an error in the release check and
+                            # a warning at a commit, a push and in CI (project-os-dev
+                            # TASK-0236).
+                            dated_emit(report, emit_for("VERIFY", item_id))(
                                 "VERIFY", "%s is %s but linked manual test %s is passing yet stale (last_verified over %d days ago)"
                                 % (item_id, terminal, tst, staleness_days))
                     if coll_name == "features":

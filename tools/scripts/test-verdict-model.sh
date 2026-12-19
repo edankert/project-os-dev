@@ -10,7 +10,8 @@
 #      finding and an error; under --release it is an error (ADR-0011,
 #      TASK-0231, TASK-0234);
 #   3. a manual test (no command:) at `ready` under a done task still fails the
-#      gate, so the change loosened nothing for manual tests;
+#      gate, so the change loosened nothing for manual tests. One at `passing`
+#      but stale warns, and only the release check fails it (TASK-0236);
 #   4. run-tests.py leaves every note byte-identical, exits 1 when a command
 #      fails, rejects --write, runs a repeated command: only once, under
 #      --ci runs the declared ci.suite_command instead of every command, and
@@ -149,7 +150,7 @@ check "the failure is the VERIFY gate" "$(printf '%s' "$out" | grep -q 'VERIFY\]
 fixture "$TMP/manual-empty" $'status: ready' 'command: ""'
 out="$(validate "$TMP/manual-empty")"; code=$?
 check "an empty command: is a manual test; at ready it still fails the gate" "$( { [[ $code -ne 0 ]] && printf '%s' "$out" | grep -q 'VERIFY\].*TST-0001'; }; echo $?)"
-# 3c. a manual test at passing with a fresh last_verified: passes; a stale one fails
+# 3c. a manual test at passing with a fresh last_verified: passes the gate
 fixture "$TMP/manual-fresh" "status: passing
 last_verified: \"$(date -u +%Y-%m-%d)\"
 kind: manual
@@ -157,9 +158,23 @@ reviewed_by: user:edwin
 review_verdict: approved" 'entrypoint: ""'
 out="$(validate "$TMP/manual-fresh")"; code=$?
 check "a manual test at passing with a fresh last_verified passes the gate" "$code" "$(printf '%s' "$out" | grep ERROR | head -1)"
-fixture "$TMP/manual-stale" $'status: passing\nlast_verified: "2025-01-01"' 'entrypoint: ""'
+# 3d. a manual test at passing but stale: only a date passed, so at a commit,
+# a push and in CI it warns and the validator exits 0; the release check makes
+# it an error (project-os-dev TASK-0236). Its last_verified is set 91 days
+# before today, one day past the default 90-day window.
+stale_day="$(python3 -c 'import datetime; print(datetime.date.today() - datetime.timedelta(days=91))')"
+fixture "$TMP/manual-stale" "status: passing
+last_verified: \"$stale_day\"
+kind: manual
+reviewed_by: user:edwin
+review_verdict: approved" 'entrypoint: ""'
 out="$(validate "$TMP/manual-stale")"; code=$?
-check "a manual test at passing but stale still fails the gate" "$( { [[ $code -ne 0 ]] && printf '%s' "$out" | grep -q 'stale'; }; echo $?)"
+check "a stale manual test is a VERIFY warning at a commit" "$(printf '%s' "$out" | grep -q '^WARN.*VERIFY\].*TST-0001 is passing yet stale'; echo $?)" "$(printf '%s' "$out" | grep -i stale | head -1)"
+check "and no error names it" "$(printf '%s' "$out" | grep -q '^ERROR.*stale'; [[ $? -ne 0 ]]; echo $?)" "$(printf '%s' "$out" | grep '^ERROR' | head -1)"
+check "and the validator exits 0" "$code" "$(printf '%s' "$out" | grep '^ERROR' | head -2 | tr '\n' ' ')"
+out="$(python3 "$VALIDATOR" --repo-root "$TMP/manual-stale" --release 2>&1)"; code=$?
+check "under --release a stale manual test is a VERIFY error" "$(printf '%s' "$out" | grep -q '^ERROR.*VERIFY\].*TST-0001 is passing yet stale'; echo $?)" "$(printf '%s' "$out" | grep -i stale | head -1)"
+check "and the release check fails" "$([[ $code -ne 0 ]]; echo $?)"
 
 # 4. the runner writes nothing and exits 1 on a failure
 fixture "$TMP/run" $'status: active' 'command: "false"'

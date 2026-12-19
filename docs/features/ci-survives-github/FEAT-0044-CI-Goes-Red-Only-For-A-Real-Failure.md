@@ -11,7 +11,7 @@ updated: 2026-12-19
 source: ["Edwin, 2026-12-19: 'The validate-docs keep failing in all the different repos, can we please simplify the rules or make sure the actual tests are correct and robust enough to survive the github treatment'"]
 goal: "In every project-os repo, a red validate-docs run means the pushed code or its notes are broken, and the run says which of the two failed. A test that fails once and passes on a second try is named as flaky instead of turning the run red. The weekly link check fails only on a dead link in a document that is still in use."
 requirements: []
-tasks: ["[[TASK-0225]]", "[[TASK-0226]]", "[[TASK-0227]]", "[[TASK-0228]]", "[[TASK-0229]]", "[[TASK-0230]]", "[[TASK-0231]]", "[[TASK-0232]]", "[[TASK-0233]]", "[[TASK-0234]]"]
+tasks: ["[[TASK-0225]]", "[[TASK-0226]]", "[[TASK-0227]]", "[[TASK-0228]]", "[[TASK-0229]]", "[[TASK-0230]]", "[[TASK-0231]]", "[[TASK-0232]]", "[[TASK-0233]]", "[[TASK-0234]]", "[[TASK-0235]]", "[[TASK-0236]]", "[[TASK-0237]]"]
 release: ""
 acceptance_exception: ""
 acceptance: "[[TST-0053-A-Push-Gets-A-Docs-Verdict-And-A-Tests-Verdict-And-A-Flaky-Test-Is-Named]]"

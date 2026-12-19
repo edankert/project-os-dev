@@ -13,7 +13,7 @@ import { honoursPin, isPlain, lineText, modelKey, parseHint, parseSegment, parse
 
 const ROOT = '/repo'
 const HINT_DOING = "project-os: focus item FEAT-0157 is 'doing', phase PHASE-046 (execution): hand a run of more than about ten tool calls to a subagent with the note's path: code to 'implementer', close-out to 'closer', bulk reading to 'scout'. Do a small change here, and check what comes back. New work outside it gets its note first; a multi-item scaffold or an ambiguous ask goes to the 'planner'."
-const VALIDATOR = 'ERROR [ITEM-STATUS] TASK-1 drift\nERROR [LINK] x\nWARN  [REVIEW-STALE] ADR-1 is accepted\nvalidate-docs: FAIL (notes: FAIL)\n'
+const VALIDATOR = 'ERROR [ITEM-STATUS] TASK-1 drift\nERROR [LINK] x\nERROR [REVIEW-STALE] ADR-1 is accepted\nWARN  [REVIEW-STALE] ADR-2 is accepted\nvalidate-docs: FAIL (notes: FAIL)\n'
 
 type World = {
   runs: string[][]
@@ -239,6 +239,11 @@ describe('the project line (TASK-0202)', () => {
   test('a REVIEW-STALE printed as an error is counted once, as review-stale', () => {
     const out = 'ERROR [LINK] x\nERROR [REVIEW-STALE] ADR-1 is accepted\nvalidate-docs: FAIL (notes: FAIL)\n'
     expect(parseValidator({ exitCode: 1, stdout: out, stderr: '' })).toEqual({ errors: 1, reviewStale: 1 })
+  })
+
+  test('a REVIEW-STALE printed as a warning is not counted (TASK-0237)', () => {
+    const out = 'WARN  [REVIEW-STALE] ADR-1 is accepted\nvalidate-docs: OK (notes: OK)\n'
+    expect(parseValidator({ exitCode: 0, stdout: out, stderr: '' })).toEqual({ errors: 0, reviewStale: 0 })
   })
 
   test('a turn that changes the notes re-reads the line when it stops', async ($, on) => {
