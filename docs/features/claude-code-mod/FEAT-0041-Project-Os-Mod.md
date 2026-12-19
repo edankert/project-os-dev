@@ -20,6 +20,7 @@ tasks:
   - "[[TASK-0203-The-Mod-Is-Pinned-Tested-In-CI-And-Synced-To-The-Cockpit]]"
   - "[[TASK-0204-The-Committed-State-Check-Copies-The-Repo-Under-Its-Own-Folder-Name]]"
   - "[[TASK-0209-FEAT-0041-Review-Round-1-Fixes]]"
+  - "[[TASK-0220-A-Terminal-Can-Turn-Off-The-Project-Line]]"
 issues: ["[[ISS-0106-Project-Os-As-A-Plugin]]"]
 release: ""
 acceptance_exception: ""
