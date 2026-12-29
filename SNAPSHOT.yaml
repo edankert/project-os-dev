@@ -33,19 +33,20 @@ counters:
   ADR: 50
   CHG:
     last_date: 20260916
-  FEAT: 45
+  FEAT: 46
   ISS: 112
   PHASE: 10
   REL: 0
   REQ: 40
   RISK: 10
-  TASK: 240
-  TST: 56
+  TASK: 243
+  TST: 60
   WF: 3
 
 focus:
   task: ""
-  feature: "FEAT-0045"
+  feature: "FEAT-0046"
+  # 2026-12-29, later: FEAT-0046 is the focus: Edwin can talk to the main session at any time while helpers work (step 1 of the main-agent proposal, for all projects). TASK-0241 to TASK-0243 are done (project-os 1da37df, not pushed). FEAT-0046 stays doing: TST-0060, the review and the sync are open. It ends at a local commit in project-os and here; the sync waits for his word, after he has seen FEAT-0045's return times.
   # 2026-12-29: Edwin asked that agents say when he is needed again, and to build the first version. TASK-0239 and TASK-0240 are done (project-os ff8b5ab, synced here, not pushed). FEAT-0045 waits on his TST-0054 and the independent review. The cockpit's half is project-os-cockpit FEAT-0189. FEAT-0044 stays doing until the TST-0053 walk and its review.
   # 2026-12-19, newest: TASK-0235, TASK-0236 and TASK-0237 are done, in project-os 306770c, 67c5243 and 81d8a86 (green run 50515911914), and synced here. The Supernote repos hold the template's validator.
   # 2026-12-19, last: TASK-0234 is done in project-os e4ad1d8 and synced here: after a rule's date an old finding warns and a new finding is an error (Edwin: "new findings need to be addressed"), and the old ones are listed in tools/GRANDFATHERED.yaml.
@@ -164,6 +165,16 @@ items:
       goal: "Forward home for work that is wanted but unscheduled: deferred items descoped from a parent, and tracked-but-unplanned issues that belong to no active phase"
 
   features:
+    FEAT-0046:
+      file: docs/features/main-session-stays-free/FEAT-0046-You-Can-Talk-To-The-Main-Session-At-Any-Time-While-Helpers-Work.md
+      status: doing
+      owner: user:edwin
+      phase: ""
+      requirements: []
+      tasks: [TASK-0241, TASK-0242, TASK-0243]
+      tests: [TST-0057, TST-0058, TST-0059, TST-0060]
+      related: [FEAT-0045, REQ-0026, REQ-0005, ADR-0003, ISS-0056, ISS-0085, ISS-0112]
+      note: "BUILT 2026-12-29 in project-os 1da37df, not pushed or synced; TST-0060 and the review are open. Planned the same day. Edwin chose step 1 of One-Main-Agent-Per-Project-2026-12-29 for all projects at the next sync. No phase: one feature. No push and no sync before his word; one week after the sync the measurement is repeated."
     FEAT-0045:
       file: docs/features/time-until-needed/FEAT-0045-An-Agent-Says-When-It-Will-Need-You-Again.md
       status: doing
@@ -483,6 +494,18 @@ items:
   # Pruned: FEAT-0001 through FEAT-0006 (all done, PHASE-0001). Notes preserved under docs/features/.
 
   tasks:
+    TASK-0241:
+      file: docs/features/main-session-stays-free/plan/tasks/TASK-0241-One-Rule-Says-The-Main-Session-Hands-Over-Long-Work-And-Stays-Free.md
+      status: done
+      parent: FEAT-0046
+    TASK-0242:
+      file: docs/features/main-session-stays-free/plan/tasks/TASK-0242-The-Close-Out-Check-Waits-While-A-Helper-Still-Runs.md
+      status: done
+      parent: FEAT-0046
+    TASK-0243:
+      file: docs/features/main-session-stays-free/plan/tasks/TASK-0243-The-Main-Session-Is-Warned-When-It-Starts-Editing-Code-Itself.md
+      status: done
+      parent: FEAT-0046
     TASK-0239:
       file: docs/features/time-until-needed/plan/tasks/TASK-0239-An-Agent-States-And-Saves-When-It-Will-Need-You-Again.md
       status: done
@@ -571,18 +594,6 @@ items:
       file: docs/features/test-progress/plan/tasks/TASK-0216-The-Cockpits-Tests-Page-Shows-The-Live-Run-And-The-Latest-CI-Run.md
       status: done
       parent: FEAT-0042
-    TASK-0207:
-      file: docs/features/release-test/plan/tasks/TASK-0207-A-Step-Shared-By-Two-Platforms-May-Cite-A-Check-One-Of-Them-Tests.md
-      status: done
-      parent: ISS-0108
-    TASK-0202:
-      file: docs/features/claude-code-mod/plan/tasks/TASK-0202-The-Project-Line-Above-The-Prompt.md
-      status: done
-      parent: FEAT-0041
-    TASK-0203:
-      file: docs/features/claude-code-mod/plan/tasks/TASK-0203-The-Mod-Is-Pinned-Tested-In-CI-And-Synced-To-The-Cockpit.md
-      status: done
-      parent: FEAT-0041
     TASK-0187:
       file: docs/features/release-test/plan/tasks/TASK-0187-Rename-The-Walk-To-The-Release-Test-Everywhere.md
       status: done
@@ -2282,6 +2293,33 @@ items:
       related: [FEAT-0015, TASK-0060, ADR-0009, REQ-0019]
 
   tests:
+    TST-0057:
+      file: docs/features/main-session-stays-free/plan/tests/TST-0057-The-Hand-Over-Rule-Is-Stated-Once.md
+      status: active
+      scope: feature
+      level: system
+      features: [FEAT-0046]
+      tasks: [TASK-0241]
+    TST-0058:
+      file: docs/features/main-session-stays-free/plan/tests/TST-0058-The-Close-Out-Check-Lets-A-Stop-Through-While-A-Helper-Runs.md
+      status: active
+      scope: feature
+      level: system
+      features: [FEAT-0046]
+      tasks: [TASK-0242]
+    TST-0059:
+      file: docs/features/main-session-stays-free/plan/tests/TST-0059-The-Main-Session-Is-Warned-At-Its-Fourth-Code-Edit.md
+      status: active
+      scope: feature
+      level: system
+      features: [FEAT-0046]
+      tasks: [TASK-0243]
+    TST-0060:
+      file: docs/tests/acceptance/TST-0060-You-Get-An-Answer-Quickly-While-Helpers-Work.md
+      status: active
+      scope: feature
+      level: acceptance
+      features: [FEAT-0046]
     TST-0055:
       file: docs/features/time-until-needed/plan/tests/TST-0055-The-Estimate-Script-Saves-Revises-And-Finishes-A-Time.md
       status: active
@@ -2449,6 +2487,12 @@ items:
   workflows: {}
 
   changes:
+    CHG-20261229-You-Can-Talk-To-The-Main-Session-While-Helpers-Work:
+      file: "docs/changes/CHG-20261229-You-Can-Talk-To-The-Main-Session-While-Helpers-Work.md"
+      status: merged
+      features: [FEAT-0046]
+      tests: [TST-0057, TST-0058, TST-0059, TST-0060]
+      note: "TASK-0241 to TASK-0243. Template 1da37df; not pushed, not synced to any repo."
     CHG-20261229-An-Agent-Says-When-It-Will-Need-You-Again:
       file: "docs/changes/CHG-20261229-An-Agent-Says-When-It-Will-Need-You-Again.md"
       status: merged
@@ -2751,13 +2795,13 @@ items:
 
 metrics:
   counts:
-    features_total: 45
+    features_total: 46
     features_done: 37
     phases_total: 11
     phases_done: 8
-    tasks_total: 239
-    tasks_done: 226
-    tests_total: 43
+    tasks_total: 242
+    tasks_done: 229
+    tests_total: 46
     tests_passing: 0
     tests_failing: 0
     issues_open: 14

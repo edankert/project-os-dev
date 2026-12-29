@@ -7,7 +7,7 @@ status: doing
 phase: ""
 owner: user:edwin
 created: 2026-12-29
-updated: 2026-12-29
+updated: "2026-12-29"
 source: ["Edwin, 2026-12-29: two prompts, verbatim under As requested"]
 goal: "At the start of a long turn an agent says when Edwin will be needed again, as a clock time with a range, and corrects it as the work goes on. The time is saved in one small file per session, so the line above the prompt and the cockpit can show it."
 requirements: []
@@ -39,7 +39,7 @@ An agent that starts a long turn tells Edwin when he will be needed again, for e
 > [!quote] Edwin, 2026-12-29, second prompt
 > file it and build the first version but I want to see this in the workers section and the projects section (where the current LLM activity is shown) of the cockpit. (should this then be built in the cockpit or in both the project-os and cockpit. While doing this I would like to change the mechanism on how the agents work, I would like for a project one main agent that is available to talk to always and which delegates the work to other agents, can you also review this and suggest how to add support for this?
 
-The second prompt also asks for one main agent per project that delegates to others. That part is not filed here: it is being reviewed separately and Edwin has not decided.
+The second prompt also asks for one main agent per project that delegates to others. That part is not filed here: it is [[FEAT-0046-You-Can-Talk-To-The-Main-Session-At-Any-Time-While-Helpers-Work|FEAT-0046]].
 
 ## Scope
 
@@ -129,3 +129,11 @@ Built and tested on 2026-12-29, committed in project-os `ff8b5ab` and not pushed
 - Tasks: [[TASK-0239-An-Agent-States-And-Saves-When-It-Will-Need-You-Again|TASK-0239]], [[TASK-0240-The-Project-Line-Shows-The-Estimate-And-The-End-Of-The-Turn-Closes-It|TASK-0240]]
 - Acceptance check: [[TST-0054-An-Agent-Says-When-It-Will-Need-You-Again-And-Keeps-The-Time-Current|TST-0054]]
 - The cockpit's half: [[project-os-cockpit#FEAT-0189-The-Cockpit-Shows-When-Each-Project-Will-Need-You-Again]]
+
+## Decision record
+
+> [!note] Answered in the bar, asked by agent:claude — 2026-12-29 (user:edwin)
+> 2 questions
+> → Accept:
+> 1. Should I build step 1 of the main-agent proposal and try it in one project for a week? → Yes, in all projects: The same change in every project at the next sync. Quicker, but a mistake in the rule affects all your work.
+> 2. Return times now work in project-os-dev and the cockpit. Should I copy the change to your other projects and push everything? → After I have seen it (Recommended): You restart the cockpit, watch one job of about ten minutes, and tell me it looks right. Nothing is pushed or copied before that.

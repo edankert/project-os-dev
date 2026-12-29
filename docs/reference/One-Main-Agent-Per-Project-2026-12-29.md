@@ -12,7 +12,7 @@ source:
   - "Edwin, 2026-12-29: 'I would like for a project one main agent that is available to talk to always and which delegates the work to other agents, can you also review this and suggest how to add support for this?'"
   - "Claude Code transcripts on Edwin's Mac, 45 days up to 2026-12-29"
   - "https://code.claude.com/docs/en/sub-agents.md, https://code.claude.com/docs/en/hooks.md, https://code.claude.com/docs/en/worktrees.md, read 2026-12-29"
-related: ["[[ISS-0085]]", "[[ISS-0112]]"]
+related: ["[[FEAT-0046-You-Can-Talk-To-The-Main-Session-At-Any-Time-While-Helpers-Work]]", "[[ISS-0085]]", "[[ISS-0112]]"]
 ---
 
 # One main agent per project that you can always talk to
@@ -21,7 +21,7 @@ related: ["[[ISS-0085]]", "[[ISS-0112]]"]
 
 **Most of this already exists, so I suggest making it stricter instead of building something new.** Since November the main session is meant to talk to you and hand long work to helpers (cockpit FEAT-0186). Claude Code now runs those helpers in the background, so the main session can answer you while they work. What is missing is anything that makes the main session stay free.
 
-Nothing here is built or decided. It is a proposal.
+**Step 1 is decided.** On 2026-12-29 Edwin chose to build it for all projects at the next sync, without a trial week in one project first. It is [[FEAT-0046-You-Can-Talk-To-The-Main-Session-At-Any-Time-While-Helpers-Work|FEAT-0046]]. Nothing is copied to a project until he has seen the return times of FEAT-0045 in the cockpit. Steps 2 and 3 are still a proposal.
 
 ## What happens today
 
@@ -52,7 +52,7 @@ The busy time includes waiting for you, for example on a permission prompt. Runs
 
 ## What I suggest
 
-**Step 1: the main session stays free.** Four small changes in the project-os template:
+**Step 1: the main session stays free** (decided, [[FEAT-0046-You-Can-Talk-To-The-Main-Session-At-Any-Time-While-Helpers-Work|FEAT-0046]]). Four small changes in the project-os template:
 
 - A rule: the main session answers, plans, hands over and checks. Work longer than about two minutes goes to a helper in the background, and the main session ends its turn.
 - A check that acts on it: when the main session itself starts editing code, it is told to hand the work over. It warns at first and can refuse later. Small edits and notes stay allowed.
@@ -73,4 +73,4 @@ In the benchmark of 2026-11-21, a session told to hand over its programming cost
 
 ## How to tell if it works
 
-Try step 1 in one project for a week and measure again. It works if the main session is rarely busy for more than two minutes at a time, and if long prompts without a helper fall well below 37%.
+Measure again one week after step 1 reaches the projects. The script and the baseline are in [[FEAT-0046-You-Can-Talk-To-The-Main-Session-At-Any-Time-While-Helpers-Work|FEAT-0046]], "Measuring". It works if the main session is rarely busy for more than two minutes at a time, and if long prompts without a helper fall well below 37%.
