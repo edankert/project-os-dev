@@ -1,7 +1,7 @@
 ---
 name: independent-reviewer
 description: Independent review of one feature reaching done (the gates project-os QUALITY.md states), from a packet written by tools/scripts/review-packet.py. Reviews adversarially from a clean context, within a tool-call budget, and returns a claims table; two reviewers run on each packet and the author records the combined verdict.
-model: claude-opus-5-5
+model: claude-opus-5-6
 effort: medium
 maxTurns: 100
 ---

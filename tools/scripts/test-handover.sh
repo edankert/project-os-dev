@@ -103,6 +103,31 @@ check "reminder: bad input fails open" test "$rc" -eq 0 -a -z "$out"
 for i in $(seq 1 15); do remind '../evil/id' p1 >/dev/null; done
 check "reminder: a session id is sanitised before it names a file" bash -c '[ ! -e "$0/../evil" ] && ls "$0" | grep -q "project-os-handover-.._evil_id"' "$STATE"
 
+# It names estimate.py only when the session has no open estimate. The estimate
+# files are written by estimate.py itself, so the two agree on the format.
+EST="$TMP/estrepo"; mkdir -p "$EST"
+estimate() { python3 "$ROOT/tools/scripts/estimate.py" --repo-root "$EST" "$@"; }
+# speak <session>: the reminder's output at its first speaking call, in $EST.
+speak() { CLAUDE_PROJECT_DIR="$EST" PROJECT_OS_HANDOVER_AFTER=1 remind "$1" p1; }
+out="$(speak e1)"
+check "reminder, no estimate: names estimate.py" grep -qF "tools/scripts/estimate.py --minutes" <<<"$out"
+check "reminder, no estimate: its output is still JSON" python3 -c 'import json,sys; json.loads(sys.argv[1])' "$out"
+estimate --session e2 --minutes 25 --range 15-40 --may-need 'a "finished": null in the text' >/dev/null
+out="$(speak e2)"
+check "reminder, open estimate: still speaks" grep -qF "made 1 tool calls" <<<"$out"
+check "reminder, open estimate: does not name estimate.py" bash -c '! grep -qF estimate.py <<<"$0"' "$out"
+estimate --session e3 --minutes 25 --range 15-40 --may-need 'a "finished": null in the text' >/dev/null
+estimate --session e3 --finish
+out="$(speak e3)"
+check "reminder, finished estimate: names estimate.py, whatever its text quotes" grep -qF "estimate.py --minutes" <<<"$out"
+estimate --session 'a/b' --minutes 5 --range 4-6 >/dev/null
+out="$(speak 'a/b')"
+check "reminder, an id with a slash: finds the file estimate.py named" bash -c '! grep -qF estimate.py <<<"$0"' "$out"
+printf 'gitdir: /x/.git/worktrees/two\n' > "$EST/.git"
+out="$(speak e4)"
+check "reminder, a second git worktree: does not name estimate.py" bash -c 'grep -qF "tool calls" <<<"$0" && ! grep -qF estimate.py <<<"$0"' "$out"
+rm "$EST/.git"
+
 # -- The generator writes five agents -----------------------------------------
 GEN="$TMP/gen"; mkdir -p "$GEN/tools/skills"
 python3 "$ROOT/tools/scripts/generate-adapters.py" --repo-root "$GEN" >/dev/null 2>&1
@@ -110,9 +135,9 @@ count=$(ls "$GEN/.claude/agents"/*.md 2>/dev/null | wc -l | tr -d ' ')
 check "generator: writes five Claude agent files ($count)" test "$count" -eq 5
 count=$(ls "$GEN/.codex/agents"/*.toml 2>/dev/null | wc -l | tr -d ' ')
 check "generator: writes five Codex agent profiles ($count)" test "$count" -eq 5
-check "generator: implementer is pinned to claude-opus-5-5" grep -qx "model: claude-opus-5-5" "$GEN/.claude/agents/implementer.md"
-check "generator: closer is pinned to claude-sonnet-5-5" grep -qx "model: claude-sonnet-5-5" "$GEN/.claude/agents/closer.md"
-check "generator: scout is pinned to claude-sonnet-5-5" grep -qx "model: claude-sonnet-5-5" "$GEN/.claude/agents/scout.md"
+check "generator: implementer is pinned to claude-opus-5-6" grep -qx "model: claude-opus-5-6" "$GEN/.claude/agents/implementer.md"
+check "generator: closer is pinned to claude-sonnet-5-6" grep -qx "model: claude-sonnet-5-6" "$GEN/.claude/agents/closer.md"
+check "generator: scout is pinned to claude-sonnet-5-6" grep -qx "model: claude-sonnet-5-6" "$GEN/.claude/agents/scout.md"
 check "generator: the three new agents carry no effort line" bash -c '! grep -q "^effort:" "$0/implementer.md" "$0/closer.md" "$0/scout.md"' "$GEN/.claude/agents"
 check "generator: the Codex profiles carry no model pin" bash -c '! grep -q "^model" "$0"/*.toml' "$GEN/.codex/agents"
 check "generator: --check passes on its own output" python3 "$ROOT/tools/scripts/generate-adapters.py" --repo-root "$GEN" --check
@@ -127,11 +152,11 @@ row = json.load(open(sys.argv[1]))["by_main_model"]["fable"]
 pins = {p.stem: re.search(r"^model: (.+)$", p.read_text(), re.M).group(1) for p in Path(sys.argv[2]).glob("*.md")}
 sys.exit(0 if row == pins and len(row) == 5 else 1)
 PY
-check "generator: the Opus row differs from the Fable row only in implementer, on claude-sonnet-5-5" python3 - "$ROUTING" <<'PY'
+check "generator: the Opus row differs from the Fable row only in implementer, on claude-sonnet-5-6" python3 - "$ROUTING" <<'PY'
 import json, sys
 t = json.load(open(sys.argv[1]))["by_main_model"]
 diff = {k: t["opus"][k] for k in t["opus"] if t["opus"][k] != t["fable"].get(k)}
-sys.exit(0 if sorted(t) == ["fable", "opus"] and diff == {"implementer": "claude-sonnet-5-5"} and t["opus"].keys() == t["fable"].keys() else 1)
+sys.exit(0 if sorted(t) == ["fable", "opus"] and diff == {"implementer": "claude-sonnet-5-6"} and t["opus"].keys() == t["fable"].keys() else 1)
 PY
 cp "$ROUTING" "$TMP/routing.json"
 python3 - "$ROUTING" <<'PY'
@@ -194,10 +219,10 @@ PY
 }
 out="$(pin implementer fable)"
 check "pin: implementer with model fable is denied" grep -qF '"permissionDecision": "deny"' <<<"$out"
-check "pin: the denial names the agent file and the pin" grep -qF ".claude/agents/implementer.md (claude-opus-5-5). Make the call again without 'model'." <<<"$out"
+check "pin: the denial names the agent file and the pin" grep -qF ".claude/agents/implementer.md (claude-opus-5-6). Make the call again without 'model'." <<<"$out"
 out="$(pin implementer)"; check "pin: implementer with no model is allowed" test -z "$out"
 out="$(pin implementer opus)"; check "pin: model opus is allowed against an Opus pin" test -z "$out"
-out="$(pin implementer claude-opus-5-5)"; check "pin: model claude-opus-5-5 is allowed against an Opus pin" test -z "$out"
+out="$(pin implementer claude-opus-5-6)"; check "pin: model claude-opus-5-6 is allowed against an Opus pin" test -z "$out"
 out="$(pin closer opus)"; check "pin: model opus is denied against a Sonnet pin" grep -qF deny <<<"$out"
 out="$(pin Explore haiku)"; check "pin: an agent type with no file is allowed" test -z "$out"
 out="$(pin nomodel fable)"; check "pin: an agent file with no model: is allowed" test -z "$out"
@@ -208,28 +233,28 @@ check "pin: bad input fails open" test "$rc" -eq 0 -a -z "$out"
 # The rewrite, the allow and the refusal, by the main session's model.
 out="$(hand implementer - "$(via "$T/opus.jsonl")")"
 check "route, Opus main: implementer with no model is allowed with updatedInput = the call + model sonnet" is_rewrite "$out" sonnet
-check "route, Opus main: the rewrite says why" grep -qF "the main session runs claude-opus-5-5, so 'implementer' runs claude-sonnet-5-5" <<<"$out"
+check "route, Opus main: the rewrite says why" grep -qF "the main session runs claude-opus-5-5, so 'implementer' runs claude-sonnet-5-6" <<<"$out"
 out="$(hand closer - "$(via "$T/opus.jsonl")")"; check "route, Opus main: closer with no model is not rewritten" test -z "$out"
 out="$(hand planner - "$(via "$T/opus.jsonl")")"; check "route, Opus main: planner with no model is not rewritten" test -z "$out"
 out="$(hand scout - "$(via "$T/opus.jsonl")")"; check "route, Opus main: scout with no model is not rewritten" test -z "$out"
 out="$(hand independent-reviewer - "$(via "$T/opus.jsonl")")"; check "route, Opus main: independent-reviewer with no model is not rewritten" test -z "$out"
 out="$(hand implementer sonnet "$(via "$T/opus.jsonl")")"; check "route, Opus main: implementer passing sonnet (the table's model) is allowed" test -z "$out"
-out="$(hand implementer claude-sonnet-5-5 "$(via "$T/opus.jsonl")")"; check "route, Opus main: implementer passing claude-sonnet-5-5 is allowed" test -z "$out"
+out="$(hand implementer claude-sonnet-5-6 "$(via "$T/opus.jsonl")")"; check "route, Opus main: implementer passing claude-sonnet-5-6 is allowed" test -z "$out"
 out="$(hand implementer opus "$(via "$T/opus.jsonl")")"
 check "route, Opus main: implementer passing opus (its file's pin) is denied" grep -qF '"permissionDecision": "deny"' <<<"$out"
-check "route, Opus main: the denial names the table's model" grep -qF "gives it claude-sonnet-5-5 for this main session (the file's pin is claude-opus-5-5). Make the call again without 'model'." <<<"$out"
+check "route, Opus main: the denial names the table's model" grep -qF "gives it claude-sonnet-5-6 for this main session (the file's pin is claude-opus-5-6). Make the call again without 'model'." <<<"$out"
 out="$(hand closer opus "$(via "$T/opus.jsonl")")"; check "route, Opus main: closer passing opus is denied" grep -qF deny <<<"$out"
 out="$(hand implementer - "$(via "$T/fable.jsonl")")"; check "route, Fable main: implementer with no model is not rewritten" test -z "$out"
 out="$(hand implementer opus "$(via "$T/fable.jsonl")")"; check "route, Fable main: implementer passing opus is allowed" test -z "$out"
 out="$(hand implementer sonnet "$(via "$T/fable.jsonl")")"
-check "route, Fable main: implementer passing sonnet is denied, naming claude-opus-5-5" grep -qF "gives it claude-opus-5-5 for this main session" <<<"$out"
+check "route, Fable main: implementer passing sonnet is denied, naming claude-opus-5-6" grep -qF "gives it claude-opus-5-6 for this main session" <<<"$out"
 out="$(hand implementer - "$(via "$T/sonnet.jsonl")")"; check "route, Sonnet main (no row): nothing is rewritten" test -z "$out"
 out="$(hand implementer - "$(via "$T/opus.jsonl"),\"tool_use_id\":\"repl_0123-1\"")"
 check "route: a call inside a Code Mode script (repl_ id) is rewritten like any other" is_rewrite "$out" sonnet
 out="$(hand implementer - "$(via "$T/opus.jsonl"),\"agent_id\":\"a1\",\"agent_type\":\"planner\"")"
 check "route: a subagent's call (agent_id) is not rewritten" test -z "$out"
 out="$(hand implementer sonnet "$(via "$T/opus.jsonl"),\"agent_id\":\"a1\"")"
-check "route: a subagent's call is checked against the file's pin, as before" grep -qF ".claude/agents/implementer.md (claude-opus-5-5)" <<<"$out"
+check "route: a subagent's call is checked against the file's pin, as before" grep -qF ".claude/agents/implementer.md (claude-opus-5-6)" <<<"$out"
 NOTABLE="$TMP/notable"; mkdir -p "$NOTABLE/.claude"; cp -R "$GEN/.claude/agents" "$NOTABLE/.claude/agents"
 out="$(REPO="$NOTABLE" hand implementer - "$(via "$T/opus.jsonl")")"; check "route: a repo with no routing file is not rewritten" test -z "$out"
 
@@ -260,7 +285,7 @@ rm -f "$S1/.claude/settings.local.json" "$S1/.claude/settings.json"
 mkdir -p "$TMP/home2/.claude"; printf '{"model": "claude-opus-5-5[1m]"}\n' > "$TMP/home2/.claude/settings.json"
 out="$(REPO="$S1" hand implementer - "" HOME="$TMP/home2")"; check "source: ~/.claude/settings.json last" is_rewrite "$out" sonnet
 out="$(REPO="$S1" hand implementer -)"; check "source: none of them gives a model, so nothing changes" test -z "$out"
-out="$(REPO="$S1" hand implementer fable)"; check "source: none of them, and the file's pin still refuses another model" grep -qF ".claude/agents/implementer.md (claude-opus-5-5)" <<<"$out"
+out="$(REPO="$S1" hand implementer fable)"; check "source: none of them, and the file's pin still refuses another model" grep -qF ".claude/agents/implementer.md (claude-opus-5-6)" <<<"$out"
 
 # Only the tail of the transcript is read, and the hook fails open.
 transcript "$T/large.jsonl" req:repl_main_thread:claude-fable-5-2 pad:400000 pad:400000 pad:400000 pad:400000 pad:400000 req:repl_main_thread:claude-opus-5-5 pad:100000

@@ -14,6 +14,9 @@
 # It runs after every tool call of every session, so it is plain bash: no
 # Python, no jq. It fails open: anything unexpected exits 0 with no output.
 #
+# When it speaks and the session has no open estimate, it also names
+# tools/scripts/estimate.py (project-os-dev FEAT-0045).
+#
 # PROJECT_OS_HANDOVER_AFTER sets N (default 15); 0 or a non-number turns the
 # reminder off. State: one small file per session in ${TMPDIR:-/tmp} holding
 # the current prompt_id and its count; a new prompt_id starts again at 1.
@@ -70,7 +73,21 @@ COUNT=$((COUNT + 1))
 printf '%s %s\n' "$PROMPT" "$COUNT" > "$STATE" 2>/dev/null || exit 0
 
 if [ "$COUNT" -eq "$AFTER" ] || { [ "$COUNT" -gt "$AFTER" ] && [ $(( (COUNT - AFTER) % (2 * AFTER) )) -eq 0 ]; }; then
+  # A turn this long should have said when the person is needed again
+  # (ESTIMATES.md). An estimate is open while its file holds "finished": null.
+  # A second git worktree, where .git is a file under .git/worktrees/, has none.
+  ROOT="${CLAUDE_PROJECT_DIR:-$PWD}"
+  ESTIMATE="$ROOT/.project-os/estimates/$SAFE.json"
+  SAVED=""
+  [ -f "$ESTIMATE" ] && SAVED="$(< "$ESTIMATE")"
+  GITFILE=""
+  [ -f "$ROOT/.git" ] && GITFILE="$(< "$ROOT/.git")"
+  re_open="\"finished\"$ws:$ws"'null'
+  ASK=""
+  if ! [[ "$SAVED" =~ $re_open ]] && [[ "$GITFILE" != *"/worktrees/"* ]]; then
+    ASK=" No time is saved for when the user is needed again: tell them, and save it with 'python3 tools/scripts/estimate.py --minutes N --range LOW-HIGH' (tools/instructions/ESTIMATES.md)."
+  fi
   printf '{"hookSpecificOutput": {"hookEventName": "PostToolUse", "additionalContext": "%s"}}\n' \
-    "project-os: this turn has made $COUNT tool calls in the main session. If what is left is implementation, close-out or bulk reading, hand it to 'implementer', 'closer' or 'scout' now, with the note's path. Carry on here only if it is nearly finished or the next step needs your judgment."
+    "project-os: this turn has made $COUNT tool calls in the main session. If what is left is implementation, close-out or bulk reading, hand it to 'implementer', 'closer' or 'scout' now, with the note's path. Carry on here only if it is nearly finished or the next step needs your judgment.$ASK"
 fi
 exit 0

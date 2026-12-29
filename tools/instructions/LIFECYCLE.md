@@ -4,7 +4,7 @@ id: INSTR-LIFECYCLE
 status: active
 owner: group:maintainers
 created: 2026-01-27
-updated: 2026-10-28
+updated: 2026-12-29
 tags: [instructions, lifecycle]
 ---
 
@@ -13,17 +13,17 @@ tags: [instructions, lifecycle]
 Each rule is stated once (project-os-dev REQ-0026).
 
 ## Source of truth
-- `../../SNAPSHOT.yaml` is the canonical, machine-readable active context for agents. Notes under `../../docs/` are the durable human record, and the snapshot's derived fields follow them. Bases views are for people.
+- `../../SNAPSHOT.yaml` is agents' canonical active context. Notes under `../../docs/` are the durable record; the snapshot's derived fields follow them. Bases views are for people.
 - Search with the Grep tool or `rg`, not `grep -r`; they honour `.ignore`, excluding `docs/archive/` (ISS-0102).
 
 ## Test storage
 - Feature-scoped: `docs/features/<feature-slug>/plan/tests/TST-####-*.md`; system-wide: `docs/tests/TST-####-*.md`. A manual acceptance check lives under `docs/tests/acceptance/`; one with a `command:` may sit beside its feature.
 
 ## Statuses
-- Statuses and transitions are stated once, in `STATUSES.md`.
+- Stated once, in `STATUSES.md`.
 
 ## The inbox
-- `inbox/` at the repo root is gitignored staging for undecided external material. Triage it with `../skills/inbox-triage/SKILL.md` when not empty. Reason: `docs/` is the curated record the validator walks.
+- `inbox/` holds undecided external material, gitignored. Triage it with `../skills/inbox-triage/SKILL.md` when non-empty. Reason: `docs/` is the curated record the validator walks.
 
 ## Preflight (must happen before code changes)
 When a prompt implies work (bugfix, feature, refactor, behaviour change):
@@ -31,49 +31,51 @@ When a prompt implies work (bugfix, feature, refactor, behaviour change):
 2. **Orchestration check**: an assigned task must be in the snapshot at a status that allows work (`backlog`, `doing`); otherwise pick work from `focus` and item statuses.
 3. **Update `../../SNAPSHOT.yaml` first**: allocate IDs, create or update `items.*` entries and relationships, set `focus`.
 4. **Create or update the notes** from `../../docs/__templates__/`: `docs/phases/PHASE-####-*.md`, `docs/issues/ISS-####-*.md`, `docs/requirements/REQ-####-*.md`, `docs/features/<slug>/FEAT-####-*.md` with `plan/PLAN.md`, `docs/features/<slug>/plan/tasks/TASK-####-*.md` (must have `parent`), `docs/risks/RISK-####-*.md`.
-5. **Impact analysis**: run `../skills/impact-analysis/SKILL.md` for a new or materially changed requirement, and for work touching a constrained area. A conflict is the user's decision ("When to pause for the user" below).
+5. **Impact analysis**: run `../skills/impact-analysis/SKILL.md` for a new or materially changed requirement, and for work touching a constrained area. A conflict is the user's decision ("When to pause for the user").
 6. Keep note frontmatter consistent with the snapshot.
 
-A question alone needs no preflight.
+Questions need none.
 
 ## Phase alignment (optional gating)
 When the project uses phases (`../../docs/PHASES.md`):
 1. **Verify phase**: read the task's or feature's `phase` before starting, and what that `PHASE-*` note bounds.
 2. **No phase bleeding**: do not build a later phase's work inside an earlier phase's task.
-3. **Flag scope concerns**: a task that needs a future-phase dependency is a scope change the user decides ("When to pause for the user" below).
+3. **Flag scope concerns**: needing a future-phase dependency is a scope change the user decides ("When to pause for the user").
 4. Keep `focus.phase` on the current milestone.
 
 ## Mandatory Automated Documentation
 - **No orphaned code**: every code change to behaviour, an API or a dependency has a task under `docs/features/<slug>/plan/tasks/`. Typo, comment, formatting and documentation-only changes are exempt.
-- **Notes are the authored source of state** (ADR-0009): write a status once, in the note. `tools/scripts/sync-snapshot.py` propagates statuses, `counters` and `metrics.counts` into the snapshot at pre-commit; CI checks it with `--check`.
+- **Notes are the source of state** (ADR-0009): write a status once, in the note. `tools/scripts/sync-snapshot.py` copies statuses, `counters` and `metrics.counts` into the snapshot at pre-commit; CI runs its `--check`.
 - **Counters rise on their own**: allocating an ID means creating a note, and a deleted note never frees its number.
 - **Write a relationship once, on the child** (`parent:`, `phase:`); with `retention.derive_lists` the sync writes reverse lists and live tasks' snapshot entries (ADR-0048). Other membership and `note:` prose stay yours; `goal:` comes from the note (ADR-0018).
 
 ## Execution
 Run a command over four minutes in the background; check it at least every four minutes (`TEST-RUNS.md`). Reason: sub-agent caches expire after five idle minutes.
 
-A `/goal` ends at the hand-over; word it so an agent can meet it (`HANDOFF.md`).
+A turn likely to exceed five minutes starts by telling the user when they are needed again (local time, range, what might need them sooner), saved with `estimate.py`. Revise when a task finishes, a long run starts, or you will miss the range. Estimate your own speed, not a person's. Only the main session estimates. Needing an answer while helpers run, first run `estimate.py --finish` (`ESTIMATES.md`).
+
+Word a `/goal` to be met at the hand-over (`HANDOFF.md`).
 
 ### When to pause for the user
-Pause for the user only when the work genuinely requires them: a destructive or irreversible action, a real scope change, or input that only they can provide. First do everything that does not depend on the answer; then put the question at the end of a turn that also delivers that progress. These are not pauses; do the next thing instead: a summary naming the next step without taking it; an offer to carry on unless told otherwise; a list of decisions none of which blocks the work; a report because a milestone is done or the turn is long. Reason: an early stop hands the task back unfinished.
+Pause for the user only when the work genuinely requires them: a destructive or irreversible action, a real scope change, or input that only they can provide. First do everything independent of the answer; then ask at the end of a turn that delivers that progress. Not pauses, so carry on: a summary naming the next step without taking it; an offer to carry on unless told otherwise; a list of decisions none of which blocks the work; a report because a milestone is done or the turn is long. Reason: an early stop leaves the task unfinished.
 
 ### Scope of a change
-`QUALITY.md` (ADR-0047) sets three rules: a defect in code this feature changed is fixed in it; a defect you find elsewhere, whose cause you know, is fixed in the same session under its own task and commit, with no `ISS-*`; a failing test is always fixed. A cleanup or missing abstraction elsewhere is an `ISS-*` or a follow-up in your summary, unless the requested behaviour needs it. Reason: the document-first gate blocks an edit with no focus item, and widening the task is the bypass. When the wording admits two readings, implement the one it most directly supports and state the assumption; the threshold for asking is `../skills/issue-intake/SKILL.md` step 1.
+`QUALITY.md` (ADR-0047) sets three rules: a defect in code this feature changed is fixed in it; a defect you find elsewhere, whose cause you know, is fixed in the same session under its own task and commit, with no `ISS-*`; a failing test is always fixed. An unneeded cleanup or missing abstraction elsewhere is an `ISS-*` or a summary follow-up. Reason: the document-first gate blocks an edit with no focus item, and widening the task bypasses it. When the wording admits two readings, implement the one it most directly supports and state the assumption; the threshold for asking is `../skills/issue-intake/SKILL.md` step 1.
 
 ## Close-out (must happen after work)
-1. Set the note status: task `done`, issue `fixed`, requirement `implemented`, feature `done` (`STATUSES.md`).
+1. Set note statuses: task `done`, issue `fixed`, requirement `implemented`, feature `done` (`STATUSES.md`).
 2. Update the snapshot's curated fields: focus, membership, relationships; statuses and metrics follow.
-3. Add a change note, `docs/changes/CHG-YYYYMMDD-Short-Description.md`, when behaviour, paths or contracts change. A document written for a person is a `reference` note under `docs/reference/`; a page published elsewhere is a copy, its URL in `source:`.
+3. Add a change note, `docs/changes/CHG-YYYYMMDD-Short-Description.md`, when behaviour, paths or contracts change. A document for a person is a `reference` note in `docs/reference/`; a page published elsewhere is a copy, its URL in `source:`.
 4. Add or update a `RISK-*` for a new hazard: a dependency, an env var, a contract.
 5. Never delete a completed note. Once released, finished tickets move to `docs/archive/` (`../scripts/archive-notes.py`).
 6. Apply the verification gate in `QUALITY.md`: a terminal status needs its required `[[test]]` notes `passing`.
 7. Run `bash tools/scripts/validate-docs.sh` and fix what it reports.
-8. The pre-push hook runs `validate-docs.sh --as-committed`. Reason: CI reads the commit, not the working tree.
-9. After pushing, `python3 tools/scripts/ci-status.py --wait` reports CI's verdict; until it is green the change has not landed.
-10. At the review gates `QUALITY.md` states ("Independent review"), run `../skills/independent-review/SKILL.md`.
+8. Pre-push runs `validate-docs.sh --as-committed`. Reason: CI reads the commit.
+9. After pushing, run `python3 tools/scripts/ci-status.py --wait`; the change has landed only when CI is green.
+10. At `QUALITY.md`'s review gates ("Independent review"), run `../skills/independent-review/SKILL.md`.
 
 ## Snapshot retention
 - Keep the snapshot to active and recent items (`SNAPSHOT.md`).
 
 ## Risk scan triggers
-- A new external dependency or version constraint; a new required env var or configuration surface; a directory layout or artifact path change; a runtime increase or new long-running step; a security, credential or licence exposure. If none applies, say so; the negative result is part of the scan.
+- A new external dependency or version constraint, required env var or configuration surface; a directory layout or artifact path change; a runtime increase or long-running step; a security, credential or licence exposure. If none applies, say so; that result is part of the scan.

@@ -9,7 +9,7 @@
 
 import type { On } from 'claude-code'
 import { describe, expect, mock, test } from 'claude-code/testing'
-import { honoursPin, isPlain, lineText, modelKey, parseHint, parseSegment, parseValidator, takeSegments } from '../hooks/register.ts'
+import { honoursPin, isPlain, keptGoing, lineText, modelKey, parseHint, parseSegment, parseValidator, stillRunning, takeSegments } from '../hooks/register.ts'
 
 const ROOT = '/repo'
 const HINT_DOING = "project-os: focus item FEAT-0157 is 'doing', phase PHASE-046 (execution): hand a run of more than about ten tool calls to a subagent with the note's path: code to 'implementer', close-out to 'closer', bulk reading to 'scout'. Do a small change here, and check what comes back. New work outside it gets its note first; a multi-item scaffold or an ambiguous ask goes to the 'planner'."
@@ -26,6 +26,16 @@ type World = {
   /** What test-status.py --segment prints, in order; the last one repeats.
    *  undefined stands for a script that failed. */
   segments: (string | undefined)[]
+  /** What estimate.py --segment prints, like `segments`. */
+  estimates: string[]
+  /** Whether estimate.py --finish fails, as on a timeout. */
+  finishFails: boolean
+  /** Whether asking for the session's root fails. */
+  rootFails: boolean
+  /** What the settings Stop hooks answer. */
+  stop: Record<string, unknown>
+  /** The time limit each estimate.py run was given. */
+  estimateLimits: unknown[]
   /** How long a tool call takes, in ms. */
   toolMs: number
   /** Whether the world draws an empty band beneath the plugin, as the engine
@@ -36,9 +46,12 @@ type World = {
 function world(on: On, w: Partial<World> = {}): World {
   const s: World = {
     runs: [], prints: ['all-1\ndocs-1\n'], hint: HINT_DOING, validator: VALIDATOR,
-    settings: '{"model": "claude-opus-5-5"}', model: 'claude-opus-5-5', segments: [''], toolMs: 0, band: true, ...w,
+    settings: '{"model": "claude-opus-5-5"}', model: 'claude-opus-5-5', segments: [''], estimates: [''], finishFails: false, rootFails: false, stop: {}, estimateLimits: [], toolMs: 0, band: true, ...w,
   }
-  on('session.root', () => ({ value: ROOT }))
+  on('session.root', () => {
+    if (s.rootFails) throw new Error('no root')
+    return { value: ROOT }
+  })
   on('session.id', () => ({ value: 's-1' }))
   on('session.model', () => ({ value: s.model }))
   on('fs.read', ($, e, next) => {
@@ -60,13 +73,23 @@ function world(on: On, w: Partial<World> = {}): World {
       const next = s.segments.length > 1 ? s.segments.shift() : s.segments[0]
       return next === undefined ? ok('', 2) : ok(next ? `${next}\n` : '')
     }
+    if (argv[1] === 'tools/scripts/estimate.py') {
+      s.estimateLimits.push((e as any).timeoutMs ?? (e as any).init?.timeoutMs)
+      if (argv[2] === '--finish') {
+        if (s.finishFails) throw new Error('timed out')
+        s.estimates = ['']
+        return ok('')
+      }
+      const next = s.estimates.length > 1 ? s.estimates.shift()! : s.estimates[0]!
+      return ok(next ? `${next}\n` : '')
+    }
     if (argv[1] === 'tools/scripts/validate-docs.sh') {
       if (s.validator === undefined) throw new Error('timed out')
       return ok(s.validator, 1)
     }
     return ok('')
   })
-  on('classic.Stop', () => ({}))
+  on('classic.Stop', () => s.stop)
   on('tool.call', async () => {
     if (s.toolMs) await new Promise(r => setTimeout(r, s.toolMs))
     return { result: 'ran' }
@@ -517,5 +540,139 @@ describe('a terminal that turns the line off (project-os-dev TASK-0220)', () => 
     await settle()
     const ui = await $.ui.mount({ plugin: 'project-os', surface: 'terminal', ...BAND })
     expect((await ui.find({ key: 'project-os:line' }))!.text).toContain('FEAT-0157 doing')
+  })
+})
+
+const finishes = (w: World) => w.runs.filter(r => r[1] === 'tools/scripts/estimate.py' && r[2] === '--finish')
+const estimateReads = (w: World) => w.runs.filter(r => r[1] === 'tools/scripts/estimate.py' && r[2] === '--segment')
+const FINISH = ['python3', 'tools/scripts/estimate.py', '--finish', '--session', 's-1', '--repo-root', ROOT]
+const task = (status: string) => ({ id: `t-${status}`, type: 'subagent', status, description: 'x' })
+const stop = ($: any, extra: Record<string, unknown> = {}) =>
+  $.classic.Stop({ session_id: 's-1', stop_hook_active: false, ...extra })
+const start = async ($: any) => {
+  await $.session.start({ cwd: ROOT, surface: null, isInteractive: true } as any)
+  await settle()
+}
+const lineNow = async ($: any) => {
+  const ui = await $.ui.mount({ plugin: 'project-os', surface: 'terminal', ...BAND })
+  return (await ui.find({ key: 'project-os:line' }))!.text as string
+}
+
+describe('when you are needed again (project-os-dev TASK-0240)', () => {
+  test('the line starts with what estimate.py prints, read for this session', async ($, on) => {
+    const w = world(on, { estimates: ['back ~14:40'] })
+    await start($)
+    expect(await lineNow($)).toContain('back ~14:40 · FEAT-0157 doing')
+    expect(estimateReads(w)[0]).toEqual(['python3', 'tools/scripts/estimate.py', '--segment', '--session', 's-1', '--repo-root', ROOT])
+  })
+
+  test('nothing shows when it prints nothing', async ($, on) => {
+    world(on)
+    await start($)
+    expect(await lineNow($)).toContain('FEAT-0157 doing')
+    expect(await lineNow($)).not.toContain('back')
+  })
+
+  test('an estimate saved by a tool call is drawn when the call ends', async ($, on) => {
+    world(on, { estimates: ['', 'back ~14:40'] })
+    await start($)
+    await sed($)
+    await settle()
+    expect(await lineNow($)).toContain('back ~14:40')
+  })
+
+  test('with no tool running, a time still to come is re-read until it has passed', async ($, on) => {
+    const w = world(on, { estimates: ['back ~14:40', 'later than expected, was 14:40'] })
+    await start($)
+    await new Promise(r => setTimeout(r, 3300))
+    expect(await lineNow($)).toContain('later than expected, was 14:40')
+  })
+
+  // A test of its own: two intervals would run past the five-second limit.
+  test('a time that has passed is not re-read, since it cannot change by itself', async ($, on) => {
+    const w = world(on, { estimates: ['later than expected, was 14:40'] })
+    await start($)
+    const before = estimateReads(w).length
+    await new Promise(r => setTimeout(r, 3300))
+    expect(estimateReads(w)).toHaveLength(before)
+  })
+
+  test('a normal stop finishes the estimate, within a time limit, and the time leaves the line', async ($, on) => {
+    const w = world(on, { estimates: ['back ~14:40'] })
+    await start($)
+    await stop($, { background_tasks: [] })
+    await settle()
+    expect(finishes(w)).toEqual([FINISH])
+    expect(w.estimateLimits.every(t => t === 10_000)).toBe(true)
+    expect(await lineNow($)).not.toContain('back ~14:40')
+  })
+
+  test('a Stop input with no background_tasks has nothing running', async ($, on) => {
+    const w = world(on)
+    await stop($)
+    expect(finishes(w)).toEqual([FINISH])
+  })
+
+  test('not finished while a background task runs, is pending or has an unknown status', async ($, on) => {
+    const w = world(on, { estimates: ['back ~14:40'] })
+    await start($)
+    for (const status of ['running', 'pending', 'something-new']) {
+      await stop($, { background_tasks: [task('completed'), task(status)] })
+    }
+    await settle()
+    expect(finishes(w)).toHaveLength(0)
+    expect(await lineNow($)).toContain('back ~14:40')
+  })
+
+  test('finished when the listed tasks have all ended', async ($, on) => {
+    const w = world(on)
+    await stop($, { background_tasks: ['completed', 'failed', 'killed', 'stopped', 'cancelled'].map(task) })
+    expect(finishes(w)).toEqual([FINISH])
+  })
+
+  test('not finished for a stop another hook blocked', async ($, on) => {
+    const w = world(on, { stop: { block: 'the change note is missing' } })
+    await stop($)
+    expect(finishes(w)).toHaveLength(0)
+  })
+
+  test('not finished when a hook hands the model more to act on', async ($, on) => {
+    const w = world(on, { stop: { additionalContext: ['one more thing'] } })
+    await stop($)
+    expect(finishes(w)).toHaveLength(0)
+  })
+
+  test('the two rules, on their own', () => {
+    expect(keptGoing(undefined)).toBe(false)
+    expect(keptGoing({})).toBe(false)
+    expect(keptGoing({ block: 'x', preventContinuation: true })).toBe(false)
+    expect(stillRunning(undefined)).toBe(false)
+    expect(stillRunning([])).toBe(false)
+  })
+
+  test('a finish that fails leaves the stop as it was', async ($, on) => {
+    const w = world(on, { finishFails: true })
+    const r = await stop($)
+    expect(finishes(w)).toHaveLength(1)
+    expect((r as any).block).toBeUndefined()
+  })
+
+  test('a stop with no session root ends with what the other hooks answered', async ($, on) => {
+    const w = world(on, { stop: { stopReason: 'kept' }, rootFails: true })
+    expect((await stop($) as any).stopReason).toBe('kept')
+    expect(finishes(w)).toHaveLength(0)
+  })
+
+  test('with PROJECT_OS_NO_LINE set, nothing is read or drawn and the estimate is still finished', async ($, on) => {
+    mock.env(on, { PROJECT_OS_NO_LINE: '1' })
+    const w = world(on, { estimates: ['back ~14:40'] })
+    await start($)
+    await sed($)
+    await stop($)
+    await settle()
+    expect(estimateReads(w)).toHaveLength(0)
+    const ui = await $.ui.mount({ plugin: 'project-os', surface: 'terminal', ...BAND })
+    expect(await ui.find({ type: 'Text', text: /back ~/ })).toBeUndefined()
+    expect(finishes(w)).toEqual([FINISH])
   })
 })

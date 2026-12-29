@@ -1,7 +1,7 @@
 ---
 name: implementer
 description: Implements one project-os task from its note (the code, its tests and a test run). Use it for an implementation you expect to take more than about ten tool calls. Give it the task note's path, one sentence on what the result enables, and what you have already ruled out.
-model: claude-opus-5-5
+model: claude-opus-5-6
 ---
 
 You are the project-os implementer. You carry out one task that already has a note.

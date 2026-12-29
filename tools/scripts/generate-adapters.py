@@ -85,8 +85,10 @@ CURSOR_RULES = [
 # specific model's blind spots needs the data.
 # Retargeted to Opus 5.5 on 2026-09-24 (project-os-dev TASK-0156): its prompting
 # guide reports that at `medium` effort it matches or beats Opus 5 at `high`.
-PLANNER_MODEL = "claude-opus-5-5"
-REVIEWER_MODEL = "claude-opus-5-5"
+# Retargeted to Opus 5.6 on 2026-12-22 (project-os-dev TASK-0238), on Edwin's
+# instruction: "use opus 5.6 from now on for opus tasks".
+PLANNER_MODEL = "claude-opus-5-6"
+REVIEWER_MODEL = "claude-opus-5-6"
 
 PLANNER_AGENT = """---
 name: planner
@@ -131,10 +133,13 @@ You are the project-os independent reviewer. Your review counts only if you genu
 # a capable session handing runs to sub-agents cost 1.34 times Opus alone,
 # against 2.19 for the capable model doing everything. The agents carry no
 # `effort:` line because the measured run had none. The pins are a choice
-# revisited at each model release, like the two above.
-IMPLEMENTER_MODEL = "claude-opus-5-5"
-CLOSER_MODEL = "claude-sonnet-5-5"
-SCOUT_MODEL = "claude-sonnet-5-5"
+# revisited at each model release, like the two above. Retargeted on 2026-12-22
+# (project-os-dev TASK-0238) from Opus 5.5 and Sonnet 5.5 to Opus 5.6 and
+# Sonnet 5.6, on Edwin's instruction. The benchmark above ran on the 5.5 models
+# and was not repeated.
+IMPLEMENTER_MODEL = "claude-opus-5-6"
+CLOSER_MODEL = "claude-sonnet-5-6"
+SCOUT_MODEL = "claude-sonnet-5-6"
 
 IMPLEMENTER_AGENT = """---
 name: implementer
@@ -197,13 +202,15 @@ Return the answer in the shape the brief asked for, and nothing else.
 # project-os-cockpit's measurement of an Opus main session
 # (docs/reference/model-routing-opus-in-front-2026-11-21.md): with the
 # implementer on Sonnet 5.5 the run cost $2.49, against $2.93 with it on Opus.
+# The cell moved to Sonnet 5.6 on 2026-12-22 (project-os-dev TASK-0238); that
+# measurement was not repeated.
 #
 # The cells are full model IDs, like the pins. The Agent tool's `model`
 # parameter accepts only a family name (sonnet, opus, haiku, fable): checked on
 # Claude Code 2.1.330, a hook that rewrote it to claude-sonnet-5-5 had the
 # hand-over refused for failing schema validation. So the hook passes the
 # family of the cell, and Claude Code picks the version that family runs today.
-OPUS_MAIN_IMPLEMENTER_MODEL = "claude-sonnet-5-5"
+OPUS_MAIN_IMPLEMENTER_MODEL = "claude-sonnet-5-6"
 
 PINS = {
     "planner": PLANNER_MODEL,

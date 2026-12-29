@@ -172,7 +172,9 @@ Contract IDs are `HC-001`..`HC-014`. (Earlier revisions of this file used `CHC-0
 - Check logic:
   1. The facts are read in the background at session start, and again after a turn that changed `SNAPSHOT.yaml` or `docs/`, never while drawing: the focus item, its status and phase, and what kind of work it is from `hooks/model-routing-hint.sh` (HC-008); the error and REVIEW-STALE counts from one run of `tools/scripts/validate-docs.sh`.
   2. A fact that has not been read yet, or whose script failed, is left out. A count of zero is shown only when the validator ran to its verdict line and counted zero. With no focus item the line says "no focus item".
-  3. Another plugin may add its facts to the end of the line, by the rules in `../adapters/claude-code/ADAPTER.md`, "The project line".
+  3. The line starts with what `tools/scripts/estimate.py --segment` prints for the session, when it prints anything: when the person is needed again (`ESTIMATES.md`). It is read in the background, at session start, at turn start, after a tool call and after the turn ends, and every three seconds while its time is still to come.
+  4. When the main session's turn ends, and after the other Stop hooks have answered, the plugin runs `estimate.py --finish`, unless the Stop input's `background_tasks` lists a task that is still running or a hook kept the turn going (it blocked the stop, or added context). A Stop input with no `background_tasks` has none running. The call has a ten-second limit, and a failure changes nothing. `PROJECT_OS_NO_LINE` turns off the drawing only.
+  5. Another plugin may add its facts to the end of the line, by the rules in `../adapters/claude-code/ADAPTER.md`, "The project line".
 - Implementations: Claude Code, the project-os plugin (`plugin/hooks/register.ts`). Codex: none; the session-start orientation (HC-002) remains the text equivalent.
 - On failure: the line is left out. Nothing blocks.
 - Test: `claude plugin test tools/adapters/claude-code/plugin`.
@@ -188,7 +190,8 @@ Contract IDs are `HC-001`..`HC-014`. (Earlier revisions of this file used `CHC-0
   4. Ignore input with no readable `session_id` or `prompt_id`. Claude Code gives `prompt_id` one value per user turn.
   5. Count calls per session in one small state file in `${TMPDIR:-/tmp}`, holding the current `prompt_id` and its count. A new `prompt_id` starts again at 1. The session id is sanitised before it names the file.
   6. At call N, and again every 2N calls after it, add context: the count so far, and that implementation, close-out or bulk reading left in the turn goes to `implementer`, `closer` or `scout` with the note's path. With N=15 it speaks at calls 15, 45 and 75. Otherwise it prints nothing.
-  7. `PROJECT_OS_HANDOVER_AFTER` sets N, 15 by default. `0` or a value that is not a number turns the reminder off; a repo sets it in `.claude/settings.json` `env`.
+  7. When it speaks and the session has no open estimate (no `.project-os/estimates/<session id>.json` with `"finished": null` under `CLAUDE_PROJECT_DIR`), the same context also names `tools/scripts/estimate.py` (`ESTIMATES.md`). Not in a second git worktree, which shows no estimate.
+  8. `PROJECT_OS_HANDOVER_AFTER` sets N, 15 by default. `0` or a value that is not a number turns the reminder off; a repo sets it in `.claude/settings.json` `env`.
 - Implementations: Claude Code `hooks/handover-reminder.sh`, registered for `PostToolUse` with no matcher. It runs after every tool call of every session, so it is plain bash, with no Python and no jq. Codex has no equivalent: its hook input does not say whether a call came from a subagent, so there the rule is the instruction only.
 - On failure: fail open. Anything unexpected exits 0 with no output.
 - Test: `bash tools/scripts/test-handover.sh`.

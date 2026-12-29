@@ -37,8 +37,10 @@ edit "$TMP/r/docs/INDEX.md" '- Obsidian conventions: `../tools/instructions/OBSI
 ' ''
 mkdir -p "$TMP/r/tools/skills/zz-new-skill"
 out="$(run)"
+# Counted here, so adding an instruction file does not fail this.
+entries=$(ls "$TMP/r/tools/instructions/"*.md | grep -vc '/README.md$')
 check "docs/INDEX.md without OBSIDIAN.md is reported" \
-  "$(printf '%s' "$out" | grep -q 'INDEX-COVERAGE\] docs/INDEX.md lists 16 of the 17 entries in tools/instructions/; missing: OBSIDIAN.md'; echo $?)" "$out"
+  "$(printf '%s' "$out" | grep -q "INDEX-COVERAGE\] docs/INDEX.md lists $((entries - 1)) of the $entries entries in tools/instructions/; missing: OBSIDIAN.md"; echo $?)" "$out"
 check "a skill no README lists is reported" \
   "$(printf '%s' "$out" | grep -q 'INDEX-COVERAGE\] tools/skills/README.md .*missing: zz-new-skill'; echo $?)" "$out"
 check "INDEX-COVERAGE warns until its promotion date" \

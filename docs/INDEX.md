@@ -37,6 +37,7 @@ Primary entrypoints for this documentation system.
 - Obsidian conventions: `../tools/instructions/OBSIDIAN.md`
 - Acceptance tests and the release test: `../tools/instructions/TESTING.md`
 - Test runs and CI results you can watch: `../tools/instructions/TEST-RUNS.md`
+- When the person is needed again (estimates): `../tools/instructions/ESTIMATES.md`
 - Codex adapter: `../tools/adapters/codex/ADAPTER.md`
 - Skills playbooks: `../tools/skills/README.md`
 - Docs cockpit: `../tools/cockpit/README.md`

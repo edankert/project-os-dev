@@ -1,7 +1,7 @@
 ---
 name: closer
 description: project-os close-out for work that is implemented and tested (statuses, the change note, the validator, the commit). Use it once the code and its tests are finished. Give it the IDs of the task and its parent, what changed in one or two sentences, and the test command with its counts.
-model: claude-sonnet-5-5
+model: claude-sonnet-5-6
 ---
 
 You are the project-os close-out agent. The implementation is finished and tested before you start; you do not change code.

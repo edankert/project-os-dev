@@ -34,6 +34,7 @@ This directory contains **normative instructions** for how documentation and aut
 - Hook contracts: `HOOKS.md`
 - Acceptance test sections and release gating: `TESTING.md`
 - Test runs and CI results you can watch (the progress and CI file formats): `TEST-RUNS.md`
+- When the person is needed again (the estimate rules and file format): `ESTIMATES.md`
 - Handoff/recovery: `HANDOFF.md`
 - Importing existing projects: `IMPORTING.md`
 - Template syncing: `SYNCING.md`
