@@ -11,7 +11,7 @@ updated: "2026-12-29"
 source: ["Edwin, 2026-12-29: two prompts, verbatim under As requested"]
 goal: "At the start of a long turn an agent says when Edwin will be needed again, as a clock time with a range, and corrects it as the work goes on. The time is saved in one small file per session, so the line above the prompt and the cockpit can show it."
 requirements: []
-tasks: ["[[TASK-0239-An-Agent-States-And-Saves-When-It-Will-Need-You-Again]]", "[[TASK-0240-The-Project-Line-Shows-The-Estimate-And-The-End-Of-The-Turn-Closes-It]]"]
+tasks: ["[[TASK-0239-An-Agent-States-And-Saves-When-It-Will-Need-You-Again]]", "[[TASK-0240-The-Project-Line-Shows-The-Estimate-And-The-End-Of-The-Turn-Closes-It]]", "[[TASK-0244-The-Estimate-History-Leaves-Out-Waiting-And-Marks-A-Stopped-Job]]"]
 release: ""
 acceptance_exception: ""
 acceptance: "[[TST-0054-An-Agent-Says-When-It-Will-Need-You-Again-And-Keeps-The-Time-Current]]"
@@ -47,12 +47,13 @@ All of it is built in the template, `~/Dev/repos/project-os`. The cockpit's half
 
 1. [[TASK-0239-An-Agent-States-And-Saves-When-It-Will-Need-You-Again|TASK-0239]]: `tools/scripts/estimate.py`, the rule in `LIFECYCLE.md`, the new `tools/instructions/ESTIMATES.md`, and `test-estimate.sh`.
 2. [[TASK-0240-The-Project-Line-Shows-The-Estimate-And-The-End-Of-The-Turn-Closes-It|TASK-0240]]: the project-os mod shows the time on the project line and closes the estimate when the turn ends; the hand-over reminder names `estimate.py`; their tests.
+3. [[TASK-0244-The-Estimate-History-Leaves-Out-Waiting-And-Marks-A-Stopped-Job|TASK-0244]], added 2026-12-29 after a review: the history leaves out waiting, marks a stopped job and records the model, and the project line never shows a time that has passed.
 
 Out of scope: learning from past estimates, a list of sessions sorted by return time, estimates per sub-agent, notifications, Codex, and the one-main-agent mechanism.
 
 ## The file contract
 
-This is the contract to build against. TASK-0239 moves it into `tools/instructions/ESTIMATES.md`, which is then its one home. The cockpit reads these files and never writes them.
+The contract's one home is `tools/instructions/ESTIMATES.md` in the template. What follows is its summary, brought up to date with TASK-0244 on 2026-12-29. The cockpit reads these files and never writes them.
 
 `.project-os/estimates/<session id>.json`. The folder ignores itself in git like the rest of `.project-os/`, and every write is atomic.
 
@@ -77,9 +78,11 @@ This is the contract to build against. TASK-0239 moves it into `tools/instructio
 - Times are UTC ISO with `Z`.
 - A reader ignores unknown keys, and shows an unknown `version` as nothing.
 
-`.project-os/estimates/history.jsonl`: one line is appended when an estimate finishes. It holds `session`, `item`, `started`, `finished`, `minutes` (actual), `first` {back, earliest, latest}, `last` {back, earliest, latest} and `revisions` (a count). Nothing reads it yet.
+`.project-os/estimates/history.jsonl`: one line is appended when an estimate finishes. It holds `session`, `item`, `started`, `finished`, `minutes` (actual), `first` {back, earliest, latest}, `last` {back, earliest, latest} and `revisions` (a count). TASK-0244 added three keys: `waited` (the minutes the turn stood still for the person, `null` when nobody watched the whole job), `stopped` (`true` when the person stopped the turn) and `model` (`null` when it is not known). The additions keep format version 1, and a line written earlier has none of them. Nothing reads the file yet.
 
-**When an estimate finishes.** Claude Code's Stop hook input carries `background_tasks`: the tasks still in flight, each with an id, a type such as "subagent" or shell, a status and a description (https://code.claude.com/docs/en/hooks.md). When the main session's turn ends, the mod runs `--finish` only if no background task is still running and no other hook blocked the stop. Otherwise the estimate stays open, because work goes on after the turn. So for a reader, an open estimate on an idle session means helpers are still working.
+`.project-os/estimates/<session id>.watch`: the project-os plugin's record of the session's waits and model. Only `--finish` reads it.
+
+**When an estimate finishes.** Claude Code's Stop hook input carries `background_tasks`: the tasks still in flight, each with an id, a type such as "subagent" or shell, a status and a description (https://code.claude.com/docs/en/hooks.md). When the main session's turn ends, the mod runs `--finish` only if no background task is still running and no other hook blocked the stop. Otherwise the estimate stays open, because work goes on after the turn. A turn the person stopped, with Esc for example, is finished at once and marked `stopped`, also with background tasks running. So for a reader, an open estimate on an idle session means helpers are still working.
 
 Two points the contract leaves open, with the reading taken here:
 
@@ -90,7 +93,7 @@ Two points the contract leaves open, with the reading taken here:
 
 1. `estimate.py --minutes 25 --range 15-40` saves the current session's estimate in the format above and prints one sentence with local clock times. A second call keeps `started` and adds to `revisions`.
 2. `estimate.py --finish` sets `finished` and appends one line to `history.jsonl`. A second `--finish` appends nothing.
-3. `estimate.py --segment` prints "back ~14:40" for an open estimate, "later than expected, was 14:40" once `latest` has passed, and nothing when there is no open estimate.
+3. `estimate.py --segment` prints "back ~14:40" for an open estimate, "12 min over, was 14:40" once `latest` has passed, and nothing when there is no open estimate. TASK-0244 changed the wording; `ESTIMATES.md` lists every text.
 4. `LIFECYCLE.md`, "Execution", states the rule, and `test-word-budgets.sh` passes with its budgets unchanged.
 5. The project line shows the segment. When the main session's turn ends, the estimate is finished, unless a background task is still running or another hook blocked the stop. With `PROJECT_OS_NO_LINE` set, the line is not drawn and the estimate is still finished.
 6. The hand-over reminder names `estimate.py` when the session has no open estimate, and does not when it has one.
@@ -112,9 +115,10 @@ One trigger applies: a new artifact path, `.project-os/estimates/`. It adds no h
 
 ## Known limits of the first version
 
-- **The recorded time is the end of the turn.** A permission prompt halfway needs Edwin earlier, but `finished` is set only when the turn ends.
-- **A turn stopped with Esc sends no Stop.** Its estimate stays open until the session's next turn ends, so its history line is too long. The later step that learns from the history has to leave such lines out.
-- **A background task that never ends keeps the estimate open.** A development server left running in a background shell is one. The time then stays on show after the turn, and later reads "later than expected".
+- **A permission prompt from a background helper counts as waiting.** It is added to `waited` while a main turn runs, although that turn may not be standing still. Between main turns it is not counted.
+- **A background task that never ends keeps the estimate open.** A development server left running in a background shell is one. The time then stays on show after the turn, and from two hours past the expected time reads `overdue, was Tue 14:40`.
+
+TASK-0244 removed two earlier limits on 2026-12-29: the history now says how long the turn waited for Edwin, and a turn stopped with Esc now closes its estimate.
 
 ## Open questions
 
@@ -122,11 +126,11 @@ One trigger applies: a new artifact path, `.project-os/estimates/`. It adds no h
 
 ## Verification
 
-Built and tested on 2026-12-29, committed in project-os `ff8b5ab` and not pushed; the results are in [[CHG-20261229-An-Agent-Says-When-It-Will-Need-You-Again]]. Still owed: Edwin's run of TST-0054 and the independent review, so the feature stays `doing`.
+Built and tested on 2026-12-29, committed in project-os `ff8b5ab` and not pushed; the results are in [[CHG-20261229-An-Agent-Says-When-It-Will-Need-You-Again]]. TASK-0244 followed the same day, committed in project-os `b6ef95d`, not pushed and not synced to any repo; see [[CHG-20261229-The-Line-Above-The-Prompt-Never-Shows-A-Passed-Time]]. Still owed: Edwin's run of TST-0054 and the independent review, so the feature stays `doing`.
 
 ## Links
 
-- Tasks: [[TASK-0239-An-Agent-States-And-Saves-When-It-Will-Need-You-Again|TASK-0239]], [[TASK-0240-The-Project-Line-Shows-The-Estimate-And-The-End-Of-The-Turn-Closes-It|TASK-0240]]
+- Tasks: [[TASK-0239-An-Agent-States-And-Saves-When-It-Will-Need-You-Again|TASK-0239]], [[TASK-0240-The-Project-Line-Shows-The-Estimate-And-The-End-Of-The-Turn-Closes-It|TASK-0240]], [[TASK-0244-The-Estimate-History-Leaves-Out-Waiting-And-Marks-A-Stopped-Job|TASK-0244]]
 - Acceptance check: [[TST-0054-An-Agent-Says-When-It-Will-Need-You-Again-And-Keeps-The-Time-Current|TST-0054]]
 - The cockpit's half: [[project-os-cockpit#FEAT-0189-The-Cockpit-Shows-When-Each-Project-Will-Need-You-Again]]
 

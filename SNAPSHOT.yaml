@@ -39,7 +39,7 @@ counters:
   REL: 0
   REQ: 40
   RISK: 10
-  TASK: 243
+  TASK: 244
   TST: 60
   WF: 3
 
@@ -181,7 +181,7 @@ items:
       owner: user:edwin
       phase: ""
       requirements: []
-      tasks: [TASK-0239, TASK-0240]
+      tasks: [TASK-0239, TASK-0240, TASK-0244]
       tests: [TST-0054, TST-0055, TST-0056]
       related: [FEAT-0041, FEAT-0042, REQ-0026, RISK-0006]
       note: "PLANNED 2026-12-29 on Edwin's request ('file it and build the first version'). No phase: one feature. The feature note holds the file contract until ESTIMATES.md exists; project-os-cockpit FEAT-0189 reads it. The one-main-agent mechanism he also asked about is not part of it."
@@ -494,6 +494,10 @@ items:
   # Pruned: FEAT-0001 through FEAT-0006 (all done, PHASE-0001). Notes preserved under docs/features/.
 
   tasks:
+    TASK-0244:
+      file: docs/features/time-until-needed/plan/tasks/TASK-0244-The-Estimate-History-Leaves-Out-Waiting-And-Marks-A-Stopped-Job.md
+      status: done
+      parent: FEAT-0045
     TASK-0241:
       file: docs/features/main-session-stays-free/plan/tasks/TASK-0241-One-Rule-Says-The-Main-Session-Hands-Over-Long-Work-And-Stays-Free.md
       status: done
@@ -2326,7 +2330,7 @@ items:
       scope: feature
       level: system
       features: [FEAT-0045]
-      tasks: [TASK-0239, TASK-0240]
+      tasks: [TASK-0239, TASK-0240, TASK-0244]
     TST-0056:
       file: docs/features/time-until-needed/plan/tests/TST-0056-The-Hand-Over-Reminder-Names-The-Estimate-Script-When-No-Time-Is-Saved.md
       status: active
@@ -2487,6 +2491,12 @@ items:
   workflows: {}
 
   changes:
+    CHG-20261229-The-Line-Above-The-Prompt-Never-Shows-A-Passed-Time:
+      file: "docs/changes/CHG-20261229-The-Line-Above-The-Prompt-Never-Shows-A-Passed-Time.md"
+      status: merged
+      features: [FEAT-0045]
+      tests: [TST-0055]
+      note: "TASK-0244. No passed time on the project line; waiting, stopped and model in the history. Template b6ef95d; not pushed, not synced to any repo."
     CHG-20261229-You-Can-Talk-To-The-Main-Session-While-Helpers-Work:
       file: "docs/changes/CHG-20261229-You-Can-Talk-To-The-Main-Session-While-Helpers-Work.md"
       status: merged
@@ -2799,8 +2809,8 @@ metrics:
     features_done: 37
     phases_total: 11
     phases_done: 8
-    tasks_total: 242
-    tasks_done: 229
+    tasks_total: 243
+    tasks_done: 230
     tests_total: 46
     tests_passing: 0
     tests_failing: 0
