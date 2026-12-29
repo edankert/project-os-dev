@@ -1,5 +1,5 @@
 version: 1
-updated: "2026-09-17T07:56Z"
+updated: "2026-12-29T12:47Z"
 
 template:
   replace_me: false
@@ -33,19 +33,20 @@ counters:
   ADR: 50
   CHG:
     last_date: 20260916
-  FEAT: 44
+  FEAT: 45
   ISS: 112
   PHASE: 10
   REL: 0
   REQ: 40
   RISK: 10
-  TASK: 237
-  TST: 53
+  TASK: 240
+  TST: 56
   WF: 3
 
 focus:
   task: ""
-  feature: "FEAT-0044"
+  feature: "FEAT-0045"
+  # 2026-12-29: Edwin asked that agents say when he is needed again, and to build the first version. TASK-0239 and TASK-0240 are done (project-os ff8b5ab, synced here, not pushed). FEAT-0045 waits on his TST-0054 and the independent review. The cockpit's half is project-os-cockpit FEAT-0189. FEAT-0044 stays doing until the TST-0053 walk and its review.
   # 2026-12-19, newest: TASK-0235, TASK-0236 and TASK-0237 are done, in project-os 306770c, 67c5243 and 81d8a86 (green run 50515911914), and synced here. The Supernote repos hold the template's validator.
   # 2026-12-19, last: TASK-0234 is done in project-os e4ad1d8 and synced here: after a rule's date an old finding warns and a new finding is an error (Edwin: "new findings need to be addressed"), and the old ones are listed in tools/GRANDFATHERED.yaml.
   # 2026-12-19, later: FEAT-0044 is built in project-os a2092db..9119609, pushed with green CI in both jobs, and synced here. Edwin decided the three open points the same day: a rule past its date is an error only under validate-docs.sh --release (TASK-0231, ADR-0011 amended), the pre-push hook refuses a commit that fails the docs checks (TASK-0226), and CI runs a failing test a second time (TASK-0227; REQ-0040 and ADR-0025 amended). TASK-0230 to TASK-0233 are done. TASK-0225 to TASK-0229 stay doing until the TST-0053 walk; then the independent review. The other repos get the changes at their next template sync.
@@ -163,6 +164,16 @@ items:
       goal: "Forward home for work that is wanted but unscheduled: deferred items descoped from a parent, and tracked-but-unplanned issues that belong to no active phase"
 
   features:
+    FEAT-0045:
+      file: docs/features/time-until-needed/FEAT-0045-An-Agent-Says-When-It-Will-Need-You-Again.md
+      status: doing
+      owner: user:edwin
+      phase: ""
+      requirements: []
+      tasks: [TASK-0239, TASK-0240]
+      tests: [TST-0054, TST-0055, TST-0056]
+      related: [FEAT-0041, FEAT-0042, REQ-0026, RISK-0006]
+      note: "PLANNED 2026-12-29 on Edwin's request ('file it and build the first version'). No phase: one feature. The feature note holds the file contract until ESTIMATES.md exists; project-os-cockpit FEAT-0189 reads it. The one-main-agent mechanism he also asked about is not part of it."
     FEAT-0044:
       file: docs/features/ci-survives-github/FEAT-0044-CI-Goes-Red-Only-For-A-Real-Failure.md
       status: doing
@@ -472,6 +483,14 @@ items:
   # Pruned: FEAT-0001 through FEAT-0006 (all done, PHASE-0001). Notes preserved under docs/features/.
 
   tasks:
+    TASK-0239:
+      file: docs/features/time-until-needed/plan/tasks/TASK-0239-An-Agent-States-And-Saves-When-It-Will-Need-You-Again.md
+      status: done
+      parent: FEAT-0045
+    TASK-0240:
+      file: docs/features/time-until-needed/plan/tasks/TASK-0240-The-Project-Line-Shows-The-Estimate-And-The-End-Of-The-Turn-Closes-It.md
+      status: done
+      parent: FEAT-0045
     TASK-0235:
       file: docs/features/ci-survives-github/plan/tasks/TASK-0235-A-Changed-Picture-Under-Docs-No-Longer-Stops-The-Validator.md
       status: done
@@ -556,14 +575,6 @@ items:
       file: docs/features/release-test/plan/tasks/TASK-0207-A-Step-Shared-By-Two-Platforms-May-Cite-A-Check-One-Of-Them-Tests.md
       status: done
       parent: ISS-0108
-    TASK-0200:
-      file: docs/features/claude-code-mod/plan/tasks/TASK-0200-A-File-Changed-From-The-Shell-Counts-As-A-Write-At-Close-Out.md
-      status: done
-      parent: FEAT-0041
-    TASK-0201:
-      file: docs/features/claude-code-mod/plan/tasks/TASK-0201-A-Session-On-The-Wrong-Model-Is-Named-At-Start.md
-      status: done
-      parent: FEAT-0041
     TASK-0202:
       file: docs/features/claude-code-mod/plan/tasks/TASK-0202-The-Project-Line-Above-The-Prompt.md
       status: done
@@ -2271,6 +2282,26 @@ items:
       related: [FEAT-0015, TASK-0060, ADR-0009, REQ-0019]
 
   tests:
+    TST-0055:
+      file: docs/features/time-until-needed/plan/tests/TST-0055-The-Estimate-Script-Saves-Revises-And-Finishes-A-Time.md
+      status: active
+      scope: feature
+      level: system
+      features: [FEAT-0045]
+      tasks: [TASK-0239, TASK-0240]
+    TST-0056:
+      file: docs/features/time-until-needed/plan/tests/TST-0056-The-Hand-Over-Reminder-Names-The-Estimate-Script-When-No-Time-Is-Saved.md
+      status: active
+      scope: feature
+      level: system
+      features: [FEAT-0045]
+      tasks: [TASK-0240]
+    TST-0054:
+      file: docs/tests/acceptance/TST-0054-An-Agent-Says-When-It-Will-Need-You-Again-And-Keeps-The-Time-Current.md
+      status: active
+      scope: feature
+      level: acceptance
+      features: [FEAT-0045]
     TST-0053:
       file: docs/tests/acceptance/TST-0053-A-Push-Gets-A-Docs-Verdict-And-A-Tests-Verdict-And-A-Flaky-Test-Is-Named.md
       status: active
@@ -2418,6 +2449,12 @@ items:
   workflows: {}
 
   changes:
+    CHG-20261229-An-Agent-Says-When-It-Will-Need-You-Again:
+      file: "docs/changes/CHG-20261229-An-Agent-Says-When-It-Will-Need-You-Again.md"
+      status: merged
+      features: [FEAT-0045]
+      tests: [TST-0054, TST-0055, TST-0056]
+      note: "TASK-0239 and TASK-0240. estimate.py, ESTIMATES.md, the project line and the end of the turn. Template ff8b5ab; synced here and to the cockpit."
     CHG-20260927-The-Length-Check-And-The-Release-Test-Prep-Skill:
       file: "docs/changes/CHG-20260927-The-Length-Check-And-The-Release-Test-Prep-Skill.md"
       status: merged
@@ -2714,13 +2751,13 @@ items:
 
 metrics:
   counts:
-    features_total: 44
+    features_total: 45
     features_done: 37
     phases_total: 11
     phases_done: 8
-    tasks_total: 237
-    tasks_done: 224
-    tests_total: 41
+    tasks_total: 239
+    tasks_done: 226
+    tests_total: 43
     tests_passing: 0
     tests_failing: 0
     issues_open: 14

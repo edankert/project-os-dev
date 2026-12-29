@@ -28,6 +28,7 @@ These files contain detailed rules. Read them when performing the related operat
 - Markdown formatting: tools/instructions/MARKDOWN.md
 - Acceptance tests and the release walk: tools/instructions/TESTING.md
 - Test runs and CI results you can watch: tools/instructions/TEST-RUNS.md
+- When the person is needed again (estimates): tools/instructions/ESTIMATES.md
 
 ## Skill playbooks (read before performing these operations)
 
