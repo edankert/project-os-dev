@@ -39,13 +39,13 @@ counters:
   REL: 0
   REQ: 40
   RISK: 10
-  TASK: 244
-  TST: 60
+  TASK: 245
+  TST: 61
   WF: 3
 
 focus:
   task: ""
-  feature: "FEAT-0046"
+  feature: "FEAT-0045"
   # 2026-12-29, later: FEAT-0046 is the focus: Edwin can talk to the main session at any time while helpers work (step 1 of the main-agent proposal, for all projects). TASK-0241 to TASK-0243 are done (project-os 1da37df, not pushed). FEAT-0046 stays doing: TST-0060, the review and the sync are open. It ends at a local commit in project-os and here; the sync waits for his word, after he has seen FEAT-0045's return times.
   # 2026-12-29: Edwin asked that agents say when he is needed again, and to build the first version. TASK-0239 and TASK-0240 are done (project-os ff8b5ab, synced here, not pushed). FEAT-0045 waits on his TST-0054 and the independent review. The cockpit's half is project-os-cockpit FEAT-0189. FEAT-0044 stays doing until the TST-0053 walk and its review.
   # 2026-12-19, newest: TASK-0235, TASK-0236 and TASK-0237 are done, in project-os 306770c, 67c5243 and 81d8a86 (green run 50515911914), and synced here. The Supernote repos hold the template's validator.
@@ -181,8 +181,8 @@ items:
       owner: user:edwin
       phase: ""
       requirements: []
-      tasks: [TASK-0239, TASK-0240, TASK-0244]
-      tests: [TST-0054, TST-0055, TST-0056]
+      tasks: [TASK-0239, TASK-0240, TASK-0244, TASK-0245]
+      tests: [TST-0054, TST-0055, TST-0056, TST-0061]
       related: [FEAT-0041, FEAT-0042, REQ-0026, RISK-0006]
       note: "PLANNED 2026-12-29 on Edwin's request ('file it and build the first version'). No phase: one feature. The feature note holds the file contract until ESTIMATES.md exists; project-os-cockpit FEAT-0189 reads it. The one-main-agent mechanism he also asked about is not part of it."
     FEAT-0044:
@@ -494,6 +494,10 @@ items:
   # Pruned: FEAT-0001 through FEAT-0006 (all done, PHASE-0001). Notes preserved under docs/features/.
 
   tasks:
+    TASK-0245:
+      file: docs/features/time-until-needed/plan/tasks/TASK-0245-The-Agent-Is-Reminded-To-Revise-Its-Estimate-When-A-Task-Finishes.md
+      status: done
+      parent: FEAT-0045
     TASK-0244:
       file: docs/features/time-until-needed/plan/tasks/TASK-0244-The-Estimate-History-Leaves-Out-Waiting-And-Marks-A-Stopped-Job.md
       status: done
@@ -2324,6 +2328,13 @@ items:
       scope: feature
       level: acceptance
       features: [FEAT-0046]
+    TST-0061:
+      file: docs/features/time-until-needed/plan/tests/TST-0061-The-Agent-Is-Reminded-To-Revise-Its-Estimate-When-Work-Finishes.md
+      status: active
+      scope: feature
+      level: system
+      features: [FEAT-0045]
+      tasks: [TASK-0245]
     TST-0055:
       file: docs/features/time-until-needed/plan/tests/TST-0055-The-Estimate-Script-Saves-Revises-And-Finishes-A-Time.md
       status: active
@@ -2491,6 +2502,12 @@ items:
   workflows: {}
 
   changes:
+    CHG-20261229-The-Agent-Is-Reminded-To-Revise-Its-Estimate:
+      file: "docs/changes/CHG-20261229-The-Agent-Is-Reminded-To-Revise-Its-Estimate.md"
+      status: merged
+      features: [FEAT-0045]
+      tests: [TST-0061]
+      note: "TASK-0245. HC-016 asks the main session to revise its open estimate. Template b9a5583; not pushed, not synced to any repo."
     CHG-20261229-The-Line-Above-The-Prompt-Never-Shows-A-Passed-Time:
       file: "docs/changes/CHG-20261229-The-Line-Above-The-Prompt-Never-Shows-A-Passed-Time.md"
       status: merged
@@ -2809,9 +2826,9 @@ metrics:
     features_done: 37
     phases_total: 11
     phases_done: 8
-    tasks_total: 243
-    tasks_done: 230
-    tests_total: 46
+    tasks_total: 244
+    tasks_done: 231
+    tests_total: 47
     tests_passing: 0
     tests_failing: 0
     issues_open: 14

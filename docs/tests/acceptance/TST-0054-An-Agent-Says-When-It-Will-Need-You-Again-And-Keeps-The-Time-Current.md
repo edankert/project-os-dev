@@ -44,7 +44,7 @@ A synced project-os repo, and Claude Code started in a plain terminal, not a coc
 ## Expect
 
 - Step 2: the message says when you are needed again as a clock time with a range, and what might need you sooner. The line shows the same time, such as "back ~14:40".
-- Step 3: the agent has corrected the time, or says it still holds.
+- Step 3: the agent has corrected the time, or says it still holds. It does so also when a background helper did that part (TASK-0245).
 - Step 4: the line no longer shows a time.
 
 ## Not this check
