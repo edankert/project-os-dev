@@ -5,6 +5,9 @@
 # (handover-reminder.sh) speaks at call N and every 2N after it, counting only
 # the main session's own calls in the current turn, and a Code Mode script
 # once whatever it calls inside; the pin hook
+# (main-edit-warning.sh, HC-015) warns once per turn at the main session's
+# fourth edit call to code files or its first over 80 lines (project-os-dev
+# TASK-0243); the pin hook
 # (agent-model-pin.sh) gives a hand-over the model the routing table names for
 # the main session's model, learned from a fake transcript, ANTHROPIC_MODEL or
 # fake settings files, and denies a call that passes another model (TST-0119,
@@ -45,6 +48,8 @@ hint="$(printf '{"prompt":"x"}' | CLAUDE_PROJECT_DIR="$TMP/doing" bash "$HOOKS/m
 check "hint, execution state: keeps the '(execution):' shape the plugin parses" grep -qF "is 'doing', phase PHASE-0001 (execution): " <<<"$hint"
 check "hint, execution state: names 'implementer', 'closer' and 'scout'" \
   bash -c 'grep -qF "'"'"'implementer'"'"'" <<<"$0" && grep -qF "'"'"'closer'"'"'" <<<"$0" && grep -qF "'"'"'scout'"'"'" <<<"$0"' "$hint"
+check "hint, execution state: states the two-minute rule and ends the turn" \
+  bash -c 'grep -qF "over about two minutes goes to a background helper" <<<"$0" && grep -qF "then end your turn" <<<"$0"' "$hint"
 check "hint, execution state: still sends an ambiguous ask to the 'planner'" grep -qF "'planner'" <<<"$hint"
 lines=$(printf '%s\n' "$hint" | wc -l | tr -d ' ')
 check "hint, execution state: within 3 lines and 600 characters ($lines lines, ${#hint} chars)" test "$lines" -le 3 -a "${#hint}" -le 600
@@ -63,6 +68,7 @@ out="$(remind s1 p1)"
 check "reminder: speaks at call 15" grep -qF "this turn has made 15 tool calls in the main session" <<<"$out"
 check "reminder: speaks as PostToolUse additionalContext" grep -qF '"hookEventName": "PostToolUse", "additionalContext"' <<<"$out"
 check "reminder: names the three agents" grep -qF "hand it to 'implementer', 'closer' or 'scout' now" <<<"$out"
+check "reminder: says to run it in the background and end the turn" grep -qF "run it in the background and end your turn" <<<"$out"
 check "reminder: its output is JSON" python3 -c 'import json,sys; json.loads(sys.argv[1])' "$out"
 silent=1
 for i in $(seq 16 44); do [ -z "$(remind s1 p1)" ] || silent=0; done
@@ -127,6 +133,168 @@ printf 'gitdir: /x/.git/worktrees/two\n' > "$EST/.git"
 out="$(speak e4)"
 check "reminder, a second git worktree: does not name estimate.py" bash -c 'grep -qF "tool calls" <<<"$0" && ! grep -qF estimate.py <<<"$0"' "$out"
 rm "$EST/.git"
+
+# -- HC-016: the estimate reminder (project-os-dev TASK-0245) ------------------
+ER="$TMP/er"; mkdir -p "$ER"
+NOTE="$ER/docs/features/x/plan/tasks/TASK-0001-a.md"
+ERF() { printf '%s/.project-os/estimates/%s.json' "$ER" "$1"; }
+# open_est <session> [minutes since the save]: an estimate by estimate.py itself,
+# 30 minutes (20-45), dated back.
+open_est() {
+  python3 "$ROOT/tools/scripts/estimate.py" --repo-root "$ER" --session "$1" --minutes 30 --range 20-45 >/dev/null
+  age_est "$1" "${2:-18}"
+}
+# age_est <session> <minutes>: date the last save back, and forget any reminder.
+age_est() {
+  rm -f "$ER/.project-os/estimates/$1.reminded"
+  python3 - "$(ERF "$1")" "$2" <<'PY'
+import json, sys, time
+path, ago = sys.argv[1], int(sys.argv[2])
+data = json.load(open(path))
+data["updated"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() - ago * 60))
+json.dump(data, open(path, "w"), indent=1)
+PY
+}
+remind_est() { CLAUDE_PROJECT_DIR="$ER" bash "$HOOKS/estimate-reminder.sh"; }
+# note_prompt <session> <summary> [prefix] [extra json key, value]
+note_prompt() {
+  python3 - "$@" <<'PY' | remind_est
+import json, sys
+session, summary = sys.argv[1:3]
+prefix = sys.argv[3] if len(sys.argv) > 3 else ""
+body = "<task-notification>\n<task-id>a1</task-id>\n<status>completed</status>\n<summary>%s</summary>\n</task-notification>" % summary
+data = {"session_id": session, "prompt_id": "p", "hook_event_name": "UserPromptSubmit", "prompt": prefix + body}
+if len(sys.argv) > 5:
+    data[sys.argv[4]] = sys.argv[5]
+print(json.dumps(data, separators=(",", ":")))
+PY
+}
+helper() { note_prompt "$1" 'Agent "Implement TASK-0001" finished'; }
+# edited <session> <old> <new> [shape] [file] [tool] [extra key, value]: a
+# PostToolUse input. Shapes: patch (a direct call), bare (no patch, as a call
+# from a Code Mode script may report), create (a Write of a new file).
+edited() {
+  python3 - "$@" <<'PY' | remind_est
+import json, sys
+session, old, new, shape, path, tool = (sys.argv[1:] + [None] * 6)[:6]
+shape, tool = shape or "patch", tool or "Edit"
+ti = {"file_path": path}
+ti.update({"content": new} if tool == "Write" else {"old_string": old, "new_string": new})
+resp = {"filePath": path, "userModified": False}
+if shape == "create":
+    resp = {"type": "create", "filePath": path, "content": new, "structuredPatch": []}
+elif shape == "patch":
+    lines = [" id: TASK-0001"] + ["-" + l for l in old.split("\n")] + ["+" + l for l in new.split("\n")]
+    resp.update(originalFile=old, structuredPatch=[{"oldStart": 1, "lines": lines}])
+data = {"session_id": session, "hook_event_name": "PostToolUse", "tool_name": tool, "tool_input": ti, "tool_response": resp}
+if len(sys.argv) > 8:
+    data[sys.argv[7]] = sys.argv[8]
+print(json.dumps(data, separators=(",", ":")))
+PY
+}
+done_edit() { edited "$1" 'status: doing' 'status: done' "${2:-patch}" "$NOTE"; }
+says() { grep -qF -- "$2" <<<"$1"; }
+
+open_est h1
+before="$(cat "$(ERF h1)")"
+out="$(helper h1)"
+check "estimate reminder: a finished helper brings it" says "$out" "project-os: A helper finished. The saved time is back ~"
+check "estimate reminder: it is UserPromptSubmit additionalContext, as JSON" python3 -c 'import json,sys; o=json.loads(sys.argv[1])["hookSpecificOutput"]; assert o["hookEventName"]=="UserPromptSubmit" and o["additionalContext"]' "$out"
+check "estimate reminder: names the three local times and the age of the save" python3 - "$out" "$(ERF h1)" <<'PY'
+import calendar, json, sys, time
+data = json.load(open(sys.argv[2]))
+def clock(key):
+    then = time.localtime(calendar.timegm(time.strptime(data[key], "%Y-%m-%dT%H:%M:%SZ")))
+    return time.strftime("%H:%M" if then[:3] == time.localtime()[:3] else "%a %H:%M", then)
+want = "back ~%s (%s–%s), last set 18 min ago" % (clock("back"), clock("earliest"), clock("latest"))
+assert want in json.loads(sys.argv[1])["hookSpecificOutput"]["additionalContext"], want
+PY
+check "estimate reminder: says how to revise, or that it still holds" says "$out" "Revise it with python3 tools/scripts/estimate.py --minutes N --range LO-HI, or say that it still holds."
+check "estimate reminder: the estimate file is left as it was" test "$(cat "$(ERF h1)")" = "$before"
+out="$(helper h1)"; check "estimate reminder: a second helper seconds later says nothing" test -z "$out"
+printf '%s\n' "$(($(date +%s) - 180))" > "$ER/.project-os/estimates/h1.reminded"
+out="$(helper h1)"; check "estimate reminder: it speaks again three minutes later, also with nothing saved" says "$out" "A helper finished."
+open_est h2 1; out="$(helper h2)"; check "estimate reminder: silent for an estimate saved a minute ago" test -z "$out"
+age_est h2 3; out="$(helper h2)"; check "estimate reminder: speaks three minutes after the save" says "$out" "last set 3 min ago"
+open_est h3; out="$(note_prompt h3 'Dynamic workflow "review" completed')"
+check "estimate reminder: a finished workflow is a helper" says "$out" "A helper finished."
+open_est h4
+out="$(note_prompt h4 'Background command "npm test" completed (exit code 0)')"
+check "estimate reminder: a background shell command is not a helper" test -z "$out"
+out="$(note_prompt h4 'Monitor event: "the log"')"; check "estimate reminder: a monitor's event is not a helper" test -z "$out"
+out="$(printf '{"session_id":"h4","hook_event_name":"UserPromptSubmit","prompt":"how far is it?"}' | remind_est)"
+check "estimate reminder: an ordinary prompt brings none" test -z "$out"
+out="$(note_prompt h4 'Agent "x" finished' 'What does this mean: ')"
+check "estimate reminder: a prompt that only quotes a notification brings none" test -z "$out"
+out="$(note_prompt h4 'Agent "x" finished' '' agent_id a9)"
+check "estimate reminder: a sub-agent's prompt is silent" test -z "$out"
+for off in 0 off; do
+  out="$(PROJECT_OS_ESTIMATE_REMINDER=$off helper h4)"; check "estimate reminder: PROJECT_OS_ESTIMATE_REMINDER=$off turns it off" test -z "$out"
+done
+out="$(helper h4)"; check "estimate reminder: and none of those used up the reminder" says "$out" "A helper finished."
+out="$(helper h-none)"; check "estimate reminder: no estimate, no reminder" test -z "$out"
+open_est h5; python3 "$ROOT/tools/scripts/estimate.py" --repo-root "$ER" --session h5 --finish
+age_est h5 18; out="$(helper h5)"; check "estimate reminder: a finished estimate brings none" test -z "$out"
+open_est h6; python3 - "$(ERF h6)" <<'PY'
+import json, sys, time
+data = json.load(open(sys.argv[1]))
+for key, ago in (("earliest", 30), ("back", 20), ("latest", 10)):
+    data[key] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() - ago * 60))
+json.dump(data, open(sys.argv[1], "w"), indent=1)
+PY
+out="$(helper h6)"
+check "estimate reminder: a passed latest time is said to have passed" says "$out" "), has passed; it was last set 18 min ago."
+check "estimate reminder: and then it does not offer that the time still holds" bash -c '! grep -qF "still holds" <<<"$0"' "$out"
+open_est h7; printf 'gitdir: /x/.git/worktrees/two\n' > "$ER/.git"
+out="$(helper h7)"; check "estimate reminder: silent in a second git worktree" test -z "$out"
+rm "$ER/.git"
+
+open_est t1; out="$(done_edit t1)"
+check "estimate reminder: a task note set to done brings it" says "$out" "project-os: A task is done. The saved time is back ~"
+check "estimate reminder: as PostToolUse additionalContext" python3 -c 'import json,sys; assert json.loads(sys.argv[1])["hookSpecificOutput"]["hookEventName"]=="PostToolUse"' "$out"
+open_est t2; out="$(done_edit t2 bare)"
+check "estimate reminder: also for an edit that reports no patch" says "$out" "A task is done."
+open_est t3; out="$(edited t3 $'a: 1\nstatus: review\nb' $'a: 1\nstatus: "done"  # ok\nb' bare "$NOTE")"
+check "estimate reminder: no patch, a longer edit, a quoted value with a comment" says "$out" "A task is done."
+open_est t4; out="$(edited t4 'doing' 'done' patch "$NOTE")"
+check "estimate reminder: a patch without its added line stays quiet" test -z "$out"
+out="$(edited t4 'status: doing' $'status: done' patch "$NOTE" Write)"
+check "estimate reminder: a Write that changes the status brings it" says "$out" "A task is done."
+open_est t5
+for case in "patch|status: done|status: done" "bare|status: done|status: done" "patch|status: doing|status: review" "bare|status: doing|status: review" \
+  "bare|x|status: done is what that means" "bare|- [ ] box|- [x] box"; do
+  IFS='|' read -r shape old new <<<"$case"
+  out="$(edited t5 "$old" "$new" "$shape" "$NOTE")"
+  check "estimate reminder: no transition to done, $shape, '$old' to '$new'" test -z "$out"
+done
+out="$(edited t5 '' 'status: done' create "$NOTE" Write)"
+check "estimate reminder: a new note written as done brings none" test -z "$out"
+out="$(edited t5 'status: doing' 'status: done' patch "$ER/docs/issues/ISS-0001-a.md")"
+check "estimate reminder: an issue note is not a task note" test -z "$out"
+out="$(edited t5 'status: doing' 'status: done' patch "$NOTE" Bash)"
+check "estimate reminder: another tool brings none" test -z "$out"
+out="$(edited t5 'status: doing' 'status: done' patch "$NOTE" Edit agent_id a9)"
+check "estimate reminder: a sub-agent setting a task done is silent" test -z "$out"
+out="$(done_edit t5)"; check "estimate reminder: and the main session's edit then speaks" says "$out" "A task is done."
+out="$(helper t5)"; check "estimate reminder: a helper finishing seconds after a done task says nothing more" test -z "$out"
+out="$(done_edit t-none)"; check "estimate reminder: a task done without an estimate brings none" test -z "$out"
+err="$(printf 'not json' | remind_est 2>&1)"; rc=$?
+check "estimate reminder: bad input fails open" test "$rc" -eq 0 -a -z "$err"
+open_est f1; printf '{"finished": nul' > "$(ERF f1)"
+err="$(helper f1 2>&1)"; rc=$?
+check "estimate reminder: a damaged estimate file fails open" test "$rc" -eq 0 -a -z "$err"
+open_est f2; mkdir -p "$TMP/nopy"; printf '#!/bin/sh\nexit 127\n' > "$TMP/nopy/python3"; chmod +x "$TMP/nopy/python3"
+input="$(printf '{"session_id":"f2","prompt":"<task-notification><summary>Agent \\"x\\" finished</summary>"}')"
+err="$(PATH="$TMP/nopy:$PATH" remind_est <<<"$input" 2>&1)"; rc=$?
+check "estimate reminder: a python3 that does not run fails open" test "$rc" -eq 0 -a -z "$err"
+check "estimate reminder: (the same input speaks with python3)" says "$(remind_est <<<"$input")" "A helper finished."
+check "hooks.json: estimate-reminder.sh runs on UserPromptSubmit and on PostToolUse Write|Edit, and nowhere else" python3 - "$ROOT/tools/adapters/claude-code/hooks.json" <<'PY'
+import json, sys
+hooks = json.load(open(sys.argv[1]))["hooks"]
+got = sorted((e, g.get("matcher", "")) for e in hooks for g in hooks[e] for h in g["hooks"] if "estimate-reminder.sh" in h["command"])
+assert got == [("PostToolUse", "Write|Edit"), ("UserPromptSubmit", "")], got
+PY
+check "estimate-reminder.sh is executable" test -x "$HOOKS/estimate-reminder.sh"
 
 # -- The generator writes five agents -----------------------------------------
 GEN="$TMP/gen"; mkdir -p "$GEN/tools/skills"
@@ -316,6 +484,125 @@ hooks = json.load(open(sys.argv[1]))["hooks"]
 groups = [g for g in hooks.get(sys.argv[3], []) if g.get("matcher", "") == sys.argv[4]]
 sys.exit(0 if any(sys.argv[2] in h.get("command", "") for g in groups for h in g.get("hooks", [])) else 1)
 PY
+
+# -- HC-015: the main session's own code edits (project-os-dev TASK-0243) --------
+check "hooks.json: main-edit-warning.sh runs on PreToolUse for Write|Edit" python3 - "$ROOT/tools/adapters/claude-code/hooks.json" <<'PY'
+import json, sys
+hooks = json.load(open(sys.argv[1]))["hooks"]
+groups = [g for g in hooks["PreToolUse"] if g.get("matcher") == "Write|Edit"]
+sys.exit(0 if any("main-edit-warning.sh" in h["command"] for g in groups for h in g["hooks"]) else 1)
+PY
+check "main-edit-warning.sh is executable" test -x "$HOOKS/main-edit-warning.sh"
+
+PROJ="$TMP/proj"; OUTSIDE="$TMP/outside"; PLACE="$TMP/placeholder"; EDITS="$TMP/edits"
+mkdir -p "$PROJ/src" "$PROJ/docs" "$OUTSIDE" "$PLACE" "$EDITS"
+printf 'template:\n  replace_me: false\nfocus:\n  task: "TASK-0001"\n' > "$PROJ/SNAPSHOT.yaml"
+printf 'template:\n  replace_me: true\n' > "$PLACE/SNAPSHOT.yaml"
+# payload <session> <prompt> <file> <tool> <old or content> <new> [extra json]
+payload() {
+  python3 - "$@" <<'PY'
+import json, sys
+session, prompt, path, tool, a, b = sys.argv[1:7]
+ti = {"file_path": path}
+ti.update({"content": a} if tool == "Write" else {"old_string": a, "new_string": b})
+o = {"session_id": session, "prompt_id": prompt, "tool_name": tool, "tool_input": ti, "hook_event_name": "PreToolUse"}
+if len(sys.argv) > 7:
+    o.update(json.loads(sys.argv[7]))
+print(json.dumps(o))
+PY
+}
+# hookrun [hooks-dir]: the warning on the payload from stdin, in $PROJ.
+hookrun() { env -u PROJECT_OS_MAIN_EDITS TMPDIR="$EDITS" CLAUDE_PROJECT_DIR="$PROJ" ${SET:+"$SET"} bash "${1:-$HOOKS}/main-edit-warning.sh"; }
+# edit_call <session> <prompt> [file] [extra json]: a one-line Edit.
+edit_call() { payload "$1" "$2" "${3:-$PROJ/src/a.py}" Edit a b ${4:+"$4"} | hookrun; }
+# lines <n>: n lines of text.
+lines_of() { seq 1 "$1"; }
+# calls <session> <prompt> <n> [file] [extra json]: the output of n edit calls.
+calls() { local i; for i in $(seq 1 "$3"); do edit_call "$1" "$2" "${4:-}" "${5:-}"; done; }
+
+out="$(calls m1 p1 3)"; check "edit warning: silent for the first three edit calls" test -z "$out"
+out="$(edit_call m1 p1)"
+check "edit warning: speaks at the fourth" grep -qF "code edits by the main session in this turn: 4." <<<"$out"
+check "edit warning: says to hand over to a background implementer and end the turn" \
+  bash -c 'grep -qF "background '"'"'implementer'"'"' with the task note" <<<"$0" && grep -qF "end your turn" <<<"$0" && grep -qF "nearly finished" <<<"$0"' "$out"
+check "edit warning: is PreToolUse additionalContext with no permissionDecision" python3 - "$out" <<'PY'
+import json, sys
+o = json.loads(sys.argv[1])
+h = o["hookSpecificOutput"]
+sys.exit(0 if sorted(o) == ["hookSpecificOutput"] and sorted(h) == ["additionalContext", "hookEventName"] and h["hookEventName"] == "PreToolUse" else 1)
+PY
+out="$(calls m1 p1 4)"; check "edit warning: once per turn, the fifth and later are silent" test -z "$out"
+out="$(calls m1 p2 3)"; check "edit warning: a new prompt_id starts the count again" test -z "$out"
+out="$(edit_call m1 p2)"; check "edit warning: and warns again at its fourth" grep -qF "in this turn: 4." <<<"$out"
+out="$(calls m2 p1 6 "" '{"agent_id":"a1"}')"; check "edit warning: a sub-agent's edits are silent" test -z "$out"
+out="$(calls m2 p1 3)"; check "edit warning: and were not counted" test -z "$out"
+out="$(calls m3 p1 6 "$PROJ/docs/x.md")"; check "edit warning: an exempt path is silent" test -z "$out"
+out="$(calls m3 p1 6 "$PROJ/SNAPSHOT.yaml")"; check "edit warning: SNAPSHOT.yaml is silent" test -z "$out"
+out="$(calls m3 p1 6 "$OUTSIDE/a.py")"; check "edit warning: a file outside every project-os repo is silent" test -z "$out"
+out="$(calls m3 p1 6 "$PLACE/a.py")"; check "edit warning: a template placeholder repo is silent" test -z "$out"
+out="$(calls m3 p1 3)"; check "edit warning: none of those were counted" test -z "$out"
+out="$(calls m4 p1 4 "" '{"tool_use_id":"repl_0000-1"}')"
+check "edit warning: edits inside a Code Mode script count" grep -qF "in this turn: 4." <<<"$out"
+out="$(payload m5 p1 "$PROJ/src/a.py" Write "$(lines_of 80)" "" | hookrun)"
+check "edit warning: a Write of 80 lines is small" test -z "$out"
+out="$(payload m6 p1 "$PROJ/src/a.py" Write "$(lines_of 81)" "" | hookrun)"
+check "edit warning: a Write of 81 lines warns at the first call" grep -qF "in this turn: 1." <<<"$out"
+out="$(payload m7 p1 "$PROJ/src/a.py" Edit "$(lines_of 40)" "$(lines_of 40)" | hookrun)"
+check "edit warning: an Edit of 40 old and 40 new lines is small" test -z "$out"
+out="$(payload m8 p1 "$PROJ/src/a.py" Edit "$(lines_of 41)" "$(lines_of 40)" | hookrun)"
+check "edit warning: old and new text count together" grep -qF "in this turn: 1." <<<"$out"
+out="$(payload m9 p1 "$PROJ/src/a.py" Write "$(for i in $(seq 1 100); do printf '%s' 'print("\n") '; done)" "" | hookrun)"
+check "edit warning: a literal backslash-n in the code is not a new line" test -z "$out"
+out="$(payload m10 p1 "$PROJ/src/a.py" Write 'uses "agent_id" here' "" | { calls m10 p1 3 >/dev/null; hookrun; })"
+check "edit warning: text quoting \"agent_id\" is not a sub-agent's call" grep -qF "in this turn: 4." <<<"$out"
+out="$(SET=PROJECT_OS_MAIN_EDITS=0 calls z1 p1 8)"; check "edit warning: PROJECT_OS_MAIN_EDITS=0 turns it off" test -z "$out"
+out="$(payload z2 p1 "$PROJ/src/a.py" Write "$(lines_of 200)" "" | SET=PROJECT_OS_MAIN_EDITS=0 hookrun)"
+check "edit warning: =0 turns off the line limit too" test -z "$out"
+err="$(SET=PROJECT_OS_MAIN_EDITS=off calls z3 p1 8 2>&1)"; check "edit warning: a value that is not a number turns it off, quietly" test -z "$err"
+out="$(SET=PROJECT_OS_MAIN_EDITS=1 calls z4 p1 1)"; check "edit warning: =1 is silent at the first call" test -z "$out"
+out="$(SET=PROJECT_OS_MAIN_EDITS=1 edit_call z4 p1)"; check "edit warning: =1 speaks at the second" grep -qF "in this turn: 2." <<<"$out"
+err="$(printf 'not json' | hookrun 2>&1)"; rc=$?
+check "edit warning: bad input fails open" test "$rc" -eq 0 -a -z "$err"
+out="$(python3 -c 'import json,sys; print(json.dumps({"session_id": "t1", "prompt_id": "p1", "tool_name": "Write", "tool_input": {"file_path": sys.argv[1], "content": "x\n" * 80}}))' "$PROJ/src/a.py" | hookrun)"
+check "edit warning: 80 lines ending with a newline are still 80" test -z "$out"
+mkdir -p "$TMP/nojq"; printf '#!/bin/sh\nexit 127\n' > "$TMP/nojq/jq"; chmod +x "$TMP/nojq/jq"
+err="$(for i in 1 2 3 4 5; do payload j1 p1 "$PROJ/src/a.py" Edit a b | PATH="$TMP/nojq:$PATH" hookrun 2>&1; done)"
+check "edit warning: a jq that does not run leaves it silent" test -z "$err"
+err="$(payload w2 p1 "$PROJ/src/a.py" Write "$(lines_of 200)" "" | SET=TMPDIR="$TMP/no-such-dir" hookrun 2>&1)"
+check "edit warning: unsaved state stays silent even for a long edit" test -z "$err"
+for missing in session_id prompt_id; do
+  err="$(for i in 1 2 3 4 5; do payload q1 p1 "$PROJ/src/a.py" Edit a b | python3 -c 'import json,sys; o=json.load(sys.stdin); del o[sys.argv[1]]; print(json.dumps(o))' "$missing" | hookrun 2>&1; done)"
+  check "edit warning: input without $missing is silent" test -z "$err"
+done
+err="$(SET=TMPDIR="$TMP/no-such-dir" calls w1 p1 6 2>&1)"; rc=$?
+check "edit warning: a state file it cannot write gives exit 0 and no output" test "$rc" -eq 0 -a -z "$err"
+printf 'p1 junk 0\n' > "$EDITS/project-os-main-edits-c1"
+err="$(calls c1 p1 1 2>&1)"; check "edit warning: a damaged state file starts again, quietly" test -z "$err"
+out="$(calls c1 p1 3)"; check "edit warning: and counts from there" grep -qF "in this turn: 4." <<<"$out"
+calls '../evil/id' p1 1 >/dev/null
+check "edit warning: a session id is sanitised before it names a file" test -f "$EDITS/project-os-main-edits-.._evil_id"
+# Built in Python: 1 MB of text is more than a command line can carry.
+python3 -c 'import json,sys; print(json.dumps({"session_id": "big", "prompt_id": "p1", "tool_name": "Write", "tool_input": {"file_path": sys.argv[1], "content": ("x" * 99 + "\n") * 10500}}))' "$PROJ/src/a.py" > "$TMP/big.json"
+check "edit warning: the large payload is over 1 MB" test "$(wc -c < "$TMP/big.json")" -gt 1000000
+start=$(python3 -c 'import time; print(time.time())')
+out="$(hookrun < "$TMP/big.json")"
+took=$(python3 -c 'import sys,time; print("%.2f" % (time.time() - float(sys.argv[1])))' "$start")
+check "edit warning: a 1 MB Write is judged in under 2 s (took ${took}s)" \
+  bash -c 'grep -qF "in this turn: 1." <<<"$0" && python3 -c "import sys; sys.exit(0 if float(sys.argv[1]) < 2 else 1)" "$1"' "$out" "$took"
+
+# HC-001 and HC-015 read one list of exempt paths. Without that file both allow.
+gate() { printf '{"tool_input":{"file_path":"%s"}}' "$1" | CLAUDE_PROJECT_DIR="$PROJ" bash "${2:-$HOOKS}/document-first-gate.sh"; }
+NOFOCUS="$TMP/nofocus"; mkdir -p "$NOFOCUS/docs"; printf 'focus:\n  task: ""\n' > "$NOFOCUS/SNAPSHOT.yaml"
+check "gate: a code file with no focus is denied" grep -qF '"deny"' <<<"$(gate "$NOFOCUS/a.py")"
+check "gate: an exempt path is allowed" test -z "$(gate "$NOFOCUS/docs/a.py")"
+check "gate: a placeholder repo is allowed" test -z "$(gate "$PLACE/a.py")"
+BARE="$TMP/barehooks"; cp -R "$HOOKS" "$BARE"; rm "$BARE/shared/code-path.sh"
+NOSNAP="$TMP/nosnap"; mkdir -p "$NOSNAP"
+err="$(cd "$NOSNAP" && printf '{"tool_input":{"file_path":"src/a.py"}}' | CLAUDE_PROJECT_DIR="$NOSNAP" bash "$HOOKS/document-first-gate.sh" 2>&1)"
+check "gate: a relative path in a session without SNAPSHOT.yaml is allowed" test -z "$err"
+err="$(gate "$NOFOCUS/a.py" "$BARE" 2>&1)"; check "gate: without shared/code-path.sh the edit is allowed" test -z "$err"
+err="$(for i in 1 2 3 4 5; do payload s1 p1 "$PROJ/src/a.py" Edit a b | hookrun "$BARE" 2>&1; done)"
+check "edit warning: without shared/code-path.sh it is silent" test -z "$err"
 
 # -- --install-hooks adds the template's missing hooks to an existing key -------
 # A hook added to hooks.json used to reach no repo that already had a hooks key:

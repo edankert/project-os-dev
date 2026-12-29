@@ -71,6 +71,19 @@ done <<< "$SITES"
 stale="$(cd "$ROOT" && grep -rnE 'stop and present resolution options|require explicit user confirmation|stop and request explicit user confirmation|Present the list to the user for decision|document it and discuss before proceeding|stop and return the ambiguities|Stop for user decision' tools/instructions tools/skills tools/scripts/generate-adapters.py docs/PHASES.md 2>/dev/null || true)"
 check "no stop-point still carries its own phrasing" "$([[ -z "$stale" ]]; echo $?)" "$stale"
 
+# -- the hand-over rule (project-os-dev TASK-0241) ----------------------------
+for words in "The main session stays free to talk" \
+             "Work over about two minutes goes to a background helper" \
+             "then end the turn (not a pause)" \
+             "One helper at a time writes in a repository, any number read; a second writing job waits, and you tell the user."; do
+  grep -qF "$words" "$ROOT/$HOME_FILE"
+  check "$HOME_FILE says: $words" "$?"
+done
+# The old limit, spelled in two halves so that this file does not contain it.
+OLD_LIMIT="ten tool"" calls"
+old="$(cd "$ROOT" && grep -rniF --exclude-dir=__pycache__ --exclude-dir=node_modules --exclude-dir=.venv --exclude-dir=types "$OLD_LIMIT" tools .claude .codex .cursor 2>/dev/null | cut -c1-120)"
+check "no text still gives the old hand-over limit" "$([[ -z "$old" ]]; echo $?)" "$old"
+
 # -- 3. the generated planner matches the generator ---------------------------
 if command -v python3 >/dev/null 2>&1; then
   out="$(python3 "$ROOT/tools/scripts/generate-adapters.py" --repo-root "$ROOT" --check 2>&1)"

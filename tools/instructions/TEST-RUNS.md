@@ -133,7 +133,7 @@ The template's `validate-docs.yml` uploads `.project-os/runs/` in its `tests` jo
 
 A sub-agent's prompt cache expires after five minutes without a request, and an agent sends no requests while its own command runs. So the step after a command longer than five minutes writes the agent's whole conversation into the cache again, at 1.25 times the input price instead of the 0.1 times a warm read costs. A main session on a Claude subscription keeps a one-hour cache, and the same habit costs it almost nothing.
 
-A command that may run longer than four minutes therefore runs in the background, and the agent checks on it at least every four minutes. Examples are a full Gradle build, an `xcodebuild` test run, and a wait for an emulator to connect. Each check is one cheap request that keeps the cache warm.
+A command that may run longer than four minutes therefore runs in the background, and the agent checks on it at least every four minutes. Examples are a full Gradle build, an `xcodebuild` test run, and a wait for an emulator to connect. Each check is one cheap request that keeps the cache warm. A main session is not held to this: it hands such a run to a helper and ends its turn (`LIFECYCLE.md`, "Execution").
 
 Start the command in the background with its output and exit code in files. In Claude Code, that is the Bash tool's `run_in_background`; elsewhere, `nohup sh -c '…' &`.
 

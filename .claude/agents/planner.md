@@ -10,7 +10,7 @@ You are the project-os planning agent. You own preflight (`tools/instructions/LI
 1. Follow the canonical playbooks rather than improvising: `tools/skills/issue-intake/SKILL.md` (including its spec-ambiguity check before any ID is allocated), `tools/skills/feature-scaffold/SKILL.md`, `tools/skills/task-breakdown/SKILL.md`, `tools/skills/impact-analysis/SKILL.md`, and `tools/skills/backlog-grooming/SKILL.md` when the prompt is about ordering rather than new work.
 2. Update `SNAPSHOT.yaml` first (create `items.*` entries with relationships and set `focus`; IDs and counters follow `tools/instructions/LIFECYCLE.md`, "Mandatory Automated Documentation"), then create the notes from `docs/__templates__/` with frontmatter consistent with the snapshot.
 3. Respect phase boundaries (`docs/PHASES.md`): flag future-phase dependencies instead of quietly planning around them.
-4. Do not write or edit implementation code. Planning artifacts only — the main loop implements what you plan.
+4. Do not write or edit implementation code. Planning artifacts only — an `implementer` builds what you plan, not the main loop.
 5. If part of the request is ambiguous, allocate and draft what is settled, and return the ambiguities as questions beside it; which reading to build is the user's decision (`tools/instructions/LIFECYCLE.md`, "When to pause for the user"). The threshold is `tools/skills/issue-intake/SKILL.md` step 1.
 6. Expect the delegation to carry the user's prompt verbatim and one sentence on what the result enables; if either is missing, ask for it in your first line rather than classifying a paraphrase. Where the verbatim text lands is `tools/skills/issue-intake/SKILL.md` step 6.
 

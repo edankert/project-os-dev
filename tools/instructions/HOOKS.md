@@ -12,7 +12,7 @@ tags: [instructions, hooks]
 
 These contracts define the checks every project-os workflow must perform at key lifecycle points, independent of which LLM tool drives the session. Each contract states the trigger, the project-os rule it enforces, the check logic, and the failure behavior; `../adapters/<tool>/ADAPTER.md` documents how a given tool implements it. The Claude Code and Codex adapters implement the first eight as session hooks (`../adapters/claude-code/hooks/` and `../adapters/codex/hooks/`). Their tool payloads and support differ, as each adapter documents. The generic path uses `AGENTS.md` instructions plus `tools/agents/*.sh`; pre-commit and CI remain the backstop.
 
-Contract IDs are `HC-001`..`HC-014`. (Earlier revisions of this file used `CHC-00x` codes; the mapping is at the end for downstream docs that still cite them.)
+Contract IDs are `HC-001`..`HC-016`. (Earlier revisions of this file used `CHC-00x` codes; the mapping is at the end for downstream docs that still cite them.)
 
 ## HC-001: Document-first gate
 
@@ -75,6 +75,7 @@ Contract IDs are `HC-001`..`HC-014`. (Earlier revisions of this file used `CHC-0
 ## HC-006: Close-out check
 
 - Trigger: a stop that follows a write. The two halves differ on purpose: the HC-007 validation below runs on **every** stop, because a broken docs invariant is a failure and not a reminder; the focus half runs only when the session has written a file since its last block.
+- The one exception: while a helper is still running, the Stop hook does none of this. It runs no snapshot sync, no HC-007 validation and no focus check, lets the stop through and leaves the write marker in place. A helper is a sub-agent, or a workflow of sub-agents: an entry of the Stop input's `background_tasks` with `type` `subagent` or `workflow` whose `status` is not `completed`, `failed`, `killed`, `stopped` or `cancelled`. A shell command, or a kind of task the hook does not know, is not a helper, so a development server left running does not switch the check off. A missing list or a missing `jq` means nothing is running. Reason: the rule in `LIFECYCLE.md`, "Execution", has the main session end its turn while helpers work, and a helper may be halfway through a note or writing `SNAPSHOT.yaml`. The first stop after the last helper ends does the whole check.
 - Rule: `LIFECYCLE.md` — "Close-out (must happen after work)"; `QUALITY.md` — "Minimum close-out for any implemented task".
 - The block names two actions: if the work is complete, set the status and clear focus now; if stopping mid-flight for the user, write the handoff into the task note (`HANDOFF.md`, "Before stopping work") and stop. The loop guard lets that second stop through.
 - For a focus task, the block also quotes up to five unticked boxes from the task note's `## Definition of Done` and `## Steps` sections and counts the rest, or says that every box is ticked. Boxes inside a fenced code block are not counted, and an empty box is named as one. A focus task with no snapshot item is found by its note's filename (`<ID>-*.md` under `docs/`). When the note cannot be found, or has neither section, the block is the plain one. Reason: the Opus 5.5 prompting guide's pattern for a turn that ends with work open is to reply by naming what is open (project-os-dev TASK-0157).
@@ -90,7 +91,7 @@ Contract IDs are `HC-001`..`HC-014`. (Earlier revisions of this file used `CHC-0
 
 ## HC-007: Mechanical docs validation
 
-- Trigger: before final response after implementation work, at git pre-commit, and in CI.
+- Trigger: before final response after implementation work, at git pre-commit, and in CI. The Claude Code Stop hook skips it, and the snapshot sync, while a helper is still running (HC-006 above says why and what counts as one).
 - Rule: `QUALITY.md` — "Documentation Fidelity" (mechanical enforcement).
 - Entrypoint: `bash tools/scripts/validate-docs.sh` (install the git hook once with `bash tools/scripts/install-git-hooks.sh`).
 - Order: the pre-commit hook and both Stop hooks run `sync-snapshot.py` first, so a counter or status a note just changed is not reported as drift the next commit would fix (ADR-0009; project-os-dev ISS-0090). The sync writes SNAPSHOT.yaml only when a derived field is out of date, and leaves it alone if another writer changed it meanwhile.
@@ -110,9 +111,9 @@ Contract IDs are `HC-001`..`HC-014`. (Earlier revisions of this file used `CHC-0
 - Rule: `LIFECYCLE.md` — "Preflight (must happen before code changes)" and "Close-out"; `QUALITY.md` — "Independent review (clean-context)", which states once what makes a review independent.
 - Check logic:
   - Read `focus.task`/`focus.issue`/`focus.feature` and `focus.phase` from `SNAPSHOT.yaml`, resolve the item's status, and state all three.
-  - Say who writes the note: a single issue or task gets its note in the main loop; a multi-item scaffold or an ambiguous ask goes to the `planner` subagent, with the user's prompt verbatim and one sentence on what the result enables. The documentation requirement itself does not change.
+  - Say who writes the note: a single issue or task gets its note in the main loop; a multi-item scaffold or an ambiguous ask goes to the `planner` subagent in the background, with the user's prompt verbatim and one sentence on what the result enables, and the turn ends. The documentation requirement itself does not change.
   - Name the `independent-reviewer` subagent only in review states.
-  - In the execution state (`doing`, `active`), name the three execution subagents: a run of more than about ten tool calls goes to `implementer` for code, `closer` for close-out and `scout` for bulk reading, with the note's path (`../adapters/claude-code/ADAPTER.md`, "Delegation and model pins", "Who does the work"). A small change is done in the main loop, and what comes back is checked there.
+  - In the execution state (`doing`, `active`), state the hand-over rule (`LIFECYCLE.md`, "Execution") and name the three execution subagents: `implementer` for code, `closer` for close-out and `scout` for bulk reading, with the note's path (`../adapters/claude-code/ADAPTER.md`, "Delegation and model pins", "Who does the work"). A small change is done in the main loop, and what comes back is checked there.
   - Stay within 3 lines and 600 characters (asserted by `tools/scripts/test-hooks.sh`), so the hint never grows into the SessionStart slice. Stay silent on a template placeholder snapshot (`template.replace_me: true`) or when no snapshot exists.
 - Implementations: Claude Code `hooks/model-routing-hint.sh` (advisory UserPromptSubmit) plus the model-pinned subagents generated by `tools/scripts/generate-adapters.py`. The script keeps its filename so existing `.claude/settings.json` files keep resolving. Codex uses `hooks/dispatch.py` for the hint and generated `.codex/agents/*.toml` profiles without model pins. Tools without subagents implement this as instructions only.
 - On failure: none. The hint informs; the harness routes (project-os-dev ADR-0003). It does not and cannot change a session's model.
@@ -172,8 +173,8 @@ Contract IDs are `HC-001`..`HC-014`. (Earlier revisions of this file used `CHC-0
 - Check logic:
   1. The facts are read in the background at session start, and again after a turn that changed `SNAPSHOT.yaml` or `docs/`, never while drawing: the focus item, its status and phase, and what kind of work it is from `hooks/model-routing-hint.sh` (HC-008); the error and REVIEW-STALE counts from one run of `tools/scripts/validate-docs.sh`.
   2. A fact that has not been read yet, or whose script failed, is left out. A count of zero is shown only when the validator ran to its verdict line and counted zero. With no focus item the line says "no focus item".
-  3. The line starts with what `tools/scripts/estimate.py --segment` prints for the session, when it prints anything: when the person is needed again (`ESTIMATES.md`). It is read in the background, at session start, at turn start, after a tool call and after the turn ends, and every three seconds while its time is still to come.
-  4. When the main session's turn ends, and after the other Stop hooks have answered, the plugin runs `estimate.py --finish`, unless the Stop input's `background_tasks` lists a task that is still running or a hook kept the turn going (it blocked the stop, or added context). A Stop input with no `background_tasks` has none running. The call has a ten-second limit, and a failure changes nothing. `PROJECT_OS_NO_LINE` turns off the drawing only.
+  3. The line starts with what `tools/scripts/estimate.py --segment` prints for the session, when it prints anything: when the person is needed again (`ESTIMATES.md`). It is read in the background, at session start, at turn start, after a tool call and after the turn ends, and every three seconds while the text changes as the clock moves, which is any text but `overdue, was …`.
+  4. When the main session's turn ends, and after the other Stop hooks have answered, the plugin runs `estimate.py --finish`, unless the Stop input's `background_tasks` lists a task that is still running or a hook kept the turn going (it blocked the stop, or added context). A Stop input with no `background_tasks` has none running. The call has a ten-second limit, and a failure changes nothing. A turn the person stopped gets no Stop, so the plugin finishes its estimate at the turn's end with `--stopped`. While a main turn runs it also times the waits for the person and saves them with `estimate.py --watch`, for the history (`ESTIMATES.md`, "What the plugin watches"); each call has the same limit. `PROJECT_OS_NO_LINE` turns off the drawing only.
   5. Another plugin may add its facts to the end of the line, by the rules in `../adapters/claude-code/ADAPTER.md`, "The project line".
 - Implementations: Claude Code, the project-os plugin (`plugin/hooks/register.ts`). Codex: none; the session-start orientation (HC-002) remains the text equivalent.
 - On failure: the line is left out. Nothing blocks.
@@ -182,14 +183,14 @@ Contract IDs are `HC-001`..`HC-014`. (Earlier revisions of this file used `CHC-0
 ## HC-013: The hand-over reminder
 
 - Trigger: every tool call the main session makes, after it runs. In Code Mode the model sends one script and the script makes the calls; the script counts as one call and the calls inside it are not counted.
-- Rule: `../adapters/claude-code/ADAPTER.md`, "Delegation and model pins", where the rule is stated once: a run of more than about ten tool calls goes to the `implementer`, the `closer` or the `scout` subagent. In the 2026-11-20 benchmark run that set the rule, the session handed over only the close-out and kept the programming, so the rule alone was not enough.
+- Rule: `LIFECYCLE.md`, "Execution"; which helper does which work is in `../adapters/claude-code/ADAPTER.md`, "Delegation and model pins". The rule's limit is a time, which a hook cannot measure, so this hook's 15 tool calls stand in for it. In the 2026-11-20 benchmark run that set the first hand-over rule, the session handed over only the close-out and kept the programming, so the rule alone was not enough.
 - Check logic:
   1. Ignore a call whose hook input contains `"agent_id"`: it is a subagent's own call. A rare false match only loses a count.
   2. Ignore a call whose `tool_use_id` starts `repl_`: a Code Mode script made it, and the script itself is counted once, as tool `REPL`. What costs money is each request to the model, and a script is one request. Measured 2026-11-20 with these calls counted: one script that read 130 notes brought the reminder 14 times in 90 seconds.
   3. Ignore a call whose `tool_name` is `Agent` or `Task` (the older name). A hand-over is what the reminder asks for, so it is not counted. Ignore `Poll` too: it only waits for a script's output.
   4. Ignore input with no readable `session_id` or `prompt_id`. Claude Code gives `prompt_id` one value per user turn.
   5. Count calls per session in one small state file in `${TMPDIR:-/tmp}`, holding the current `prompt_id` and its count. A new `prompt_id` starts again at 1. The session id is sanitised before it names the file.
-  6. At call N, and again every 2N calls after it, add context: the count so far, and that implementation, close-out or bulk reading left in the turn goes to `implementer`, `closer` or `scout` with the note's path. With N=15 it speaks at calls 15, 45 and 75. Otherwise it prints nothing.
+  6. At call N, and again every 2N calls after it, add context: the count so far, and that implementation, close-out or bulk reading left in the turn goes to `implementer`, `closer` or `scout` with the note's path, run in the background, and that the turn then ends. With N=15 it speaks at calls 15, 45 and 75. Otherwise it prints nothing.
   7. When it speaks and the session has no open estimate (no `.project-os/estimates/<session id>.json` with `"finished": null` under `CLAUDE_PROJECT_DIR`), the same context also names `tools/scripts/estimate.py` (`ESTIMATES.md`). Not in a second git worktree, which shows no estimate.
   8. `PROJECT_OS_HANDOVER_AFTER` sets N, 15 by default. `0` or a value that is not a number turns the reminder off; a repo sets it in `.claude/settings.json` `env`.
 - Implementations: Claude Code `hooks/handover-reminder.sh`, registered for `PostToolUse` with no matcher. It runs after every tool call of every session, so it is plain bash, with no Python and no jq. Codex has no equivalent: its hook input does not say whether a call came from a subagent, so there the rule is the instruction only.
@@ -210,6 +211,35 @@ Contract IDs are `HC-001`..`HC-014`. (Earlier revisions of this file used `CHC-0
   7. Any other `model` on the call: deny, name the model that applies and where it is set, and say to make the call again without `model`.
 - Implementations: Claude Code `hooks/agent-model-pin.sh` with `hooks/agent-model-pin.py`, registered for `PreToolUse` with the matcher `Agent|Task`. It runs on hand-overs only, so it may start Python. Codex has no equivalent: its profiles carry no model pin and its hook input names no per-call model.
 - On failure: fail open. A missing Python or unexpected input allows the call unchanged. A transcript or settings file that cannot be read is skipped for the next source, and a routing table that cannot be read leaves the file's pin in charge.
+- Test: `bash tools/scripts/test-handover.sh`.
+
+## HC-015: The main session's own code edits
+
+- Trigger: before a `Write` or `Edit` call.
+- Rule: `LIFECYCLE.md`, "Execution". The rule's limit is a time, which a hook cannot measure, so this hook counts code edits instead. A small edit is at most three edit calls to code files in one user turn, none holding more than 80 lines of text, old and new together. Both numbers are a first guess.
+- Check logic:
+  1. Ignore a call whose hook input contains `"agent_id"`: it is a subagent's own edit.
+  2. Count only code files: a file in a project-os repo that is not on HC-001's exempt list. `hooks/shared/code-path.sh` holds that list and the search for the file's repo, for this hook and HC-001 both. A template placeholder snapshot counts as no repo.
+  3. Count the edit calls per session and `prompt_id` (one user turn) in a small state file in `${TMPDIR:-/tmp}`. Unlike HC-013 it counts the calls a Code Mode script makes (`tool_use_id` starting `repl_`), because it counts edits and not requests to the model. Calls that run at the same moment may lose a count.
+  4. Warn once per user turn: at the fourth edit call to code files, or at the first one holding more than 80 lines. The warning says how many code edits the turn has made, to hand the rest to a background `implementer` with the task note's path and end the turn, and to carry on only if the change is nearly finished.
+  5. `PROJECT_OS_MAIN_EDITS` sets how many edit calls are small, 3 by default. `0` or a value that is not a number turns the whole warning off; a repo sets it in `.claude/settings.json` `env`.
+- Implementations: Claude Code `hooks/main-edit-warning.sh`, registered for `PreToolUse` with the matcher `Write|Edit`. It returns `additionalContext` and no `permissionDecision`, so it never refuses an edit and the permission question is unchanged. It uses bash and `jq`, no Python. An edit made through the shell is not seen. Codex has no equivalent: its hook input does not say whether a call came from a subagent.
+- On failure: fail open. Unreadable input, a missing tool, a missing shared file or a state file that cannot be written gives exit 0 with no output.
+- Test: `bash tools/scripts/test-handover.sh`.
+
+## HC-016: The estimate reminder
+
+- Trigger: a background helper finishes, or the main session sets a task note to `done`.
+- Rule: `ESTIMATES.md`, "Rules": the saved time is revised when a task finishes. Reason: the rule alone was not followed. On 2026-12-29 a job of 65 minutes revised its time once, five minutes in, although several tasks and helpers finished after that (project-os-dev TASK-0245). The line above the prompt and the cockpit then show a time nobody has looked at since. It is a contract of its own, not part of HC-013: it has another trigger, and another off switch.
+- Check logic:
+  1. Ignore a call whose hook input contains `"agent_id"`: it is a sub-agent's own. Only the main session estimates.
+  2. A finished helper is a submitted prompt that starts with `<task-notification>` and whose summary begins `Agent "` or `Dynamic workflow "`, whether the helper completed, failed or was killed. A background shell command and a monitor's event send the same tag and are not helpers (HC-006 draws the same line). A prompt of the person's that only quotes the tag is an ordinary prompt.
+  3. A task set to `done` is a `Write` or `Edit` of a `TASK-<number>*.md` file whose reported patch adds the line `status: done` and does not also remove it. When no patch is reported, as a call from a Code Mode script may do, an `Edit` counts when its new text holds that line and its old text does not. A new note written as `done` does not count. An edit made through the shell is not seen.
+  4. Speak only about an open estimate that was last saved two minutes ago or more, and not within two minutes of the last reminder, so that helpers finishing seconds apart are answered once, also when the answer was "it still holds" and nothing was saved. The last reminder's time is kept in `.project-os/estimates/<session id>.reminded`.
+  5. The context says what finished, the saved time and range as local clock times, how long ago it was saved, and to revise it with `estimate.py` or to say that it still holds. When the latest time has passed, it says so and asks for a new one.
+  6. `PROJECT_OS_ESTIMATE_REMINDER=0`, or a value that is not a positive number, turns it off; a repo sets it in `.claude/settings.json` `env`.
+- Implementations: Claude Code `hooks/estimate-reminder.sh`, registered for `UserPromptSubmit` and for `PostToolUse` with the matcher `Write|Edit`. The script only recognises the two events, in plain bash. `tools/scripts/estimate.py --remind` reads the estimate, so the file has one reader, and Python starts only when one of the events happened in a session that has an estimate file. It returns `additionalContext` only, so it never refuses or delays a call. Codex: none. Codex has no estimate in this version (project-os-dev FEAT-0045), so there is nothing to remind about.
+- On failure: fail open. Anything unexpected exits 0 with no output.
 - Test: `bash tools/scripts/test-handover.sh`.
 
 ## Legacy CHC-* code mapping

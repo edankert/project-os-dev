@@ -22,51 +22,14 @@ if [ -z "$FILE_PATH" ]; then
   exit 0
 fi
 
-# Allow edits to documentation and config files. The list is stated once in
-# tools/instructions/HOOKS.md HC-001; tools/agents/check-docs-first.sh cites it too.
-case "$FILE_PATH" in
-  */docs/*|*/tools/*|*SNAPSHOT.yaml|*CLAUDE.md|*CONTEXT.md|*README.md|*AGENTS.md|*LLM_BRIEF.md|*.cursor/*|*/.claude/*|*/.github/*|*.prettierrc|*.markdownlint*|*.yamllint*|*.gitignore|*.project-os-sync)
-    exit 0
-    ;;
-esac
-
-# Check SNAPSHOT.yaml for active focus. The TARGET file's repo governs the edit
-# (cross-repo edits must gate against the target's snapshot, not the session repo's).
-PROJECT_DIR=""
-DIR=$(dirname "$FILE_PATH")
-while [ -n "$DIR" ] && [ "$DIR" != "/" ] && [ "$DIR" != "." ]; do
-  if [ -f "$DIR/SNAPSHOT.yaml" ]; then
-    PROJECT_DIR="$DIR"
-    break
-  fi
-  DIR=$(dirname "$DIR")
-done
-if [ -z "$PROJECT_DIR" ]; then
-  # The search up the tree found no SNAPSHOT.yaml. Fall back to the session repo only for a
-  # relative path (src/main.py resolves there) or a path under it; an absolute
-  # path outside every project-os repo, such as a scratchpad or another repo,
-  # is not gated (project-os-dev ISS-0003, point 3).
-  SESSION_DIR="${CLAUDE_PROJECT_DIR:-.}"
-  case "$FILE_PATH" in
-    /*)
-      case "$FILE_PATH" in
-        "$SESSION_DIR"/*) PROJECT_DIR="$SESSION_DIR" ;;
-        *) exit 0 ;;
-      esac
-      ;;
-    *) PROJECT_DIR="$SESSION_DIR" ;;
-  esac
-fi
-SNAPSHOT="$PROJECT_DIR/SNAPSHOT.yaml"
-if [ ! -f "$SNAPSHOT" ]; then
-  # No SNAPSHOT.yaml — not a project-os repo, allow
-  exit 0
-fi
-
-# Template placeholder snapshot (template.replace_me: true) cannot carry focus; allow
-if grep -qE '^[[:space:]]*replace_me:[[:space:]]*true' "$SNAPSHOT"; then
-  exit 0
-fi
+# Only a code file in a project-os repo is gated. The exempt paths and the
+# search for the file's repo are in shared/code-path.sh. Without that file the
+# gate cannot tell, and allows.
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+[ -r "$SCRIPT_DIR/shared/code-path.sh" ] || exit 0
+. "$SCRIPT_DIR/shared/code-path.sh"
+code_file_repo "$FILE_PATH" || exit 0
+SNAPSHOT="$CODE_REPO/SNAPSHOT.yaml"
 
 # Extract task:/issue: from the focus block (from ^focus: to the next top-level key)
 focus_value() {

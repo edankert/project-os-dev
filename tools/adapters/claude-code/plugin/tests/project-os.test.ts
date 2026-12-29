@@ -12,7 +12,7 @@ import { describe, expect, mock, test } from 'claude-code/testing'
 import { honoursPin, isPlain, keptGoing, lineText, modelKey, parseHint, parseSegment, parseValidator, stillRunning, takeSegments } from '../hooks/register.ts'
 
 const ROOT = '/repo'
-const HINT_DOING = "project-os: focus item FEAT-0157 is 'doing', phase PHASE-046 (execution): hand a run of more than about ten tool calls to a subagent with the note's path: code to 'implementer', close-out to 'closer', bulk reading to 'scout'. Do a small change here, and check what comes back. New work outside it gets its note first; a multi-item scaffold or an ambiguous ask goes to the 'planner'."
+const HINT_DOING = "project-os: focus item FEAT-0157 is 'doing', phase PHASE-046 (execution): work over about two minutes goes to a background helper with the note's path (code to 'implementer', close-out to 'closer', bulk reading to 'scout'); then end your turn. Do a small change here, and check what comes back. New work outside it gets its note first; a multi-item scaffold or an ambiguous ask goes to the 'planner'."
 const VALIDATOR = 'ERROR [ITEM-STATUS] TASK-1 drift\nERROR [LINK] x\nERROR [REVIEW-STALE] ADR-1 is accepted\nWARN  [REVIEW-STALE] ADR-2 is accepted\nvalidate-docs: FAIL (notes: FAIL)\n'
 
 type World = {
@@ -41,25 +41,39 @@ type World = {
   /** Whether the world draws an empty band beneath the plugin, as the engine
    *  does; a test that draws its own beneath turns it off. */
   band: boolean
+  /** The clock, in Unix seconds. */
+  now: number
+  /** How long estimate.py --watch takes, in ms. */
+  watchMs: number
+  /** Which estimate.py writes finished, in order. */
+  written: string[]
+  /** Whether asking for the session's model fails. */
+  modelFails: boolean
 }
 
 function world(on: On, w: Partial<World> = {}): World {
   const s: World = {
     runs: [], prints: ['all-1\ndocs-1\n'], hint: HINT_DOING, validator: VALIDATOR,
-    settings: '{"model": "claude-opus-5-5"}', model: 'claude-opus-5-5', segments: [''], estimates: [''], finishFails: false, rootFails: false, stop: {}, estimateLimits: [], toolMs: 0, band: true, ...w,
+    settings: '{"model": "claude-opus-5-5"}', model: 'claude-opus-5-5', segments: [''], estimates: [''], finishFails: false, rootFails: false, stop: {}, estimateLimits: [], toolMs: 0, band: true, now: 1000, watchMs: 0, written: [], modelFails: false, ...w,
   }
   on('session.root', () => {
     if (s.rootFails) throw new Error('no root')
     return { value: ROOT }
   })
   on('session.id', () => ({ value: 's-1' }))
-  on('session.model', () => ({ value: s.model }))
+  on('session.model', () => {
+    if (s.modelFails) throw new Error('no model')
+    return { value: s.model }
+  })
+  on('clock.now', () => ({ value: s.now * 1000 }))
+  on('session.state', ($, e) => ({ status: e.status }))
+  on('turn.complete', () => ({ text: 'ended' }))
   on('fs.read', ($, e, next) => {
     if (e.path !== `${ROOT}/.claude/settings.json`) return next(e)
     if (s.settings === undefined) throw new Error('ENOENT')
     return { value: s.settings }
   })
-  on('process.run', ($, e) => {
+  on('process.run', async ($, e) => {
     const argv = [...e.argv]
     s.runs.push(argv)
     const ok = (stdout: string, exitCode = 0) => ({ value: { exitCode, stdout, stderr: '', isStdoutTruncated: false, isStderrTruncated: false } })
@@ -75,7 +89,13 @@ function world(on: On, w: Partial<World> = {}): World {
     }
     if (argv[1] === 'tools/scripts/estimate.py') {
       s.estimateLimits.push((e as any).timeoutMs ?? (e as any).init?.timeoutMs)
+      if (argv[2] === '--watch') {
+        if (s.watchMs) await new Promise(r => setTimeout(r, s.watchMs))
+        s.written.push('watch')
+        return ok('')
+      }
       if (argv[2] === '--finish') {
+        s.written.push('finish')
         if (s.finishFails) throw new Error('timed out')
         s.estimates = ['']
         return ok('')
@@ -545,7 +565,7 @@ describe('a terminal that turns the line off (project-os-dev TASK-0220)', () => 
 
 const finishes = (w: World) => w.runs.filter(r => r[1] === 'tools/scripts/estimate.py' && r[2] === '--finish')
 const estimateReads = (w: World) => w.runs.filter(r => r[1] === 'tools/scripts/estimate.py' && r[2] === '--segment')
-const FINISH = ['python3', 'tools/scripts/estimate.py', '--finish', '--session', 's-1', '--repo-root', ROOT]
+const FINISH = ['python3', 'tools/scripts/estimate.py', '--finish', '--model', 'claude-opus-5-5', '--session', 's-1', '--repo-root', ROOT]
 const task = (status: string) => ({ id: `t-${status}`, type: 'subagent', status, description: 'x' })
 const stop = ($: any, extra: Record<string, unknown> = {}) =>
   $.classic.Stop({ session_id: 's-1', stop_hook_active: false, ...extra })
@@ -581,16 +601,30 @@ describe('when you are needed again (project-os-dev TASK-0240)', () => {
     expect(await lineNow($)).toContain('back ~14:40')
   })
 
-  test('with no tool running, a time still to come is re-read until it has passed', async ($, on) => {
-    const w = world(on, { estimates: ['back ~14:40', 'later than expected, was 14:40'] })
+  test('with no tool running, a time still to come is re-read as the clock moves', async ($, on) => {
+    world(on, { estimates: ['back ~14:40', 'any moment, by 15:10'] })
     await start($)
     await new Promise(r => setTimeout(r, 3300))
-    expect(await lineNow($)).toContain('later than expected, was 14:40')
+    expect(await lineNow($)).toContain('any moment, by 15:10')
+  })
+
+  test("'any moment' is re-read, so it turns into the minutes over", async ($, on) => {
+    world(on, { estimates: ['any moment, by 15:10', '1 min over, was 14:40'] })
+    await start($)
+    await new Promise(r => setTimeout(r, 3300))
+    expect(await lineNow($)).toContain('1 min over, was 14:40')
+  })
+
+  test('the minutes over are re-read, so they keep counting', async ($, on) => {
+    world(on, { estimates: ['1 h 59 min over, was 14:40', 'overdue, was Tue 14:40'] })
+    await start($)
+    await new Promise(r => setTimeout(r, 3300))
+    expect(await lineNow($)).toContain('overdue, was Tue 14:40')
   })
 
   // A test of its own: two intervals would run past the five-second limit.
-  test('a time that has passed is not re-read, since it cannot change by itself', async ($, on) => {
-    const w = world(on, { estimates: ['later than expected, was 14:40'] })
+  test("'overdue' is not re-read, so the reading stops", async ($, on) => {
+    const w = world(on, { estimates: ['overdue, was Tue 14:40'] })
     await start($)
     const before = estimateReads(w).length
     await new Promise(r => setTimeout(r, 3300))
@@ -674,5 +708,144 @@ describe('when you are needed again (project-os-dev TASK-0240)', () => {
     const ui = await $.ui.mount({ plugin: 'project-os', surface: 'terminal', ...BAND })
     expect(await ui.find({ type: 'Text', text: /back ~/ })).toBeUndefined()
     expect(finishes(w)).toEqual([FINISH])
+  })
+})
+
+const aborted = ($: any, extra: Record<string, unknown> = {}) =>
+  $.turn.complete({ turnId: 't-1', isAborted: true, answer: '', reason: 'aborted', ...extra } as any)
+const completed = ($: any, extra: Record<string, unknown> = {}) =>
+  aborted($, { isAborted: false, reason: 'completed', ...extra })
+const state = async ($: any, w: World, at: number, waitingFor?: string) => {
+  w.now = at
+  await $.session.state(waitingFor ? { status: 'waiting', waitingFor } : { status: 'busy' })
+  await settle()
+}
+const turn = ($: any) => $.turn.start({ text: 'go', turnId: 't-1' })
+const watches = (w: World) => w.runs.filter(r => r[1] === 'tools/scripts/estimate.py' && r[2] === '--watch')
+/** The waits of the last write, or '' when it had none. */
+const waitsNow = (w: World) => {
+  const last = watches(w).at(-1)!
+  return last.includes('--waits') ? last[last.indexOf('--waits') + 1]! : ''
+}
+const STOPPED = ['python3', 'tools/scripts/estimate.py', '--finish', '--stopped', '--model', 'claude-opus-5-5', '--session', 's-1', '--repo-root', ROOT]
+
+describe("what the estimate's history needs (project-os-dev TASK-0244)", () => {
+  test('the first state heard is written at once, so a job with no wait counts as watched', async ($, on) => {
+    const w = world(on)
+    await state($, w, 1000)
+    expect(watches(w)).toEqual([['python3', 'tools/scripts/estimate.py', '--watch', '1000', '--model', 'claude-opus-5-5', '--session', 's-1', '--repo-root', ROOT]])
+    expect(w.estimateLimits).toEqual([10_000])
+    await state($, w, 1005)
+    expect(watches(w)).toHaveLength(1)
+  })
+
+  test("every prompt that stops the main turn is timed, each from its first 'waiting' to the next other state", async ($, on) => {
+    const w = world(on)
+    await turn($)
+    await state($, w, 1000)
+    let at = 1010
+    const want: string[] = []
+    for (const kind of ['permission prompt', 'input needed', 'sandbox request', 'goal proposal', 'worker request']) {
+      await state($, w, at, kind)
+      await state($, w, at + 20, kind)
+      await state($, w, at + 60)
+      want.push(`${at}-${at + 60}`)
+      expect(waitsNow(w)).toBe(want.join(','))
+      at += 100
+    }
+    expect(watches(w).at(-1)).toContain('1000')
+  })
+
+  test('a dialog the person opened, and a prompt with no main turn running, are not waits', async ($, on) => {
+    const w = world(on)
+    await turn($)
+    await state($, w, 1000)
+    await state($, w, 1010, 'dialog open')
+    await state($, w, 1070)
+    await completed($)
+    await state($, w, 1100, 'permission prompt')
+    await state($, w, 1160)
+    expect(watches(w)).toHaveLength(1)
+  })
+
+  test("a sub-agent's turn ending does not stop the timing", async ($, on) => {
+    const w = world(on)
+    await turn($)
+    await state($, w, 1000)
+    await aborted($, { agentId: 'agent-1' })
+    await state($, w, 1010, 'permission prompt')
+    await state($, w, 1070)
+    expect(waitsNow(w)).toBe('1010-1070')
+    expect(finishes(w)).toHaveLength(0)
+  })
+
+  test('a wait still open when the turn ends is closed there', async ($, on) => {
+    const w = world(on)
+    await turn($)
+    await state($, w, 1000, 'input needed')
+    w.now = 1030
+    await completed($)
+    await settle()
+    expect(waitsNow(w)).toBe('1000-1030')
+  })
+
+  test('a turn stopped with Esc closes the estimate, marked, and the time leaves the line', async ($, on) => {
+    const w = world(on, { estimates: ['back ~14:40'] })
+    await start($)
+    await turn($)
+    const r = await aborted($)
+    await settle()
+    expect(finishes(w)).toEqual([STOPPED])
+    expect((r as any).text).toBe('ended')
+    expect(w.estimateLimits.every(t => t === 10_000)).toBe(true)
+    expect(await lineNow($)).not.toContain('back ~14:40')
+  })
+
+  test('a turn that ends by itself is not finished here: the Stop does that', async ($, on) => {
+    const w = world(on)
+    await turn($)
+    await completed($)
+    expect(finishes(w)).toHaveLength(0)
+  })
+
+  test('the waits are written before the history line is made from them', async ($, on) => {
+    const w = world(on, { watchMs: 200 })
+    await turn($)
+    await $.session.state({ status: 'busy' })
+    await aborted($)
+    expect(w.written).toEqual(['watch', 'finish'])
+  })
+
+  test('a finish that fails leaves the stopped turn as it was', async ($, on) => {
+    const w = world(on, { finishFails: true })
+    expect((await aborted($) as any).text).toBe('ended')
+    expect(finishes(w)).toHaveLength(1)
+  })
+
+  test('a failure before the finish leaves the stopped turn as it was', async ($, on) => {
+    const w = world(on, { rootFails: true })
+    expect((await aborted($) as any).text).toBe('ended')
+    expect(finishes(w)).toHaveLength(0)
+  })
+
+  test('with no model to read, none is passed, and the waits are still written', async ($, on) => {
+    const w = world(on, { modelFails: true })
+    await state($, w, 1000)
+    await stop($)
+    expect(watches(w)).toHaveLength(1)
+    expect(watches(w)[0]).not.toContain('--model')
+    expect(finishes(w)).toHaveLength(1)
+    expect(finishes(w)[0]).not.toContain('--model')
+  })
+
+  test('with PROJECT_OS_NO_LINE set, the waits are still timed and a stopped turn still closes', async ($, on) => {
+    mock.env(on, { PROJECT_OS_NO_LINE: '1' })
+    const w = world(on)
+    await turn($)
+    await state($, w, 1000, 'permission prompt')
+    await state($, w, 1060)
+    await aborted($)
+    expect(waitsNow(w)).toBe('1000-1060')
+    expect(finishes(w)).toEqual([STOPPED])
   })
 })

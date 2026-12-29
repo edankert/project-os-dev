@@ -36,7 +36,7 @@ This is the third of the three fixes. The other two, the wording and the "Free f
 - [x] `--segment` never shows a time that has passed: between the expected and the latest time it prints `any moment, by 15:10`, and after it `12 min over, was 14:40`. A time on another day names the day. This is the same defect as on the cockpit's cards.
 - [x] `HOOKS.md` and `ADAPTER.md` state what the plugin does now. The calls keep a timeout, and a failure leaves the turn as it is today.
 - [x] Tests: `test-estimate.sh` and the plugin tests cover each line above.
-- [x] Committed in project-os (`b6ef95d`). **Not pushed and not synced to any repo**, project-os-dev and the cockpit included: Edwin first looks at the return times in the cockpit.
+- [x] Committed in project-os (`b6ef95d`). Pushed, and synced to all 26 repos, on 2026-12-29 after Edwin had looked at the return times in the cockpit: "the cards look right, push it and sync the other projects".
 
 ## Notes
 
@@ -58,5 +58,7 @@ Readings chosen:
 - From two hours over, the text is `overdue, was Tue 14:40`, always with the day, and the plugin stops re-reading it. The note does not ask for this; it is what keeps the re-reading from going on for ever.
 - A dialog the person opened themselves (`dialog open`) is not counted as waiting.
 - A turn interrupted for another reason than Esc, such as a refused permission, also counts as stopped.
+
+The first push failed CI. `session.state` arrived in Claude Code 2.1.333, and the workflow tested the plugin on 2.1.330, which refuses to load a module that names an unknown event. Fixed in project-os `7f34102`: the workflow and `plugin.json` name 2.1.358, and the job uses Node 22. CI is green on that commit. The plugin therefore needs 2.1.333 or newer.
 
 Limits: a permission prompt from a background helper counts while a main turn runs, although that turn may not be standing still. A Claude Code without the `session.state` event would give `waited: null`, or might not load the module at all; no older version was tried.

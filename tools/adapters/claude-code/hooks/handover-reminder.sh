@@ -6,10 +6,11 @@
 # script counts once, whatever it calls inside) and, at call N
 # and again every 2N calls after it (N=15: calls 15, 45, 75), reminds the model
 # that implementation, close-out and bulk reading go to the 'implementer',
-# 'closer' and 'scout' subagents. The rule is stated once, in
-# tools/adapters/claude-code/ADAPTER.md, "Delegation and model pins". In the
-# benchmark run that set this rule, the session handed over only the close-out
-# and kept the programming.
+# 'closer' and 'scout' subagents, run in the background. The rule is stated
+# once, in tools/instructions/LIFECYCLE.md, "Execution"; a hook cannot measure
+# its two minutes, so these 15 calls stand in for them. In the benchmark run
+# that set the first hand-over rule, the session handed over only the
+# close-out and kept the programming.
 #
 # It runs after every tool call of every session, so it is plain bash: no
 # Python, no jq. It fails open: anything unexpected exits 0 with no output.
@@ -88,6 +89,6 @@ if [ "$COUNT" -eq "$AFTER" ] || { [ "$COUNT" -gt "$AFTER" ] && [ $(( (COUNT - AF
     ASK=" No time is saved for when the user is needed again: tell them, and save it with 'python3 tools/scripts/estimate.py --minutes N --range LOW-HIGH' (tools/instructions/ESTIMATES.md)."
   fi
   printf '{"hookSpecificOutput": {"hookEventName": "PostToolUse", "additionalContext": "%s"}}\n' \
-    "project-os: this turn has made $COUNT tool calls in the main session. If what is left is implementation, close-out or bulk reading, hand it to 'implementer', 'closer' or 'scout' now, with the note's path. Carry on here only if it is nearly finished or the next step needs your judgment.$ASK"
+    "project-os: this turn has made $COUNT tool calls in the main session. If what is left is implementation, close-out or bulk reading, hand it to 'implementer', 'closer' or 'scout' now, with the note's path: run it in the background and end your turn. Carry on here only if it is nearly finished or the next step needs your judgment.$ASK"
 fi
 exit 0

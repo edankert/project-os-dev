@@ -8,9 +8,15 @@ tools/instructions/ESTIMATES.md.
 
 Usage:
   estimate.py --minutes 25 --range 15-40 [--item ID] [--may-need TEXT]
-  estimate.py --finish     close the open estimate and add its history line
+  estimate.py --finish [--stopped] [--model M]
+                           close the open estimate and add its history line
   estimate.py --segment    "back ~14:40" for a status line, or nothing
   estimate.py --show       print the saved estimate
+  estimate.py --remind helper|task
+                           for the hook estimate-reminder.sh: the reminder to
+                           revise an open estimate, or nothing
+  estimate.py --watch SINCE [--waits FROM-TO,...] [--model M]
+                           the plugin's record of the waits for the person
 
 The session is --session, else CLAUDE_CODE_SESSION_ID. The repo is
 --repo-root, else CLAUDE_PROJECT_DIR, else the nearest folder at or above the
@@ -33,6 +39,11 @@ FORMAT = "project-os/estimate"
 VERSION = 1
 TIME = "%Y-%m-%dT%H:%M:%SZ"
 TIMES = ("started", "updated", "back", "earliest", "latest")
+# So far past the expected time, the segment stops counting the minutes.
+OVERDUE_MINUTES = 120
+# The reminder is quiet for this long after a save and after it last spoke.
+QUIET_SECONDS = 120
+FINISHED_PART = {"helper": "A helper finished.", "task": "A task is done."}
 
 
 def stamp(seconds):
@@ -46,9 +57,12 @@ def parse_time(text):
         return None
 
 
-def clock(text):
-    """A saved UTC time as the person's local clock shows it."""
-    return time.strftime("%H:%M", time.localtime(parse_time(text)))
+def clock(text, now, named=False):
+    """A saved UTC time as the person's local clock shows it, with the day's
+    name when it is not today's, or when `named`."""
+    then = time.localtime(parse_time(text))
+    today = then[:3] == time.localtime(now)[:3]
+    return time.strftime("%H:%M" if today and not named else "%a %H:%M", then)
 
 
 def safe_id(session):
@@ -145,15 +159,36 @@ def save(path, old, session, minutes, low, high, item, may_need, now):
     return data
 
 
-def sentence(data):
-    text = "I expect to need you again at about %s, between %s and %s" % (
-        clock(data["back"]), clock(data["earliest"]), clock(data["latest"]))
+def sentence(data, now):
+    text = "I expect to need you again at about %s, between %s and %s" % tuple(
+        clock(data[key], now) for key in ("back", "earliest", "latest"))
     if data.get("may_need"):
         text += "; what might need you sooner: %s" % data["may_need"].rstrip(".")
     return text + "."
 
 
-def finish(path, data, now):
+def read_watch(path):
+    """What the project-os plugin saw of this session, or None."""
+    try:
+        data = json.loads(path.with_suffix(".watch").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    if not isinstance(data, dict) or not isinstance(data.get("since"), int):
+        return None
+    return data
+
+
+def waited(watch, started, now):
+    """The minutes of the job spent waiting for the person, or None when nobody
+    watched the whole of it: a 0 must mean that there was no wait."""
+    if watch is None or watch["since"] > started:
+        return None
+    seconds = sum(max(0, min(to, now) - max(frm, started)) for frm, to in watch.get("waits", []))
+    return round(seconds / 60, 1)
+
+
+def finish(path, data, now, stopped=False, model=None):
+    watch = read_watch(path)
     data["finished"] = data["updated"] = stamp(now)
     write(path, data)
     revisions = data["revisions"]
@@ -168,6 +203,9 @@ def finish(path, data, now):
         "first": {k: first[k] for k in ("back", "earliest", "latest")},
         "last": current,
         "revisions": len(revisions),
+        "waited": waited(watch, parse_time(data["started"]), now),
+        "stopped": stopped,
+        "model": model or (watch or {}).get("model") or None,
     }
     with open(path.parent / "history.jsonl", "a", encoding="utf-8") as fh:
         fh.write(json.dumps(line, ensure_ascii=False) + "\n")
@@ -176,9 +214,54 @@ def finish(path, data, now):
 def segment(data, now):
     if data is None or data.get("finished") is not None:
         return ""
+    if now <= parse_time(data["back"]):
+        return "back ~%s" % clock(data["back"], now)
+    if now <= parse_time(data["latest"]):
+        return "any moment, by %s" % clock(data["latest"], now)
+    over = max(1, (now - parse_time(data["back"])) // 60)
+    if over >= OVERDUE_MINUTES:
+        # A text that stays true unread, so that readers can stop re-reading.
+        return "overdue, was %s" % clock(data["back"], now, named=True)
+    return "%s over, was %s" % (duration(over), clock(data["back"], now))
+
+
+def reminder(path, data, now, part):
+    """The sentence that asks the agent to revise its open estimate, or "".
+    It records when it spoke beside the estimate, so that helpers finishing
+    seconds apart are answered once, also when the agent saved nothing."""
+    if data is None or data.get("finished") is not None:
+        return ""
+    if now - parse_time(data["updated"]) < QUIET_SECONDS:
+        return ""
+    said = path.with_suffix(".reminded")
+    try:
+        if 0 <= now - int(said.read_text(encoding="utf-8")) < QUIET_SECONDS:
+            return ""
+    except (OSError, ValueError):
+        pass
+    write_atomic(said, "%d\n" % now)
+    back, earliest, latest = (clock(data[key], now) for key in ("back", "earliest", "latest"))
+    saved = "back ~%s (%s–%s)" % (back, earliest, latest)
+    age = duration((now - parse_time(data["updated"])) // 60)
+    command = "python3 tools/scripts/estimate.py --minutes N --range LO-HI"
     if now > parse_time(data["latest"]):
-        return "later than expected, was %s" % clock(data["back"])
-    return "back ~%s" % clock(data["back"])
+        return ("%s The saved time, %s, has passed; it was last set %s ago. Save a new one with %s, "
+                "and tell the user." % (FINISHED_PART[part], saved, age, command))
+    return ("%s The saved time is %s, last set %s ago. Revise it with %s, or say that it still holds."
+            % (FINISHED_PART[part], saved, age, command))
+
+
+def duration(minutes):
+    hours, rest = divmod(minutes, 60)
+    if not hours:
+        return "%d min" % rest
+    return "%d h %d min" % (hours, rest) if rest else "%d h" % hours
+
+
+def parse_waits(text):
+    if not re.fullmatch(r"\d+-\d+(,\d+-\d+)*", text):
+        raise argparse.ArgumentTypeError("expected FROM-TO[,FROM-TO] in Unix seconds")
+    return [[int(n) for n in pair.split("-")] for pair in text.split(",")]
 
 
 def parse_range(text):
@@ -195,15 +278,23 @@ def main(argv=None):
     ap.add_argument("--item", help="the note being worked on, such as TASK-0239")
     ap.add_argument("--may-need", help="one short sentence: what might need them sooner")
     ap.add_argument("--finish", action="store_true")
+    ap.add_argument("--stopped", action="store_true", help="with --finish: the person stopped the turn")
+    ap.add_argument("--model", help="with --finish or --watch: the session's model")
+    ap.add_argument("--watch", type=int, metavar="SINCE",
+                    help="for the plugin: waits are seen since this Unix time")
+    ap.add_argument("--waits", type=parse_waits, default=[], help="with --watch: FROM-TO,... in Unix seconds")
     ap.add_argument("--segment", action="store_true")
     ap.add_argument("--show", action="store_true")
+    ap.add_argument("--remind", choices=sorted(FINISHED_PART), help="for the hook: what has just finished")
     ap.add_argument("--session", help="default: CLAUDE_CODE_SESSION_ID")
     ap.add_argument("--repo-root")
     args = ap.parse_args(argv)
 
     saving = args.minutes is not None or args.range is not None
-    if sum((saving, args.finish, args.segment, args.show)) != 1:
-        ap.error("give one of --minutes with --range, --finish, --segment or --show")
+    watching = args.watch is not None
+    reminding = args.remind is not None
+    if sum((saving, args.finish, args.segment, args.show, watching, reminding)) != 1:
+        ap.error("give one of --minutes with --range, --finish, --segment, --show, --watch or --remind")
     if saving:
         if args.minutes is None or args.range is None:
             ap.error("--minutes and --range go together")
@@ -229,11 +320,18 @@ def main(argv=None):
     if saving:
         prepare(root)
         data = save(path, old, session, args.minutes, low, high, args.item, args.may_need, now)
-        print(sentence(data))
+        print(sentence(data, now))
+    elif watching:
+        prepare(root)
+        write(path.with_suffix(".watch"), {"since": args.watch, "model": args.model, "waits": args.waits})
     elif args.finish:
         if old is not None and old.get("finished") is None:
             prepare(root)
-            finish(path, old, now)
+            finish(path, old, now, args.stopped, args.model)
+    elif reminding:
+        text = reminder(path, old, now, args.remind)
+        if text:
+            print(text)
     elif args.segment:
         text = segment(old, now)
         if text:

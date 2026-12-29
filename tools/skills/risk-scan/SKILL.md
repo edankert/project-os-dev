@@ -27,3 +27,4 @@ tags: [skills, risks]
    - set likelihood/impact and concrete mitigations
    - link mitigations to tasks when work is planned
 3. Update `../../../SNAPSHOT.yaml` to link the risk from impacted items.
+4. If no trigger applies, say so: the negative result is part of the scan.

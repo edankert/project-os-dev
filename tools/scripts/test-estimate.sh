@@ -57,8 +57,20 @@ def history(r):
 def secs(t):
     return calendar.timegm(time.strptime(t, "%Y-%m-%dT%H:%M:%SZ"))
 
-def clock(t):
-    return time.strftime("%H:%M", time.localtime(secs(t)))
+def clock(t, named=False):
+    then = time.localtime(secs(t))
+    return time.strftime("%H:%M" if then[:3] == time.localtime()[:3] and not named else "%a %H:%M", then)
+
+def iso(seconds):
+    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(seconds))
+
+def at(r, **offsets):
+    """Set saved times to now plus so many seconds."""
+    d = read(r)
+    for k, v in offsets.items():
+        d[k] = iso(int(time.time()) + v)
+    path(r).write_text(json.dumps(d))
+    return d
 
 def age(r, seconds, session="s1"):
     """Move every time in the saved file `seconds` into the past."""
@@ -104,7 +116,7 @@ check("show: prints the estimate", json.loads(p.stdout or "{}") == d, p.stdout)
 age(r, 46 * 60)
 late = read(r)
 p = run(r, "--segment")
-check("segment: past latest says later than expected", p.stdout == "later than expected, was %s\n" % clock(late["back"]), repr(p.stdout))
+check("segment: past latest says how far over the expected time", p.stdout == "16 min over, was %s\n" % clock(late["back"]), repr(p.stdout))
 
 # -- finishing ----------------------------------------------------------------
 first_back = None
@@ -115,7 +127,8 @@ h = history(r)
 check("finish: one history line", len(h) == 1, h)
 if h:
     l = h[0]
-    check("finish: the history keys", set(l) == {"session", "item", "started", "finished", "minutes", "first", "last", "revisions"}, l)
+    check("finish: the history keys", set(l) == {"session", "item", "started", "finished", "minutes", "first", "last", "revisions", "waited", "stopped", "model"}, l)
+    check("finish: unwatched and not stopped", (l["waited"], l["stopped"], l["model"]) == (None, False, None), l)
     check("finish: actual minutes and revision count", abs(l["minutes"] - (secs(l["finished"]) - secs(l["started"])) / 60) < 0.2 and l["minutes"] >= 55 and l["revisions"] == 2, l)
     check("finish: first is the first estimate, last the current one", secs(l["first"]["back"]) != secs(l["last"]["back"]) and l["last"] == {k: d[k] for k in ("back", "earliest", "latest")} and set(l["first"]) == {"back", "earliest", "latest"}, l)
     check("finish: first back is 25 minutes after the first save", abs(secs(l["first"]["back"]) - secs(started) - 600 - 1500) < 60, l)
@@ -123,6 +136,79 @@ before = path(r).read_text()
 run(r, "--finish")
 check("finish: a second run appends nothing and changes nothing", len(history(r)) == 1 and path(r).read_text() == before)
 check("segment: nothing once finished", run(r, "--segment").stdout == "")
+
+# -- the segment never shows a time that has passed ----------------------------
+r = repo("words")
+run(r, "--minutes", "25", "--range", "15-40")
+def words(**offsets):
+    d = at(r, **offsets)
+    return run(r, "--segment").stdout.rstrip("\n"), d
+out, d = words(back=60, latest=600)
+check("words: before the expected time", out == "back ~%s" % clock(d["back"]), out)
+out, d = words(back=-60, latest=600)
+check("words: between the expected and the latest time", out == "any moment, by %s" % clock(d["latest"]), out)
+for name, ago, want in [("a moment past", 20, "1 min"), ("twelve minutes", 12 * 60 + 5, "12 min"), ("an hour", 3600 + 5, "1 h"), ("an hour and a bit", 80 * 60 + 5, "1 h 20 min"), ("just short of two hours", 119 * 60 + 5, "1 h 59 min")]:
+    out, d = words(back=-ago, latest=-10)
+    check("words: over, %s" % name, out == "%s over, was %s" % (want, clock(d["back"])), out)
+out, d = words(back=-7205, latest=-10)
+check("words: two hours over stops counting and always names the day", out == "overdue, was %s" % clock(d["back"], True), out)
+out, d = words(back=86400, latest=90000)
+check("words: an expected time on another day names the day", out == "back ~%s" % clock(d["back"]) and len(out.split()) == 3, out)
+out, d = words(back=-60, latest=86400)
+check("words: a latest time on another day names the day", out == "any moment, by %s" % clock(d["latest"]) and len(out.split()) == 5, out)
+p = run(r, "--minutes", "2880", "--range", "2880-2880")
+check("words: the saved sentence names the day too", p.stdout.count(time.strftime("%a ", time.localtime(time.time() + 2880 * 60))) == 3, p.stdout)
+
+# -- the history: waiting, stopped and the model ------------------------------
+def job(name, watch=None, *finish_args):
+    """A job started ten minutes ago, watched or not, then finished."""
+    r = repo(name)
+    run(r, "--minutes", "5", "--range", "3-9")
+    at(r, started=-600)
+    now = int(time.time())
+    if watch is not None:
+        since, waits, model = watch
+        args = ["--watch", str(now + since)]
+        if waits:
+            args += ["--waits", ",".join("%d-%d" % (now + a, now + b) for a, b in waits)]
+        if model:
+            args += ["--model", model]
+        p = run(r, *args)
+        check("%s: --watch is quiet" % name, p.returncode == 0 and p.stdout == p.stderr == "", p.stdout + p.stderr)
+    run(r, "--finish", *finish_args)
+    return r, history(r)[0]
+
+# Inside the job: 60 of the first wait's 160 seconds, all 120 of the second, and
+# 30 of the third, which ends after the finish.
+r, l = job("waited", (-800, [(-700, -540), (-300, -180), (-30, 600)], "claude-opus-5-6"))
+check("waited: the minutes of waiting inside the job", l["waited"] == 3.5, l)
+check("waited: minutes is still the whole time", 9.9 <= l["minutes"] <= 10.2, l)
+check("model: from the watch", l["model"] == "claude-opus-5-6", l)
+check("stopped: false for a job that ran to its end", l["stopped"] is False, l)
+check("watch: not a .json file, so a reader of estimates never meets it", sorted(f.name for f in (r / ".project-os/estimates").iterdir()) == ["history.jsonl", "s1.json", "s1.watch"])
+_, l = job("no-wait", (-800, [], None))
+check("waited: watched with no wait is 0", l["waited"] == 0 and l["waited"] is not None and l["model"] is None, l)
+_, l = job("unwatched")
+check("waited: null when nobody watched", l["waited"] is None, l)
+_, l = job("late-watch", (-300, [(-200, -100)], None))
+check("waited: null when the watching began after the job", l["waited"] is None, l)
+_, l = job("stopped", (-800, [], "a"), "--stopped", "--model", "b")
+check("stopped: marked", l["stopped"] is True, l)
+check("model: the one given at the finish beats the watch's", l["model"] == "b", l)
+_, l = job("model-only", None, "--model", "b")
+check("model: given at the finish with no watch", l["model"] == "b", l)
+r = repo("bad-watch")
+run(r, "--minutes", "5", "--range", "3-9")
+(r / ".project-os/estimates/s1.watch").write_text("{")
+run(r, "--finish")
+check("waited: null for a damaged watch file", history(r)[0]["waited"] is None and history(r)[0]["model"] is None, history(r))
+p = run(repo("bad-waits"), "--watch", "1", "--waits", "soon")
+check("usage: waits that are not pairs are refused", p.returncode == 2, p.stderr)
+r = repo("watch-tree")
+(r / ".git").write_text("gitdir: /x/main/.git/worktrees/tree\n")
+run(r, "--watch", "1")
+check("worktree: --watch writes nothing", not (r / ".project-os").exists())
+r = tmp.resolve() / "save"
 
 # -- a new estimate after a finished one --------------------------------------
 run(r, "--minutes", "5", "--range", "3-9")

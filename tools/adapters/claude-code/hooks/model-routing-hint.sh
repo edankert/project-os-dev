@@ -6,9 +6,9 @@
 # status and its phase. It recommends the `planner` subagent only for a
 # multi-item scaffold or an ambiguous ask (a single issue or task gets its note
 # written in the main loop), and the `independent-reviewer` only in review
-# states. In the execution state it names the three execution subagents
-# (`implementer`, `closer`, `scout`) for a run of more than about ten tool
-# calls (tools/adapters/claude-code/ADAPTER.md, "Delegation and model pins").
+# states. In the execution state it states the hand-over rule
+# (tools/instructions/LIFECYCLE.md, "Execution") and names the three execution
+# subagents (`implementer`, `closer`, `scout`).
 # The hint informs; the harness routes (project-os-dev ADR-0003). It
 # stays within 3 lines and 600 characters, asserted by tools/scripts/test-hooks.sh,
 # so it never grows into the SessionStart slice.
@@ -60,7 +60,7 @@ WHERE="focus item $ACTIVE is '$STATUS'"
 [ -n "$PHASE_ID" ] && WHERE="$WHERE, phase $PHASE_ID"
 # The documentation requirement does not change: every change gets its note
 # before the code. What changes is who writes it.
-PREFLIGHT="A single issue or task gets its note written here before the code; a multi-item scaffold or an ambiguous ask goes to the 'planner' subagent with the user's prompt verbatim and one sentence on what the result enables, while you keep reading the code."
+PREFLIGHT="A single issue or task gets its note written here before the code; a multi-item scaffold or an ambiguous ask goes to the 'planner' subagent in the background with the user's prompt verbatim and one sentence on what the result enables; then end your turn."
 
 # Status vocabulary per STATUSES.md (tasks, issues, features, requirements).
 # `deferred` is deliberately NOT terminal there; it is a parked state.
@@ -69,7 +69,7 @@ case "$STATUS" in
     HINT="$WHERE (planning). $PREFLIGHT"
     ;;
   doing|active)
-    HINT="$WHERE (execution): hand a run of more than about ten tool calls to a subagent with the note's path: code to 'implementer', close-out to 'closer', bulk reading to 'scout'. Do a small change here, and check what comes back. New work outside it gets its note first; a multi-item scaffold or an ambiguous ask goes to the 'planner'."
+    HINT="$WHERE (execution): work over about two minutes goes to a background helper with the note's path (code to 'implementer', close-out to 'closer', bulk reading to 'scout'); then end your turn. Do a small change here, and check what comes back. New work outside it gets its note first; a multi-item scaffold or an ambiguous ask goes to the 'planner'."
     ;;
   review)
     HINT="$WHERE (review): verification goes to the 'independent-reviewer' subagent, a clean context that starts from the notes and the diff."

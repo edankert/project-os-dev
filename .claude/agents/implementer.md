@@ -1,6 +1,6 @@
 ---
 name: implementer
-description: Implements one project-os task from its note (the code, its tests and a test run). Use it for an implementation you expect to take more than about ten tool calls. Give it the task note's path, one sentence on what the result enables, and what you have already ruled out.
+description: Implements one project-os task from its note (the code, its tests and a test run). Use it for an implementation you expect to take longer than about two minutes. Give it the task note's path, one sentence on what the result enables, and what you have already ruled out.
 model: claude-opus-5-6
 ---
 

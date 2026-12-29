@@ -34,7 +34,7 @@ The cockpit is getting a bar that shows how far along a job is. The bar is only 
 - [x] It is stated once, in `HOOKS.md`, with the reason; `ESTIMATES.md` and `ADAPTER.md` point to it. The word budgets hold without being raised.
 - [x] A live check in a scratch repo shows that the reminder arrives when a real background helper finishes. If that cannot be shown, this note says so and the box stays open.
 - [x] Tests cover each line above, and each guard was removed once to see a test fail.
-- [x] Committed in project-os (`b9a5583`). **Not pushed and not synced to any repo**, project-os-dev and the cockpit included: Edwin first looks at the return times in the cockpit (FEAT-0045, "Decision record").
+- [x] Committed in project-os (`b9a5583`). Pushed, and synced to all 26 repos, on 2026-12-29 after Edwin had looked at the return times in the cockpit.
 
 ## Notes
 

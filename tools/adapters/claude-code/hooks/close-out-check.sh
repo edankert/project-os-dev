@@ -33,6 +33,27 @@ if [ ! -f "$SNAPSHOT" ]; then
   exit 0
 fi
 
+# A helper still running: do nothing, and leave the marker (HOOKS.md HC-006).
+# The main session ends its turn while helpers work (LIFECYCLE.md "Execution"),
+# and a helper may be halfway through a note or writing SNAPSHOT.yaml, so the
+# sync, the validator and the focus check all wait for a later stop. A helper
+# is a sub-agent, or a workflow of sub-agents. A shell command or an unknown
+# kind of task is not one, so a development server cannot switch this check
+# off. Ended statuses are the ones stillRunning in plugin/hooks/register.ts
+# uses; that function also counts shell commands, because an estimate may wait
+# for one. No list, a list that is not an array, or no jq: nothing is running.
+HELPER_RUNNING=$(echo "$INPUT" | jq -r '
+  .background_tasks
+  | if type == "array" then
+      any(.[];
+        type == "object"
+        and (.type == "subagent" or .type == "workflow")
+        and (.status as $s | all(("completed", "failed", "killed", "stopped", "cancelled"); . != $s)))
+    else false end' 2>/dev/null)
+if [ "$HELPER_RUNNING" = "true" ]; then
+  exit 0
+fi
+
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 [ -r "$SCRIPT_DIR/shared/session-marker.sh" ] && . "$SCRIPT_DIR/shared/session-marker.sh"
 

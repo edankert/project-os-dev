@@ -17,7 +17,7 @@ tags: [skills, intake, inbox, triage]
 That is the whole trigger. The inbox is **staging, and its success condition is being empty**, so a non-empty inbox is itself the reason to run this.
 
 ## What the inbox is
-Stated once in `../../instructions/LIFECYCLE.md`, "The inbox": gitignored staging for material nobody has decided about, whose success condition is being empty.
+Stated once in `../../instructions/LIFECYCLE.md`, "The inbox": gitignored staging for material nobody has decided about, whose success condition is being empty. Reason for a staging folder outside `docs/`: `docs/` is the curated record the validator walks.
 
 ## Inputs
 - The files in `inbox/`.

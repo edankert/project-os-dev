@@ -94,12 +94,13 @@ h_plan="$(hint "$TMP/planning")"
 check "hint, planning state: names the item, its status and its phase" "$( { has "$h_plan" "TASK-0001 is 'backlog'" && has "$h_plan" 'PHASE-0001'; }; echo $?)" "$h_plan"
 check "hint, planning state: recommends the planner for a multi-item scaffold or an ambiguous ask" "$( { has "$h_plan" "'planner'" && has "$h_plan" 'multi-item scaffold or an ambiguous ask'; }; echo $?)" "$h_plan"
 check "hint: the delegation carries the prompt verbatim and the reason" "$( { has "$h_plan" 'prompt verbatim' && has "$h_plan" 'what the result enables'; }; echo $?)" "$h_plan"
-check "hint: the lead keeps reading while the planner runs" "$(has "$h_plan" 'keep reading the code'; echo $?)" "$h_plan"
+check "hint: the planner runs in the background and the turn ends" "$( { has "$h_plan" 'in the background' && has "$h_plan" 'then end your turn' && hasnot "$h_plan" 'keep reading the code'; }; echo $?)" "$h_plan"
 
 fixture "$TMP/review" "" done FEAT-0001 review ""
 h_rev="$(hint "$TMP/review")"
 check "hint, review state: sends verification to the reviewer" "$(has "$h_rev" "'independent-reviewer'"; echo $?)" "$h_rev"
 h_doing="$(hint "$TMP/doing")"
+check "hint, execution state: long work goes to a background helper, then the turn ends" "$( { has "$h_doing" 'over about two minutes goes to a background helper' && has "$h_doing" 'then end your turn'; }; echo $?)" "$h_doing"
 # The two remaining arms of the case statement: deferred and the terminal list
 # (a focused task at `done`). Review found them unguarded: a review sentence
 # inserted into the terminal arm passed every assertion (TST-0007 round 1,
@@ -354,6 +355,68 @@ check "bootstrap: prints the orientation slice" "$(has "$out" 'focus.task: TASK-
 rm "$TMP/start/tools/scripts/snapshot-slice.py"
 out="$(bash "$TMP/start/tools/agents/bootstrap.sh" 2>/dev/null)"
 check "bootstrap: without the slice, prints project and focus lines" "$( { has "$out" 'focus.task: TASK-0001' && has "$out" 'project:'; }; echo $?)" "$out"
+
+# -- HC-006: a running helper lets the stop through (project-os-dev TASK-0242) --
+W="$TMP/waiting"
+fixture "$W" TASK-0001 doing FEAT-0001 doing ""
+mkdir -p "$W/tools/scripts"
+# Stand-ins that record that they ran; the validator fails while $W/broken exists.
+printf 'import pathlib,sys\npathlib.Path(sys.argv[sys.argv.index("--repo-root")+1], "synced").touch()\n' > "$W/tools/scripts/sync-snapshot.py"
+printf 'touch "$2/validated"; if [ -e "$2/broken" ]; then echo "ERROR broken note"; exit 1; fi\n' > "$W/tools/scripts/validate-docs.sh"
+WSESSION="test-hooks-$$-wait"
+WMARK=$(session_marker "$WSESSION" "$W")
+# task <type> <status>: one background_tasks entry.
+task() { printf '{"id":"t","type":"%s","status":"%s","description":"d"}' "$1" "$2"; }
+# wstop <background_tasks JSON, or - for no field>
+wstop() {
+  local field=""
+  [ "$1" != "-" ] && field=",\"background_tasks\": $1"
+  rm -f "$W/synced" "$W/validated"
+  printf '{"stop_hook_active": false, "session_id": "%s"%s}' "$WSESSION" "$field" | CLAUDE_PROJECT_DIR="$W" bash "$HOOKS/close-out-check.sh" 2>/dev/null
+}
+# waits <name> <tasks>: no output, no sync, no validator, the marker kept.
+waits() {
+  touch_hook "$W" "$WSESSION"
+  out="$(wstop "$2")"
+  check "stop hook waits: $1" "$([[ -z "$out" && ! -e "$W/synced" && ! -e "$W/validated" && -e "$WMARK" ]]; echo $?)" "got: $out"
+}
+# checks <name> <tasks>: the sync and validator ran and the focus block came.
+checks() {
+  touch_hook "$W" "$WSESSION"
+  out="$(wstop "$2")"
+  check "stop hook checks: $1" "$( { has "$out" 'focus.task is still TASK-0001' && [[ -e "$W/synced" && -e "$W/validated" ]]; }; echo $?)" "got: $out"
+}
+waits  "a running sub-agent"                "[$(task subagent running)]"
+waits  "a running workflow"                 "[$(task workflow running)]"
+waits  "a helper with an unknown status"    "[$(task subagent paused)]"
+waits  "a pending helper"                   "[$(task subagent pending)]"
+waits  "a helper with no status"            '[{"id":"t","type":"subagent"}]'
+waits  "a helper beside a shell command and an entry that is not an object" "[\"junk\", $(task shell running), $(task subagent running)]"
+checks "a running shell command"            "[$(task shell running)]"
+checks "a running monitor"                  "[$(task monitor running)]"
+checks "a task of an unknown kind"          "[$(task something_new running)]"
+checks "only ended helpers"                 "[$(for s in completed failed killed stopped cancelled; do task subagent $s; printf ','; done)$(task workflow completed)]"
+checks "an empty list"                      '[]'
+checks "no background_tasks field"          '-'
+checks "a background_tasks that is not a list" "{\"a\": $(task subagent running)}"
+
+touch "$W/broken"
+waits "broken notes while a helper runs" "[$(task subagent running)]"
+out="$(wstop "[$(task subagent completed)]")"
+check "stop hook, broken notes once the helper ended: blocks on the validator" "$( { has "$out" 'Docs validation failed (HC-007)' && [ -e "$W/validated" ]; }; echo $?)" "got: $out"
+rm "$W/broken"
+waits "the write marker, while a helper runs" "[$(task subagent running)]"
+out="$(wstop '[]')"
+check "stop hook, the next stop after waiting: blocks once on the focus task" "$(has "$out" 'focus.task is still TASK-0001'; echo $?)" "got: $out"
+out="$(wstop '[]')"
+check "stop hook, the stop after that: goes through" "$([[ -z "$out" ]]; echo $?)" "got: $out"
+
+# A broken or missing jq cannot list the helpers, so nothing is running.
+mkdir -p "$TMP/nojq"; printf '#!/bin/sh\nexit 127\n' > "$TMP/nojq/jq"; chmod +x "$TMP/nojq/jq"
+touch_hook "$W" "$WSESSION"
+out="$(PATH="$TMP/nojq:$PATH" wstop "[$(task subagent running)]")"
+check "stop hook, no jq: checks as before" "$(has "$out" '"decision": "block"'; echo $?)" "got: $out"
+rm -f "$WMARK"
 
 echo "test-hooks: $assertions assertions, $failures failure(s)"
 [[ "$failures" -eq 0 ]]

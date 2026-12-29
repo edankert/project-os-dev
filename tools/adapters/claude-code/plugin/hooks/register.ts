@@ -29,13 +29,14 @@
 //   * When the person is needed again (project-os-dev FEAT-0045, TASK-0240):
 //     the line starts with what tools/scripts/estimate.py --segment prints, and
 //     the end of the main session's turn closes the estimate, unless work goes
-//     on after it.
+//     on after it. A turn stopped with Esc closes it too. The turn's waits for
+//     the person are timed for the estimate's history (TASK-0244).
 //
 // Everything is read from the repo's own scripts, in the background, and kept
 // in memory; drawing never runs a script. A script that fails leaves its fact
 // out of the line. A turn's stop waits for two things: the working tree's
 // fingerprint (two `git` reads), so the marker is there before the close-out
-// check looks, and the estimate's finish.
+// check looks, and the estimate's finish, also when the turn was stopped.
 
 import type { EngineInterface, Register } from 'claude-code'
 
@@ -297,7 +298,10 @@ export const isSegmentRow = (t: unknown): boolean =>
 // When the person is needed again (TASK-0240, ESTIMATES.md)
 
 /** The `background_tasks` statuses that mean a task has ended. Any other
- *  status, `running`, `pending` or one not known, counts as running. */
+ *  status, `running`, `pending` or one not known, counts as running.
+ *  `hooks/close-out-check.sh` reads statuses the same way, but waits only for
+ *  helpers (sub-agents and workflows); this module also counts shell commands,
+ *  because an estimate may wait for one. */
 const ENDED = new Set(['completed', 'failed', 'killed', 'stopped', 'cancelled'])
 
 /** Whether the Stop input lists background work that is still running. A Stop
@@ -318,6 +322,9 @@ export function keptGoing(r: { block?: string; additionalContext?: readonly stri
 
 /** The line's facts and the module's other state; one Claude session per load. */
 const facts: Facts = {}
+
+/** The main turn's waits for the person, each `FROM-TO` in Unix seconds. */
+const waits: string[] = []
 
 /** Other plugins' rows that are only a segment, in the band's order, drawn at
  *  the end of the line (TASK-0838). Claude Code 2.1.330 asks each plugin for a
@@ -340,6 +347,15 @@ const st: {
   polling?: boolean
   estimating?: boolean
   estimateAgain?: boolean
+  /** Whether a main turn is running. */
+  mainTurn?: boolean
+  /** When the session's state was first heard, in Unix seconds; waits before
+   *  it went unseen. */
+  watchSince?: number
+  /** When the wait now open began. */
+  waitingFrom?: number
+  /** The last write of the waits, which the next one and the finish follow. */
+  watching?: Promise<void>
   /** The segments last taken from other plugins' rows, as JSON, to redraw
    *  only when they change. */
   theirJson?: string
@@ -413,6 +429,45 @@ async function readSegment($: EngineInterface, root: string): Promise<void> {
   }
 }
 
+/** The `waitingFor` values that stop the turn until the person answers.
+ *  'dialog open' is left out: the person may have opened it themselves. */
+const STANDS_STILL = new Set(['permission prompt', 'input needed', 'sandbox request', 'goal proposal', 'worker request'])
+
+/** Times the main turn's waits for the person, for the estimate's history
+ *  (ESTIMATES.md, "What the plugin watches"). */
+async function watchState($: EngineInterface, status: string, waitingFor: string | undefined): Promise<void> {
+  const now = Math.floor((await $.clock.now()) / 1000)
+  const first = st.watchSince === undefined
+  st.watchSince ??= now
+  const had = waits.length
+  if (status === 'waiting' && st.mainTurn && STANDS_STILL.has(waitingFor ?? '')) {
+    st.waitingFrom ??= now
+  } else {
+    endWait(now)
+  }
+  // Written when there is something new: the first state heard, or a wait's end.
+  if (first || waits.length !== had) saveWatch($)
+}
+
+/** Closes a wait that is open; false when none was. */
+function endWait(now: number): boolean {
+  if (st.waitingFrom === undefined) return false
+  waits.push(`${st.waitingFrom}-${now}`)
+  st.waitingFrom = undefined
+  return true
+}
+
+/** Writes everything seen so far, one write after another. */
+function saveWatch($: EngineInterface): void {
+  st.watching = (st.watching ?? Promise.resolve()).then(async () => {
+    const root = await $.session.root()
+    const model = await $.session.model().catch(() => undefined)
+    await run($, ['python3', 'tools/scripts/estimate.py', '--watch', String(st.watchSince),
+      ...(waits.length ? ['--waits', waits.join(',')] : []), ...(model ? ['--model', model] : []),
+      '--session', await $.session.id(), '--repo-root', root], root, { timeoutMs: 10_000 })
+  }).catch(() => undefined)
+}
+
 /** Re-reads when the person is needed again, one read at a time; a request
  *  that arrives while one runs makes it run once more. Never awaited by a
  *  hook. With the line off, nothing would show it. */
@@ -430,28 +485,32 @@ function showEstimate($: EngineInterface): void {
         facts.back = text
         $.ui.invalidate('ui.render')
       }
-      // Its time will pass, and the line has to say so, turn or no turn.
+      // The clock moves on, and the line has to say so, turn or no turn.
       if (awaited()) poll($)
     } while (st.estimateAgain)
   })().catch(() => undefined).finally(() => { st.estimating = false })
 }
 
-/** Whether the line shows a time still to come. */
-const awaited = (): boolean => !!facts.back?.startsWith('back ')
+/** Whether what the line shows of the estimate changes as the clock moves.
+ *  estimate.py's 'overdue, was …' is the one text that does not. */
+const awaited = (): boolean => !!facts.back && !facts.back.startsWith('overdue')
 
 /** Closes the estimate when the main session's turn ends and no work goes on
- *  after it. Awaited, so it is done before the turn ends; a failure or a
+ *  after it, or when the person stopped the turn. Awaited, so it is done before the turn ends; a failure or a
  *  timeout leaves the turn ending as it would have. */
-async function finishEstimate($: EngineInterface, sessionId: unknown): Promise<void> {
+async function finishEstimate($: EngineInterface, sessionId: unknown, stopped = false): Promise<void> {
+  // The waits are on disk before the history line is made from them.
+  await st.watching
   const root = await $.session.root()
   const id = typeof sessionId === 'string' && sessionId ? sessionId : await $.session.id()
-  await run($, ['python3', 'tools/scripts/estimate.py', '--finish', '--session', id, '--repo-root', root], root,
-    { timeoutMs: 10_000 })
+  const model = await $.session.model().catch(() => undefined)
+  await run($, ['python3', 'tools/scripts/estimate.py', '--finish', ...(stopped ? ['--stopped'] : []),
+    ...(model ? ['--model', model] : []), '--session', id, '--repo-root', root], root, { timeoutMs: 10_000 })
   showEstimate($)
 }
 
 /** Keeps the segment current while a tool runs or a test run is in progress,
- *  and the estimate while its time is still to come. The tests of a push run
+ *  and the estimate while its text changes with the clock. The tests of a push run
  *  inside one tool call, and no turn event fires until it ends. Stops by itself
  *  when none of these holds. */
 function poll($: EngineInterface): void {
@@ -496,6 +555,7 @@ export const register: Register = on => {
   on('turn.start', ($, e, next) => {
     // A subagent's turn runs inside the main loop's.
     if (e.agentId === undefined) {
+      st.mainTurn = true
       st.toolRan = false
       st.before = fingerprint($).catch(() => undefined)
       // Notes changed between turns (another terminal, a checkout): re-read now.
@@ -503,6 +563,26 @@ export const register: Register = on => {
       void checkModel($).catch(() => undefined)
       showEstimate($)
     }
+    return next(e)
+  })
+
+  // Claude Code fires no Stop for a turn stopped with Esc, so the estimate is
+  // closed here, and marked (TASK-0244).
+  on('turn.complete', async ($, e, next) => {
+    if (e.agentId === undefined) {
+      st.mainTurn = false
+      try {
+        if (endWait(Math.floor((await $.clock.now()) / 1000))) saveWatch($)
+        if (e.isAborted) await finishEstimate($, undefined, true)
+      } catch {
+        // The turn ends as it would have without this module.
+      }
+    }
+    return next(e)
+  })
+
+  on('session.state', async ($, e, next) => {
+    await watchState($, e.status, e.waitingFor).catch(() => undefined)
     return next(e)
   })
 
