@@ -2519,7 +2519,7 @@ items:
       status: merged
       features: [FEAT-0025]
       tests: [TST-0062]
-      note: "TASK-0246, ADR-0051. OWNER-WORDS in the validator. Template 978ea2e and 51ed93b. Not pushed, not synced to any repo."
+      note: "TASK-0246, ADR-0051. OWNER-WORDS in the validator. Template 978ea2e to 28d4bd7, pushed, and synced here on 2027-01-01. Other repos get it with their next sync."
     CHG-20261229-The-Agent-Is-Reminded-To-Revise-Its-Estimate:
       file: "docs/changes/CHG-20261229-The-Agent-Is-Reminded-To-Revise-Its-Estimate.md"
       status: merged

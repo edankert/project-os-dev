@@ -4,7 +4,7 @@ id: INSTR-TESTING
 status: active
 owner: group:maintainers
 created: 2026-03-16
-updated: 2026-10-21
+updated: 2027-01-01
 tags: [instructions, testing]
 ---
 
@@ -16,7 +16,7 @@ The three kinds of acceptance test, their lifecycle, and release gating. There i
 
 A check's test kind is read from three fields it carries: `command:` says who executes it, `kind:` says what it claims, and `covers:` says what it is about (ADR-0034). **Precedence:** a non-empty `command:` makes it an automated test. Otherwise `kind: feature` or `kind: regression` decides it. Otherwise a `covers:` naming an `ISS-*` makes it a regression test, and anything else is a feature test.
 
-Most checks leave `kind:` out and take the kind `covers:` gives. Write `kind: feature` on a check that covers an `ISS-*` but states how the product behaves now, so a change to that behaviour reopens it; the `ISS-*` stays in `covers:` as the record of which defect it came from (project-os-dev ISS-0104, from your-trainer ISS-0414, Edwin, 2026-09-27: "take your recommendation, option 1"). The validator refuses any other `kind:` value, and a `kind:` beside a `command:` (CHECK-KIND).
+Most checks leave `kind:` out and take the kind `covers:` gives. Write `kind: feature` on a check that covers an `ISS-*` but states how the product behaves now, so a change to that behaviour reopens it; the `ISS-*` stays in `covers:` as the record of which defect it came from (project-os-dev ISS-0104, from your-trainer ISS-0414, decided 2026-09-27). The validator refuses any other `kind:` value, and a `kind:` beside a `command:` (CHECK-KIND).
 
 ### Feature tests — re-checked when behaviour changes
 - Asserts *the system does X*, a standing claim about current behaviour; `covers:` names a `FEAT-*`, or the check says `kind: feature`.
@@ -50,7 +50,7 @@ Most checks leave `kind:` out and take the kind `covers:` gives. Write `kind: fe
 - **Say which change did it, in the same action**: the invalidation is a dated event in the release ledger naming the check and the change (`TAXONOMY.md`, "Acceptance outcomes (the ledger's vocabulary)"), and it is refused without a change id; no field on the note records it (ADR-0037). Reason: clearing a tick otherwise destroys the only record the check ever passed, and the re-check never happens (measured in project-os CHG-20260903-Instruction-Weight).
 - Best done at the close-out of the work that caused it, as one sweep over the areas touched.
 - A regression test is not invalidated by a later change; a returned defect files a new issue.
-- **A regression test that also states current behaviour becomes a feature test when a change overlaps it** (project-os-dev ISS-0104, Edwin, 2026-09-27). A regression test's claim should be only that the defect stays fixed. If it also asserts how the product behaves now, a change to that behaviour leaves it ticked though it no longer holds. At the close-out sweep, give it `kind: feature`, keep its `ISS-*` in `covers:`, and invalidate it like any other feature test. This replaces the rule of 2026-09-18 that split such a check in two (project-os-dev ISS-0069).
+- **A regression test that also states current behaviour becomes a feature test when a change overlaps it** (project-os-dev ISS-0104, decided 2026-09-27). A regression test's claim should be only that the defect stays fixed. If it also asserts how the product behaves now, a change to that behaviour leaves it ticked though it no longer holds. At the close-out sweep, give it `kind: feature`, keep its `ISS-*` in `covers:`, and invalidate it like any other feature test. This replaces the rule of 2026-09-18 that split such a check in two (project-os-dev ISS-0069).
 
 ### When to remove
 - **Nothing removes a check.** A check whose subject is gone goes `retired`; one a machine now covers gets a `command:`. Reason: a deleted check cannot report that its covering test was renamed.

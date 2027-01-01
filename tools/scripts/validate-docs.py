@@ -457,8 +457,8 @@ def _release_version_key(raw):
 def _preparing_conflicts(note_index):
     """Platforms carrying **more than one** release in preparation ([[TASK-0557]]).
 
-    Edwin: *"Let's consider one release at the time only … We can potentially
-    have multiple releases going on at the same time for different platforms."*
+    Decided: one release at a time is prepared per platform; releases for
+    different platforms may be under way at once.
 
     **Two on one platform is the state [[ADR-0037]]'s ledger cannot
     represent**: one working ledger per platform, and sealing assigns it to a
@@ -1232,9 +1232,8 @@ REPORTED_BY_RE = re.compile(r"^(user:\S+|review|agent)$")
 #:
 #: Why old findings warn: on 2026-12-19 the validator failed in 11 of 27 repos,
 #: ten of them with no change by anyone, because nine rules reached their date
-#: at once and the pre-commit hook then refused every commit there. Edwin,
-#: 2026-12-19: "I was only considering the old findings, new findings need to
-#: be addressed."
+#: at once and the pre-commit hook then refused every commit there. Decided
+#: 2026-12-19: only a repo's old findings warn; a new finding must be fixed.
 RELEASE_MODE = False
 
 
@@ -1976,6 +1975,141 @@ RULE_ARRIVED = {
     "FEATURE-UNCOVERED": "2026-08-25",
     "REVIEW-STALE": "2026-09-18",
 }
+#: OWNER-WORDS (WRITING.md, "No words of a person"; project-os-dev ADR-0051): a
+#: note states what was decided or reported in plain words. It is an error in a
+#: note created or updated on or after the day the rule reached the repo, and is
+#: only counted in the others, so a sync does not turn a repo red.
+WORDS_RULE_FROM = "2027-01-01"
+_PAST_VERBS = (
+    "said|asked|wrote|answered|replied|wanted|wished|chose|decided|requested|told|"
+    "preferred|liked|complained|reported|confirmed|agreed|picked|noticed|insisted|suggested"
+)
+#: Not "decides", "chooses" or "confirms": "Robin decides whether 1.0 waits"
+#: names an open decision and reports nothing anybody said.
+_PRESENT_VERBS = "says|asks|writes|wants|wishes|requests|tells|prefers|likes"
+_RECORD_LINE_RE = re.compile(r"^\s*(?:>\s*)*→\s*(?:Accept|Decline)\s*—")
+_QUOTE_CALLOUT_RE = re.compile(r"^\s*(?:>\s*)+\[!quote\][+-]?\s*As reported", re.I)
+_QUOTED_RES = (
+    re.compile(r'\\"(.*?)\\"'),
+    re.compile(r'"([^"]*)"|“([^”]*)”'),
+    #: Single quotes, as in a YAML list item. A letter before the opening mark
+    #: or after the closing one means it is an apostrophe.
+    re.compile(r"(?<!\w)'([^']+)'(?!\w)|(?<!\w)‘([^’]+)’(?!\w)"),
+)
+_SENTENCE_END_RE = re.compile(
+    r"(?<!\be\.g)(?<!\bi\.e)(?<!\bvs)[.!?][\"”')*_]*\s+(?=[\"“*_(]*[A-Z0-9])")
+
+
+def _owner_names(frontmatters):
+    """The names in `owner: user:<name>` fields, which are the people's names."""
+    names = set()
+    for fm in frontmatters:
+        owner = fm.get("owner")
+        for value in owner if isinstance(owner, list) else [owner]:
+            m = re.match(r"^user:\s*([A-Za-z][\w.'-]*(?: [A-Z][\w'-]*)*)\s*$", str(value or ""))
+            if m and m.group(1).lower() not in ("name", "you"):
+                names.add(m.group(1))
+    return names
+
+
+def _word_patterns(names):
+    """(any person, a person followed by a verb of saying or wishing).
+
+    "the owner" takes only past verbs: "when the owner asks" states a rule, and
+    "the owner asked" reports what somebody did.
+    """
+    named = "|".join(sorted((re.escape(n) for n in names), key=len, reverse=True))
+    #: A capitalised word after a name is its surname.
+    named = r"(?:%s)(?-i:\s+[A-Z][a-z]+)??" % named if named else ""
+    person = r"\b(?:the owner%s)\b" % ("|" + named if named else "")
+    helpers = r"(?:\s+(?:has|had|have|also|then|first|later|again|himself|herself|never|once)){0,2}\s+"
+    said = [r"\bthe owner%s(?:%s)\b" % (helpers, _PAST_VERBS),
+            r"\b(?:said|asked for|wanted|chosen|requested)\s+by\s+" + person]
+    if named:
+        said.append(r"\b%s%s(?:%s|%s)\b" % (named, helpers, _PAST_VERBS, _PRESENT_VERBS))
+    return re.compile(person, re.I), re.compile("|".join(said), re.I)
+
+
+def _quote_after_name(line, person):
+    """True when a name is followed, in the same sentence, by four quoted words
+    or more that a colon, a comma or a dash introduces, or that stand right
+    after the name. A screen text further on in a sentence has none of those
+    before it."""
+    quotes = []
+    for pattern in _QUOTED_RES:
+        for m in pattern.finditer(line if pattern is _QUOTED_RES[0] else line.replace('\\"', "__")):
+            inside = next(g for g in m.groups() if g is not None)
+            # A quotation that names the person is a heading or the next entry of a list.
+            if person.search(inside):
+                continue
+            if sum(1 for w in inside.split() if any(c.isalpha() for c in w)) >= 4:
+                quotes.append(m.start())
+    for name in person.finditer(line):
+        for start in quotes:
+            if start < name.end():
+                continue
+            between = line[name.end():start]
+            if _SENTENCE_END_RE.search(between):
+                continue
+            in_bracket = between.count("(") > between.count(")") - (1 if between.startswith(")") else 0)
+            if ((re.search(r"[:,—–]\s*[*_]*$", between) and not re.search(r'["”]\s*,\s*$', between)
+                 and not in_bracket)
+                    or re.match(r"^(?:['’]s)?(?:\s+[^\W\d_]+){0,2}\s*[*_]*$", between)):
+                return True
+    return False
+
+
+def owner_words_in(text, person, said):
+    """[(line number, what was found)] for one note. Code is not anybody's words."""
+    found = []
+    fence = None
+    for number, line in enumerate(text.split("\n"), 1):
+        mark = FENCE_RE.match(line.lstrip("> \t"))
+        if mark:
+            fence = None if fence == mark.group(1) else (fence or mark.group(1))
+            continue
+        if fence:
+            continue
+        plain = re.sub(r"`[^`]*`", lambda m: "_" * len(m.group(0)), line)
+        if _QUOTE_CALLOUT_RE.match(plain):
+            found.append((number, "keeps a quoted report in a callout"))
+        elif _RECORD_LINE_RE.match(plain):
+            found.append((number, "keeps a decision record line as it was typed"))
+        elif said.search(plain):
+            found.append((number, "says what a person said or wished"))
+        elif _quote_after_name(plain, person):
+            found.append((number, "quotes a person"))
+    return found
+
+
+def validate_owner_words(root, docs_dir, report):
+    """OWNER-WORDS over every note under docs/ (see WORDS_RULE_FROM)."""
+    notes = []
+    for path in sorted(docs_dir.rglob("*.md")):
+        if "__templates__" in path.parts or "__bases__" in path.parts:
+            continue
+        notes.append((path, parse_frontmatter(path) or {}))
+    person, said = _word_patterns(_owner_names(fm for _p, fm in notes))
+    arrived = rule_arrived_here(root, "OWNER-WORDS", WORDS_RULE_FROM)
+    for path, fm in notes:
+        try:
+            text = path.read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError):
+            continue
+        findings = owner_words_in(text, person, said)
+        if not findings:
+            continue
+        changed = max(str(fm.get(key) or "")[:10] for key in ("created", "updated"))
+        if not (re.match(r"^\d{4}-\d{2}-\d{2}$", changed) and changed >= arrived):
+            report.old_words += len(findings)
+            continue
+        rel = path.relative_to(root).as_posix()
+        name = str(fm.get("id") or "").strip() or rel
+        for number, what in findings:
+            report.error("OWNER-WORDS", "%s %s (%s:%d); state it in plain words "
+                         "(WRITING.md, \"No words of a person\")" % (name, what, rel, number))
+
+
 _FINDING_ID = re.compile(r"^([A-Z]+-\d+[A-Za-z]?)\b")
 #: What the validator still says about an archived note (ISS-0091): whether it
 #: parses, whether its id is unique and counted, and whether links resolve.
@@ -1996,6 +2130,8 @@ class Report:
         #: the finding is about a note finished before its rule arrived.
         self.predates = None
         self.predating = {}
+        #: OWNER-WORDS findings in notes not changed since the rule arrived.
+        self.old_words = 0
         #: Ids of notes under docs/archive/, set by validate() (ISS-0091).
         self.archived = set()
         self.archived_hidden = 0
@@ -2041,7 +2177,7 @@ class Report:
         self.warnings.append("WARN  [%s] %s" % (code, msg))
 
 
-def rule_arrived_here(root, code):
+def rule_arrived_here(root, code, template=None):
     """The day `code` reached this repo: the later of the template's date and
     the first commit of this repo's own validate-docs.py that contains it.
 
@@ -2049,7 +2185,7 @@ def rule_arrived_here(root, code):
     it was written. The git lookup is cached with this file, so it runs once
     per template update.
     """
-    template = RULE_ARRIVED.get(code, "")
+    template = template or RULE_ARRIVED.get(code, "")
     script = Path(root) / "tools" / "scripts" / "validate-docs.py"
     if not script.is_file():
         return template
@@ -2058,7 +2194,9 @@ def rule_arrived_here(root, code):
         out = _git_out(root, "log", "-S", '"%s"' % code, "--reverse", "--format=%ad",
                        "--date=short", "--", "tools/scripts/validate-docs.py")
         return (out or "").split("\n", 1)[0].strip()
-    here = cached_note_value(script, "arrived-" + code, first_commit)
+    #: An empty answer means the sync is not committed yet. The cache is keyed
+    #: on the script, which the commit does not change, so ask again.
+    here = cached_note_value(script, "arrived-" + code, first_commit) or first_commit(script)
     return max(template, here) if here else template
 
 
@@ -2251,9 +2389,9 @@ _BRIEF_PLACEHOLDER_RE = re.compile(r"REPLACE[ _-]?ME", re.IGNORECASE)
 def validate_decision_options(root, report):
     """DECISION-OPTIONS — a decision's options can be read, or nobody can pick one.
 
-    Edwin, 2026-08-12, on a `proposed` ADR listing three options: *"why do I not
-    have a way to select an option? how can we make sure the LLM formats the
-    document correctly for me to be able to make these decisions?"*
+    Reported 2026-08-12 on a `proposed` ADR listing three options: there was no
+    way to select one. Required since: documents are formatted so that the
+    decision can be recorded.
 
     A control can only offer what a document declares. Measured that day across
     one corpus: three decisions carried an ``## Options`` section in **two**
@@ -2591,8 +2729,8 @@ def validate_review_and_issue_fields(note_index, grandfathered, report):
 
     ISSUE-QUESTION: such an issue that says it waits on the owner carries a
     `question:` with the question, its options and a recommendation. Measured
-    2026-09-18: 16 open issues in your-trainer said they waited on Edwin, and
-    most did not state a question he could answer.
+    2026-09-18: 16 open issues in your-trainer said they waited on the owner,
+    and most did not state a question the owner could answer.
     """
     seen = set()
     for note_id, (path, fm) in sorted(note_index.items()):
@@ -3088,7 +3226,7 @@ def validate_acceptance_location(root, report, note_index):
 def declared_check_kind(fm):
     """The test kind an acceptance check declares in `kind:`, lower-cased, or "".
 
-    project-os-dev ISS-0104 (your-trainer ISS-0414, Edwin, 2026-09-27): a check
+    project-os-dev ISS-0104 (your-trainer ISS-0414, decided 2026-09-27): a check
     may say `kind: feature` or `kind: regression`, and that wins over the kind
     its `covers:` would give. A `command:` still makes it automated. Read here
     so the validator and `release-test.py` agree on one spelling.
@@ -3957,7 +4095,7 @@ def released_finished(root, note_index):
 def _released_finished_at_tag(root, note_index):
     """(tag, ids of notes finished when that release went out and finished now).
 
-    project-os-dev TASK-0184, Edwin 2026-09-26: a note released earlier should
+    project-os-dev TASK-0184, decided 2026-09-26: a note released earlier should
     only be the subject of a finding about a newer note that changes what it
     shipped, and that finding belongs on the newer note. So content rules stop
     judging these notes; structural checks and FROZEN-EDIT still do. Each
@@ -4011,9 +4149,8 @@ def _released_finished_at_tag(root, note_index):
 def validate_frozen_edits(root, report):
     """FROZEN-EDIT: a released ticket was edited (ISS-0097, ADR-0048).
 
-    A warning, never an error, as Edwin decided on 2026-09-26: "I think warning
-    we need to allow editing frozen tickets for unforeseen circumstances". The
-    warning names the ticket, so the edit is a visible choice rather than
+    A warning, never an error (decided 2026-09-26): editing a frozen ticket must
+    stay possible for unforeseen cases. The warning names the ticket, so the edit is a visible choice rather than
     routine upkeep. A pure rename is not an edit: that is how the archive
     moves a note (ISS-0091). Nor is a diff that touches only the fields the
     tools write, such as a supersession pointer.
@@ -4219,6 +4356,7 @@ def validate(root, report):
     validate_design_notes(root, docs_dir, report)
     validate_release_contents(note_index, report)
     validate_review_and_issue_fields(note_index, grandfathered, report)
+    validate_owner_words(root, docs_dir, report)
     validate_frozen_edits(root, report)
     validate_plan_notes(root, docs_dir, allowed_status, grandfathered, report)
 
@@ -5420,6 +5558,10 @@ def main(argv=None):
                   "(%s), so all their findings warn. Record the list with: python3 "
                   "tools/scripts/grandfather.py --old (the pre-commit hook runs it); after that a new "
                   "finding of these rules is an error" % (len(report.unlisted), ", ".join(sorted(report.unlisted))))
+        if report.old_words:
+            print("validate-docs: %d OWNER-WORDS finding(s) not shown, in notes not changed since the "
+                  "rule arrived; only a note created or updated since then is an error (ADR-0051)"
+                  % report.old_words)
         if report.predating:
             print("validate-docs: %d finding(s) not shown, about notes finished before their rule "
                   "arrived (%s); ADR-0048" % (sum(report.predating.values()), ", ".join(

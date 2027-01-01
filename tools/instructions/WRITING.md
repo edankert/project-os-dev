@@ -4,7 +4,7 @@ id: INSTR-WRITING
 status: active
 owner: group:maintainers
 created: 2026-08-31
-updated: 2026-09-03
+updated: 2027-01-01
 tags: [instructions, writing, clarity, prose]
 ---
 
@@ -18,7 +18,7 @@ Scope: everything written for a human — chat replies, commit messages, and the
 
 An agent that knows a codebase well packs a paragraph of meaning into a four-word phrase, invents a private vocabulary for the project, and puts the conclusion three paragraphs down. Every sentence is accurate, and every one costs the reader a decoding step.
 
-Steven Pinker calls this the *curse of knowledge*: once you have chunked an idea into a label, you forget that the reader has not. Reported here by a maintainer on 2026-08-31, echoing more than one reader — "a lot of terminology at a very high level of abstraction, which makes it very difficult to understand".
+Steven Pinker calls this the *curse of knowledge*: once you have chunked an idea into a label, you forget that the reader has not. Reported here on 2026-08-31 by more than one reader: so much terminology, at so abstract a level, that the text was very hard to follow.
 
 ## Rules
 
@@ -34,6 +34,17 @@ Steven Pinker calls this the *curse of knowledge*: once you have chunked an idea
 10. **Cadence.** Before starting, say in one line what you are about to do. Close with a recap that stands on its own: what was found, what was done, what is next. A reader who sees only the last message should have the whole picture.
 11. **A note says what is true now.** When a task, feature or requirement changes, rewrite it to its current state rather than adding a dated section below the old text. The story of how it got there goes in the change note and the commit message. A standing record, such as an ADR, keeps at most a short dated decision log. Reason: every later reader reads the whole note to find the current state. In this repo TASK-0125 carried four dated sections of history, and your-trainer's FEAT-0122 about forty paragraphs of dated evidence (project-os-dev ISS-0098).
 12. **Link a rule by name; do not restate it.** A note that depends on a project rule names the file and heading, such as `TESTING.md`, "The release test", rule 9. Reason: when the rule changes, a copy is wrong, and a search returns the copies alongside the rule (project-os-dev ISS-0092).
+
+## No words of a person
+
+A note states what was decided, reported or required, in plain words of its own, with the date and, where it matters, the version and the device. It holds no direct quote of a person who works on the project, and does not say that a person said, asked, wanted or chose something. Reason: a private repository may be published later.
+
+Not `Sam, 21:54: "this is still not right, the line jumps"` but `Reported 2026-12-29 on 0.0.54: the line jumps when it is released. Tried on a Manta.`
+
+- **Where it applies:** notes, `SNAPSHOT.yaml`, `CLAUDE.md`, comments in code, commit messages, release pages and every other text that can become public.
+- **What stays as it is:** screen texts, log lines, error messages, file names and quotations from outside documentation. A person's full name stays where a licence, a README or an author field needs it. Dates, clock times and project names may stay.
+- **No real contact data** in notes, test data or pictures: no real postal address, phone number, e-mail address, server address or login. Use `example.com`, `192.0.2.1` and invented people.
+- **Checked:** `validate-docs.py` reports `OWNER-WORDS`, an error in a note created or updated since the rule reached the repository.
 
 ## Two kinds of message
 

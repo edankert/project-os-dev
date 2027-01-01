@@ -155,7 +155,7 @@ find_note() {
   find "$PROJECT_DIR/docs" -name "$1-*.md" -type f 2>/dev/null | head -1 | sed "s|^$PROJECT_DIR/||"
 }
 
-MIDFLIGHT="If you are stopping mid-flight for the user, write the handoff into the task note (HANDOFF.md, Before stopping work: what was done, what is next, approaches set aside, the user's decisions in their words), then stop; this check lets that second stop through."
+MIDFLIGHT="If you are stopping mid-flight for the user, write the handoff into the task note (HANDOFF.md, Before stopping work: what was done, what is next, approaches set aside, the user's decisions in plain words with every limit and condition), then stop; this check lets that second stop through."
 
 if [ -n "$FOCUS_TASK" ] && [ "$FOCUS_TASK" != "" ] && [ "$FOCUS_TASK" != "null" ]; then
   # Focus task is still set — might need close-out. Spend the marker: the next

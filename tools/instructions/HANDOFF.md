@@ -4,7 +4,7 @@ id: INSTR-HANDOFF
 status: active
 owner: group:maintainers
 created: 2026-01-29
-updated: 2026-10-30
+updated: 2027-01-01
 tags: [instructions, handoff]
 ---
 
@@ -20,7 +20,7 @@ The durable handoff surface is the snapshot plus the notes; anything a successor
 3. Record what is in flight in the active task/issue note: what was done, what is next, and any blocker (a brief "Next Actions" section).
 4. Ensure uncommitted work is described somewhere durable (task note or `CHG-*`), since the working tree is not part of the handoff surface.
 5. Record the approaches you tried and set aside, each with the reason it was closed, in the task note's `## Notes` section. Reason: a successor who inherits only the position re-explores every closed path.
-6. Record constraints and user decisions in the user's exact words, in the same section or in the decision callout `DECISIONS.md` describes. Reason: a paraphrase is where a constraint quietly loosens.
+6. Record constraints and user decisions in plain words, in the same section or in the decision callout `DECISIONS.md` describes, with every number, limit, condition and exception they carry (`WRITING.md`, "No words of a person"). Reason: a loose summary is where a constraint quietly loosens.
 
 ## Recovery checklist
 1. Start from the orientation the session-start hook printed (`python3 tools/scripts/snapshot-slice.py` prints it again): `focus`, in-flight statuses, and `updated`.
@@ -36,4 +36,4 @@ A Claude Code `/goal` has a separate checker. After every turn, it reads the goa
 3. When only the person's input remains, say so once. List what is left, one decision per item, and say that `/goal clear` ends the goal; a bare `/goal` does not. Answer each later check in one line.
 4. Before listing what waits on the person, check what they have already answered: the notes, and the cockpit's open cards if the project has one.
 
-Reason: on 2026-10-30, a project-os-cockpit goal, "implement and test phase-0018 fully", counted the owner's manual walks as part of "test". It looped for hours after the agent's work was done, and the owner answered the same question eight times.
+Reason: on 2026-10-30, a project-os-cockpit goal, "implement and test phase-0018 fully", counted the owner's manual walks as part of "test". It looped for hours after the agent's work was done, and the same question was put and answered eight times.

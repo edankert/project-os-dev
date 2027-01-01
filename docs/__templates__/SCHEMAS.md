@@ -35,6 +35,7 @@ Conventions (naming, linking, property rules): `../../tools/instructions/OBSIDIA
   - Prefer links (`[[...]]`) when pointing to other notes in this docs set.
 - (optional) `source` (list of strings/links): Provenance for imported/derived items.
   - Use for links to external trackers, changelogs, or source documents.
+  - For a source that was said or typed, give the date, place and occasion without the words (`tools/instructions/WRITING.md`, "No words of a person").
 - (optional) `origin` (link): The former parent an item was descoped from when it was `deferred`.
   - Set by the deferral procedure (`tools/instructions/STATUSES.md`, "Deferral and re-adoption"); kept as history after re-adoption.
   - Distinct from `source` (import provenance): `origin` records where work was originally scoped inside this project.

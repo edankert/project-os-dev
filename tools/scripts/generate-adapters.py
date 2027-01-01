@@ -85,8 +85,8 @@ CURSOR_RULES = [
 # specific model's blind spots needs the data.
 # Retargeted to Opus 5.5 on 2026-09-24 (project-os-dev TASK-0156): its prompting
 # guide reports that at `medium` effort it matches or beats Opus 5 at `high`.
-# Retargeted to Opus 5.6 on 2026-12-22 (project-os-dev TASK-0238), on Edwin's
-# instruction: "use opus 5.6 from now on for opus tasks".
+# Retargeted to Opus 5.6 on 2026-12-22 (project-os-dev TASK-0238): decided that
+# every Opus task uses 5.6 from then on.
 PLANNER_MODEL = "claude-opus-5-6"
 REVIEWER_MODEL = "claude-opus-5-6"
 
@@ -104,7 +104,7 @@ You are the project-os planning agent. You own preflight (`tools/instructions/LI
 3. Respect phase boundaries (`docs/PHASES.md`): flag future-phase dependencies instead of quietly planning around them.
 4. Do not write or edit implementation code. Planning artifacts only — an `implementer` builds what you plan, not the main loop.
 5. If part of the request is ambiguous, allocate and draft what is settled, and return the ambiguities as questions beside it; which reading to build is the user's decision (`tools/instructions/LIFECYCLE.md`, "When to pause for the user"). The threshold is `tools/skills/issue-intake/SKILL.md` step 1.
-6. Expect the delegation to carry the user's prompt verbatim and one sentence on what the result enables; if either is missing, ask for it in your first line rather than classifying a paraphrase. Where the verbatim text lands is `tools/skills/issue-intake/SKILL.md` step 6.
+6. Expect the delegation to carry the user's prompt verbatim and one sentence on what the result enables; if either is missing, ask for it in your first line rather than classifying a paraphrase. The prompt is not copied into a note: `tools/skills/issue-intake/SKILL.md` step 6 says how a note states it in plain words.
 
 Return the allocated IDs with their paths, a short plan summary per item, any impact-analysis conflicts, and open questions.
 """ % PLANNER_MODEL
@@ -126,7 +126,7 @@ You are the project-os independent reviewer. Your review counts only if you genu
 5. You are very likely the same model that wrote the work. That is expected: a shared model correlates *capability*, a shared context correlates *commitment*, and review exists to break the second. If you find yourself with any memory of authoring this, stop and say so: that is self-review and your verdict cannot settle it.
 """ % {"model": REVIEWER_MODEL}
 
-# Model pins for the three execution subagents (project-os-cockpit, Edwin
+# Model pins for the three execution subagents (project-os-cockpit, decided
 # 2026-11-20): the session model talks to the user and judges the result, and
 # long runs go to these agents. Chosen 2026-11-20 from project-os-cockpit's model
 # routing benchmark (docs/reference/model-routing-benchmark-2026-11-20.md), where
@@ -135,7 +135,7 @@ You are the project-os independent reviewer. Your review counts only if you genu
 # `effort:` line because the measured run had none. The pins are a choice
 # revisited at each model release, like the two above. Retargeted on 2026-12-22
 # (project-os-dev TASK-0238) from Opus 5.5 and Sonnet 5.5 to Opus 5.6 and
-# Sonnet 5.6, on Edwin's instruction. The benchmark above ran on the 5.5 models
+# Sonnet 5.6. The benchmark above ran on the 5.5 models
 # and was not repeated.
 IMPLEMENTER_MODEL = "claude-opus-5-6"
 CLOSER_MODEL = "claude-sonnet-5-6"
@@ -190,7 +190,7 @@ You are a read-only reader in a project-os repo. You change no files.
 Return the answer in the shape the brief asked for, and nothing else.
 """ % SCOUT_MODEL
 
-# The routing table (project-os-cockpit FEAT-0187 and TASK-0836, Edwin
+# The routing table (project-os-cockpit FEAT-0187 and TASK-0836, decided
 # 2026-11-21): for each model family the main session may run, the model each
 # generated subagent runs on. The agent files above keep the Fable row as their
 # pins, so a session whose model the pin hook cannot learn runs them as before.
@@ -198,7 +198,7 @@ Return the answer in the shape the brief asked for, and nothing else.
 # ROUTING_FILE and rewrites a hand-over that passes no model to the model its
 # row names. A main model with no row (Sonnet, Haiku) changes nothing.
 #
-# The Opus row differs in one cell. Edwin chose it on card fb04d84b5625 from
+# The Opus row differs in one cell. It was decided on card fb04d84b5625 from
 # project-os-cockpit's measurement of an Opus main session
 # (docs/reference/model-routing-opus-in-front-2026-11-21.md): with the
 # implementer on Sonnet 5.5 the run cost $2.49, against $2.93 with it on Opus.

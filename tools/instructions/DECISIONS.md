@@ -47,10 +47,12 @@ Every human verb (accept, approve, decline, supersede, triage) may carry a note,
 ## Decision record
 
 > [!note] Accept — 2026-08-12 (user:edwin)
-> Option 3, but consequence 3 needs the digest question settled first.
+> Decided: option 3, on condition that the digest question of consequence 3 is settled first.
 ```
 
-It is a callout so Obsidian and the cockpit both render it; it appends, so a second decision adds a second callout and the first is never edited; the prose is quoted line by line, so a note containing `---` or a heading cannot alter the file. Reason: without this a project records *that* a human decided and never *why* (ADR-0020 holds the measurement).
+**The record is rewritten in plain words before it is committed.** The cockpit writes an answer from its bar into the note as it was typed, as lines starting `→ Accept —` or `→ Decline —` with the person's comment. Keep the callout's first line as it is. Replace what stands under it with the question in one short line and then `Decided: ...`, with what was chosen and any condition that was added (`WRITING.md`, "No words of a person"; validator OWNER-WORDS).
+
+It is a callout so Obsidian and the cockpit both render it; it appends, so a second decision adds a second callout, and what the first one decided is never changed; the prose is quoted line by line, so a note containing `---` or a heading cannot alter the file. Reason: without this a project records *that* a human decided and never *why* (ADR-0020 holds the measurement).
 
 ## A decision that offers options
 

@@ -4,7 +4,7 @@ id: SKILL-ISSUE-INTAKE
 status: active
 owner: group:maintainers
 created: 2026-01-27
-updated: 2026-09-18
+updated: 2027-01-01
 tags: [skills, issues]
 ---
 
@@ -45,7 +45,7 @@ tags: [skills, issues]
 6. Create/update the issue note from `../../../docs/__templates__/issue.md`:
    - set `phase` in frontmatter if applicable
    - include repro, expected vs actual, evidence paths
-   - put the reporter's words verbatim in the "As reported" callout under Problem, and keep your paraphrase outside it; a fix is judged against the sentence the reporter wrote
+   - state what was reported in the "Reported" callout under Problem, in plain words of your own with the date, version and device: what was done, what was seen and what was expected, with every number and condition, because a fix is judged against it. No quote of the reporter (`../../instructions/WRITING.md`, "No words of a person")
    - **the title and the first sentence say what a user would notice**, in plain words (`../../instructions/WRITING.md`): "Two screens disagree about whether anything is waiting to ship", not "the platform scoping stops at the derived view". The code symbol comes after
    - set `reported_by:` — `user:<name>` when a person reported it, `review` when a review found it, `agent` when an agent found it while working (validator ISSUE-REPORTER)
    - if the issue needs the owner's decision, fill `question:` with the question, the options and your recommendation, and ask it in your reply as well. An issue that says it waits on the owner without one draws ISSUE-QUESTION. If a sensible default exists, take it and record it instead of asking

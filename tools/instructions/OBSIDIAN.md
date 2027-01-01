@@ -68,7 +68,7 @@ Obsidian's callout syntax is part of the record's vocabulary, not a rendering fl
 
 ```markdown
 > [!note] Accept — 2026-08-12 (user:edwin)
-> The reasoning, in the decider's own words.
+> Decided: what was chosen, and why, in plain words.
 ```
 
 Used by the decision record (`DECISIONS.md`) and available anywhere prose needs to be set apart. **Both readers must render it** — Obsidian does natively, and a tool that renders project-os notes should too, degrading an unrecognised type to a plain blockquote **with its title kept** rather than printing `[!whatever]` at the reader. Obsidian ships dozens of types; an unknown one is a rendering question, never an error.
