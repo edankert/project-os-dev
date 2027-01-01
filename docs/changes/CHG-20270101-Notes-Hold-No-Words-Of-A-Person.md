@@ -7,7 +7,7 @@ owner: user:edwin
 created: 2027-01-01
 updated: 2027-01-01
 source: ["[[TASK-0246-The-Template-Keeps-No-Words-Of-A-Person-In-Notes]]"]
-commit: "project-os 978ea2e"
+commit: "project-os 978ea2e, 51ed93b"
 pr: ""
 impacts: ["tools/instructions/WRITING.md","tools/instructions/LIFECYCLE.md","tools/instructions/DECISIONS.md","tools/instructions/HANDOFF.md","tools/instructions/OBSIDIAN.md","docs/__templates__/issue.md","docs/__templates__/SCHEMAS.md","tools/skills/issue-intake/SKILL.md","tools/skills/ad-hoc-intake/SKILL.md","tools/scripts/validate-docs.py","tools/scripts/test-owner-words.sh"]
 platforms: []
