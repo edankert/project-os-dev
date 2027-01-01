@@ -7,14 +7,14 @@ status: done
 phase: "[[PHASE-0003]]"
 owner: user:edwin
 created: 2026-09-03
-updated: 2026-09-03
+updated: 2027-01-01
 source: ["[[Prompting-Guide-Review-2026-09-03]] findings 4.2, 5.1, 5.2"]
 goal: "Finish WRITING.md with the four rules the guides state and it does not, including the ban on mannered prose the corpus is currently teaching. Give titles and snapshot fields a stated length, since the snapshot is what every session loads first."
 requirements: []
-tasks: ["[[TASK-0096]]", "[[TASK-0097]]"]
+tasks: ["[[TASK-0096]]", "[[TASK-0097]]", "[[TASK-0246]]"]
 release: ""
 related: ["[[ADR-0018-What-The-Generator-Owns]]", "[[ISS-0030-Retention-Is-Policy-Nothing-Performs]]"]
-tests: []
+tests: ["[[TST-0062]]"]
 acceptance_exception: "The deliverable is how prose reads, and no command distinguishes a rule that is stated from a rule that is followed. A grep would confirm that WRITING.md contains five new rules, which is not the claim. The discharge is the independent-review pass on the first change note and task notes written after the rules land, reading them against the rules — the walk an acceptance check would ask a person to perform, already owed on those notes by QUALITY.md."
 ---
 

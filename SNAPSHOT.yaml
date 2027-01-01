@@ -30,7 +30,7 @@ counters:
   # ADR-0030..ADR-0043 by bare number (TESTING.md's 'ADR-0031', SCHEMAS.md's 'ADR-0032' and
   # 'ADR-0034', and more), so a local ADR-0030..0043 would make those citations ambiguous.
   # Same fix as project-os-cockpit ISS-0123. 0030-0043 are never allocated here.
-  ADR: 50
+  ADR: 51
   CHG:
     last_date: 20260916
   FEAT: 46
@@ -39,8 +39,8 @@ counters:
   REL: 0
   REQ: 40
   RISK: 10
-  TASK: 245
-  TST: 61
+  TASK: 246
+  TST: 62
   WF: 3
 
 focus:
@@ -130,7 +130,7 @@ items:
       owner: user:edwin
       goal: "Bring the template's instructions, skills, hooks and subagents in line with the Claude 5 prompting guides: remove the contradictions, state each rule once, trim what every session loads, and stop the hooks and hints from teaching bypasses"
       features: [FEAT-0039, FEAT-0021, FEAT-0024, FEAT-0025, FEAT-0026, FEAT-0027, FEAT-0028]
-      tasks: [TASK-0156, TASK-0157, TASK-0158, TASK-0159, TASK-0160, TASK-0080, TASK-0081, TASK-0163, TASK-0164, TASK-0165, TASK-0166, TASK-0167, TASK-0090, TASK-0091, TASK-0092, TASK-0093, TASK-0094, TASK-0095, TASK-0096, TASK-0097, TASK-0098, TASK-0099, TASK-0100, TASK-0101, TASK-0102, TASK-0103, TASK-0104, TASK-0105, TASK-0106, TASK-0107, TASK-0108, TASK-0109, TASK-0161]
+      tasks: [TASK-0156, TASK-0157, TASK-0158, TASK-0159, TASK-0160, TASK-0080, TASK-0081, TASK-0163, TASK-0164, TASK-0165, TASK-0166, TASK-0167, TASK-0090, TASK-0091, TASK-0092, TASK-0093, TASK-0094, TASK-0095, TASK-0096, TASK-0097, TASK-0098, TASK-0099, TASK-0100, TASK-0101, TASK-0102, TASK-0103, TASK-0104, TASK-0105, TASK-0106, TASK-0107, TASK-0108, TASK-0109, TASK-0161, TASK-0246]
       note: "Reopened for new scope 2026-09-24: the Opus 5.5 guide review. The 2026-09-03 scope (FEAT-0024 to FEAT-0028) is recorded in the phase note."
     PHASE-0004:
       file: docs/phases/PHASE-0004-The-Walk.md
@@ -365,7 +365,7 @@ items:
       status: done
       phase: "[[PHASE-0003]]"
       owner: user:edwin
-      tasks: [TASK-0096, TASK-0097]
+      tasks: [TASK-0096, TASK-0097, TASK-0246]
       note: "Prompting-guide review findings 4.2, 5.1, 5.2. Carries an acceptance_exception rather than an acceptance check: no command distinguishes a writing rule that is stated from one that is followed."
     FEAT-0024:
       file: "docs/features/pause-and-scope-rules/FEAT-0024-One-Pause-Rule-And-The-Scope-Rules-The-Guides-State.md"
@@ -494,6 +494,10 @@ items:
   # Pruned: FEAT-0001 through FEAT-0006 (all done, PHASE-0001). Notes preserved under docs/features/.
 
   tasks:
+    TASK-0246:
+      file: docs/features/writing-and-length/plan/tasks/TASK-0246-The-Template-Keeps-No-Words-Of-A-Person-In-Notes.md
+      status: done
+      parent: FEAT-0025
     TASK-0245:
       file: docs/features/time-until-needed/plan/tasks/TASK-0245-The-Agent-Is-Reminded-To-Revise-Its-Estimate-When-A-Task-Finishes.md
       status: done
@@ -2315,6 +2319,13 @@ items:
       level: system
       features: [FEAT-0046]
       tasks: [TASK-0242]
+    TST-0062:
+      file: docs/features/writing-and-length/plan/tests/TST-0062-A-Note-With-A-Persons-Words-Is-Refused.md
+      status: active
+      scope: feature
+      level: system
+      features: [FEAT-0025]
+      tasks: [TASK-0246]
     TST-0059:
       file: docs/features/main-session-stays-free/plan/tests/TST-0059-The-Main-Session-Is-Warned-At-Its-Fourth-Code-Edit.md
       status: active
@@ -2502,6 +2513,12 @@ items:
   workflows: {}
 
   changes:
+    CHG-20270101-Notes-Hold-No-Words-Of-A-Person:
+      file: "docs/changes/CHG-20270101-Notes-Hold-No-Words-Of-A-Person.md"
+      status: merged
+      features: [FEAT-0025]
+      tests: [TST-0062]
+      note: "TASK-0246, ADR-0051. OWNER-WORDS in the validator. Not pushed, not synced to any repo."
     CHG-20261229-The-Agent-Is-Reminded-To-Revise-Its-Estimate:
       file: "docs/changes/CHG-20261229-The-Agent-Is-Reminded-To-Revise-Its-Estimate.md"
       status: merged
@@ -2622,6 +2639,11 @@ items:
       status: merged
 
   decisions:
+    ADR-0051:
+      file: docs/decisions/ADR-0051-Notes-Hold-No-Words-Of-A-Person.md
+      status: accepted
+      owner: user:edwin
+      related: [TASK-0246]
     ADR-0050:
       file: docs/decisions/ADR-0050-The-Walk-Becomes-The-Release-Test-And-Its-Expected-Results-Live-In-The-Checks.md
       status: accepted
@@ -2826,9 +2848,9 @@ metrics:
     features_done: 37
     phases_total: 11
     phases_done: 8
-    tasks_total: 244
-    tasks_done: 231
-    tests_total: 47
+    tasks_total: 245
+    tasks_done: 232
+    tests_total: 48
     tests_passing: 0
     tests_failing: 0
     issues_open: 14
@@ -2839,4 +2861,4 @@ metrics:
     requirements_implemented: 35
     risks_open: 6
     releases_total: 0
-    decisions_total: 36
+    decisions_total: 37
