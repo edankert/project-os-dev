@@ -8,7 +8,7 @@ phase: ""
 owner: user:edwin
 created: 2026-09-21
 updated: 2026-09-21
-source: ["Edwin, 2026-09-21, on PHASE-0008 rendering as a dashed label in Obsidian"]
+source: ["Chat, 2026-09-21, on PHASE-0008 rendering as a dashed label in Obsidian"]
 reported_by: "user:edwin"
 question: ""
 severity: medium
@@ -22,12 +22,12 @@ tests: []
 
 ## Problem
 
-A note opened in Obsidian shows some of its linked items as clickable references and others as plain dashed text that goes nowhere. Which one you get depends on how whoever wrote the note happened to spell the link, and three spellings are in use across the repo. Edwin hit this on 2026-09-21 when PHASE-0008 appeared in the features view as a dashed label rather than a ticket.
+A note opened in Obsidian shows some of its linked items as clickable references and others as plain dashed text that goes nowhere. Which one you get depends on how whoever wrote the note happened to spell the link, and three spellings are in use across the repo. Reported 2026-09-21: PHASE-0008 appeared in the features view as a dashed label rather than a ticket.
 
-> [!quote] As reported — 2026-09-21 (user:edwin)
-> But PHASE-0008 in the features view does not show as a ticket/note same in the overview detailed section, it shows as some dashed line label
+> [!note] Reported — 2026-09-21
+> The features view draws PHASE-0008 as a label with a dashed line, and so does the detailed section of the overview. Neither draws it as a note.
 >
-> Links should include the full filename
+> Required: a link carries the whole filename.
 
 The rule is now settled — **a link includes the full filename** — but it is not written anywhere, and nothing checks it.
 
@@ -37,7 +37,7 @@ Open any note with a populated `related:` or `tasks:` field in Obsidian and comp
 
 ## Expected
 
-One form, stated once, and a check that holds notes to it. Per Edwin's ruling: `[[FEAT-0038-Note-Relevance-Harness]]`, with a pipe for a readable label where the slug would be noise in prose.
+One form, stated once, and a check that holds notes to it. As decided on 2026-09-21: `[[FEAT-0038-Note-Relevance-Harness]]`, with a pipe for a readable label where the slug would be noise in prose.
 
 ## Actual
 

@@ -8,7 +8,7 @@ phase: "[[PHASE-0009]]"
 owner: unassigned
 created: 2026-09-26
 updated: 2026-09-26
-source: ["ADR-0048 (proposed), from Edwin's question on 2026-09-26 and the your-trainer time review"]
+source: ["ADR-0048 (proposed), from the owner's question on 2026-09-26 and the your-trainer time review"]
 reported_by: agent
 question: ""
 severity: medium
@@ -39,4 +39,4 @@ TASK-0179. The five content rules carry the date they arrived, and a note finish
 
 ## Widened, 2026-09-26: released notes
 
-TASK-0184, Edwin's decision: a note finished when the last release went out draws only structural findings; a newer note that changes it carries the finding.
+TASK-0184, the owner's decision: a note finished when the last release went out draws only structural findings; a newer note that changes it carries the finding.

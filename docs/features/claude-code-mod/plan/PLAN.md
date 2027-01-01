@@ -5,7 +5,7 @@ status: active
 owner: user:edwin
 created: 2026-10-14
 updated: 2026-10-14
-source: ["[[FEAT-0041-Project-Os-Mod]]", "project-os-cockpit, Edwin 2026-10-14: 'Build FEAT-0041 too'"]
+source: ["[[FEAT-0041-Project-Os-Mod]]", "project-os-cockpit, 2026-10-14, decision to build FEAT-0041 as well"]
 implements: ["[[FEAT-0041-Project-Os-Mod]]"]
 related: ["[[ISS-0106-Project-Os-As-A-Plugin]]", "[[REFERENCE-PROJECT-LINE-CONTRACT]]", "[[RISK-0006-The-Project-Os-Mod-Runs-Unsandboxed-In-Every-Session-On-A-New-Interface]]", "[[TST-0047-A-Claude-Session-Shows-The-Project-Line-And-Names-A-Wrong-Model-And-A-Shell-Edit]]", "[[project-os-cockpit#FEAT-0157-The-Project-State-Sits-Above-The-Claude-Prompt]]", "[[REQ-0003-Hook-Contracts]]", "[[REQ-0004-Tool-Specific-Hook-Implementations]]", "[[ADR-0002-Hook-Contract-Pattern]]"]
 ---
@@ -25,7 +25,7 @@ All paths are in the template. The template sync carries them to each repo.
 
 ## Delivery sequence
 
-1. **Check the two open facts live, before building on them** ([[TASK-0198-Two-Plugins-Share-The-Line-Above-The-Prompt-Checked-Live|TASK-0198]]). With two throwaway plugins loaded together in Claude Code 2.1.300, find out which of two `user`-tier plugins is outer on `ui.render`, whether the outer hook sees the inner hook's tree through `next(e)`, and whether a Button moved into the other plugin's tree still reaches its owner through `ui.press`. Also find out whether `.claude/settings.json` can load a plugin from a folder inside the repo, and what a person sees the first time. Record the answers in the contract note and in ISS-0106. **If the drawing chain does not behave as the contract assumes, stop and ask Edwin** (the contract's fallback changes what project-os knows).
+1. **Check the two open facts live, before building on them** ([[TASK-0198-Two-Plugins-Share-The-Line-Above-The-Prompt-Checked-Live|TASK-0198]]). With two throwaway plugins loaded together in Claude Code 2.1.300, find out which of two `user`-tier plugins is outer on `ui.render`, whether the outer hook sees the inner hook's tree through `next(e)`, and whether a Button moved into the other plugin's tree still reaches its owner through `ui.press`. Also find out whether `.claude/settings.json` can load a plugin from a folder inside the repo, and what a person sees the first time. Record the answers in the contract note and in ISS-0106. **If the drawing chain does not behave as the contract assumes, stop and ask the owner** (the contract's fallback changes what project-os knows).
 2. **The mod reaches every repo** ([[TASK-0199-The-Mod-Reaches-Every-Repo-Through-The-Template-Sync|TASK-0199]]). The plugin folder with an empty `register.ts`, the registration in `generate-adapters.py`, `--check`, `tools/sync/MANIFEST.yaml`, and ADAPTER.md. Fixes [[ISS-0106-Project-Os-As-A-Plugin]].
 3. **Shell edits count as writes** ([[TASK-0200-A-File-Changed-From-The-Shell-Counts-As-A-Write-At-Close-Out|TASK-0200]]) and **the wrong model is named** ([[TASK-0201-A-Session-On-The-Wrong-Model-Is-Named-At-Start|TASK-0201]]). Independent of each other; either order.
 4. **The project line** ([[TASK-0202-The-Project-Line-Above-The-Prompt|TASK-0202]]). The line, its background refresh, and its half of the contract: it joins any `segment:*` it finds beneath it.

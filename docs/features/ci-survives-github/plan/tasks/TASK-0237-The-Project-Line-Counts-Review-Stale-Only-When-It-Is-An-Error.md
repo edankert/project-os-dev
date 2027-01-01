@@ -20,7 +20,7 @@ tests: []
 
 # The project line counts review-stale only when it is an error
 
-The line above the Claude Code prompt shows "N validator errors · N review-stale". The plugin's `parseValidator` (`tools/adapters/claude-code/plugin/hooks/register.ts`, about line 191) counts every validator line that contains `[REVIEW-STALE]`, warning or error. Since TASK-0234 a REVIEW-STALE finding the repo already had is a warning. The line would go on showing it as "1 review-stale" beside "0 validator errors", which reads as something still wrong. Edwin, 2026-12-19: "review the cockpit to ensure this will also fix the cockpit reported errors if we hit these expiration dates."
+The line above the Claude Code prompt shows "N validator errors · N review-stale". The plugin's `parseValidator` (`tools/adapters/claude-code/plugin/hooks/register.ts`, about line 191) counts every validator line that contains `[REVIEW-STALE]`, warning or error. Since TASK-0234 a REVIEW-STALE finding the repo already had is a warning. The line would go on showing it as "1 review-stale" beside "0 validator errors", which reads as something still wrong. Required 2026-12-19: check the cockpit too, so that it stops reporting errors when one of these dates passes.
 
 The comment at that place says REVIEW-STALE is an error "from 2026-11-18"; the validator's date is 2026-12-17, and since TASK-0234 it depends on whether the finding is old.
 

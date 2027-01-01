@@ -53,6 +53,6 @@ Implemented in `~/Dev/repos/project-os` `3c979ee` and amended in `db98f46` after
 - claims come from the criteria, the note's Scope, the linked tests and up to three author claims;
 - a claim with several parts gets a verdict per part, and a *holds* cites its evidence;
 - at most three guards are broken, and only targeted tests are run;
-- **two reviewers run at once on one packet, and the author combines their reports** (Edwin's decision, 2026-09-18). Reviewers write nothing in the notes.
+- **two reviewers run at once on one packet, and the author combines their reports** (the owner's decision, 2026-09-18). Reviewers write nothing in the notes.
 
 The agent runs at `effort: medium`, with `maxTurns: 100` as a backstop. Synced to your-trainer `5b317fb4` and project-os-cockpit `f120f35`.

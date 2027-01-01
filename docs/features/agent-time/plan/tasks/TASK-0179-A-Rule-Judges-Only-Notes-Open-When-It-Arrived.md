@@ -8,7 +8,7 @@ phase: "[[PHASE-0009]]"
 owner: user:edwin
 created: 2026-09-26
 updated: 2026-09-26
-source: ["[[ISS-0094-A-Rule-Judges-Notes-That-Closed-Before-It-Existed]]", "Edwin, 2026-09-26 (/goal): 'implement and test PHASE-0009 fully ... ISS-091 implement as suggested, ISS-0088 also as suggested.'"]
+source: ["[[ISS-0094-A-Rule-Judges-Notes-That-Closed-Before-It-Existed]]", "Chat, 2026-09-26 (/goal), on PHASE-0009, ISS-0091 and ISS-0088"]
 parent: "[[ISS-0094-A-Rule-Judges-Notes-That-Closed-Before-It-Existed]]"
 effort: M
 due: ""

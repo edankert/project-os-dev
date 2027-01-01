@@ -67,4 +67,4 @@ Suites after: `pytest` 2121 passed / 6 skipped, `node --test desktop/tests/*.mjs
 
 ## What is still downstream's
 
-your-trainer TASK-0900 (the surface mapping Edwin approves), TASK-0902 (the `area:` rewrite), TASK-0904 (where captures live), TASK-0906 (the v2.2.0 procedures) and TASK-0907; project-os-cockpit TASK-0622 to TASK-0626. Nothing here waits on them.
+your-trainer TASK-0900 (the surface mapping the owner approves), TASK-0902 (the `area:` rewrite), TASK-0904 (where captures live), TASK-0906 (the v2.2.0 procedures) and TASK-0907; project-os-cockpit TASK-0622 to TASK-0626. Nothing here waits on them.

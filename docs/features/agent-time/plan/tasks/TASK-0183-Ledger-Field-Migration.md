@@ -8,7 +8,7 @@ phase: "[[PHASE-0009]]"
 owner: user:edwin
 created: 2026-09-26
 updated: 2026-09-26
-source: ["[[ISS-0099-Ledger-Field-Warnings-Wait-Ninety-Days]]", "Edwin, 2026-09-26 (/goal): 'implement and test PHASE-0009 fully ... ISS-091 implement as suggested, ISS-0088 also as suggested.'"]
+source: ["[[ISS-0099-Ledger-Field-Warnings-Wait-Ninety-Days]]", "Chat, 2026-09-26 (/goal), on PHASE-0009, ISS-0091 and ISS-0088"]
 parent: "[[ISS-0099-Ledger-Field-Warnings-Wait-Ninety-Days]]"
 effort: M
 due: ""

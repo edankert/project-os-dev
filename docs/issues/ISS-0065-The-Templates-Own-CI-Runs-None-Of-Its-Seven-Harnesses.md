@@ -34,7 +34,7 @@ They are not unrun: every one of them is the `command:` on a `TST-*` note in **p
 - [ ] Decide where the template's own harnesses are declared. A `TST-*` note per script in the template's `docs/tests/` would make its CI run them, and would also be seeded into every new project created from the template, which is noise those projects do not want — so the choice is between that noise and a CI step that names the scripts directly.
 - [ ] Whichever wins, say it once, so the next person adding a harness knows where its note goes. TASK-0113's Definition of Done guessed wrong about this and had to be reconciled.
 
-## Checked against the template, 2026-09-18: a question for Edwin
+## Checked against the template, 2026-09-18: a question for the owner
 
 The template has 17 test scripts. Its CI runs only `test-codex-adapter.sh`; the others run only here, each as a TST note's `command:`.
 
@@ -42,4 +42,4 @@ Checked as part of FEAT-0036 (TASK-0140).
 
 ## Answered and fixed, 2026-09-18
 
-Edwin, 2026-09-18: as recommended. Template 7595361: the template's CI runs every `tools/scripts/test-*.sh` and `test-retention.py`, only when the repository is `edankert/project-os`. Run from a clean checkout before committing: all 15 pass. The TST notes here that run the same scripts stay; they now duplicate the template's CI and can be retired when convenient.
+Decided 2026-09-18: as recommended. Template 7595361: the template's CI runs every `tools/scripts/test-*.sh` and `test-retention.py`, only when the repository is `edankert/project-os`. Run from a clean checkout before committing: all 15 pass. The TST notes here that run the same scripts stay; they now duplicate the template's CI and can be retired when convenient.

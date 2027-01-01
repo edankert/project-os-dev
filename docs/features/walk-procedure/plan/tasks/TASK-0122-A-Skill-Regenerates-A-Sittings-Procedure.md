@@ -8,7 +8,7 @@ phase: "[[PHASE-0005]]"
 owner: user:edwin
 created: 2026-09-14
 updated: 2026-09-14
-source: ["[[ADR-0045-A-Sitting-Is-Walked-From-A-Written-Procedure]] decision 6", "Edwin, 2026-09-14: 'an LLM can always be integrated in these solutions'"]
+source: ["[[ADR-0045-A-Sitting-Is-Walked-From-A-Written-Procedure]] decision 6", "Chat, 2026-09-14, on using an LLM in the solution"]
 parent: "[[FEAT-0031-A-Sitting-Is-Walked-From-A-Written-Procedure]]"
 effort: M
 due: ""
@@ -45,7 +45,7 @@ When the validator reports that a sitting's procedure no longer covers its owed 
 
 The refusals are the failure modes an LLM writing from check notes actually has: inventing a step no check asks for, dropping an owed part that is awkward to reach, paraphrasing an `## Expect` line (fix the check's wording in its note, then quote the fixed line), widening the sitting to make the script work, and writing a duration.
 
-**Two checks in one sitting whose setups conflict is the owner's call.** `WALK.md` is Edwin's file and splitting a sitting changes the order a release is walked in, so the skill says name the two checks and ask rather than splitting it ([[../../../../tools/instructions/LIFECYCLE.md|LIFECYCLE.md]], "When to pause for the user").
+**Two checks in one sitting whose setups conflict is the owner's call.** `WALK.md` is the owner's file and splitting a sitting changes the order a release is walked in, so the skill says name the two checks and ask rather than splitting it ([[../../../../tools/instructions/LIFECYCLE.md|LIFECYCLE.md]], "When to pause for the user").
 
 `release-prep` gained step 2a, before the sheet is generated; `release-verification` gained step 3a, before the matrix. Both say a refused procedure is not a release blocker on its own — the sheet falls back to rows — so neither invents a gate the ADR did not ask for.
 

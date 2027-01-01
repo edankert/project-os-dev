@@ -8,8 +8,8 @@ phase: ""
 owner: user:edwin
 created: 2026-12-29
 updated: "2026-12-29"
-source: ["Edwin, 2026-12-29: two prompts, verbatim under As requested"]
-goal: "At the start of a long turn an agent says when Edwin will be needed again, as a clock time with a range, and corrects it as the work goes on. The time is saved in one small file per session, so the line above the prompt and the cockpit can show it."
+source: ["Chat, 2026-12-29: two prompts, summarised under As requested"]
+goal: "At the start of a long turn an agent says when the owner will be needed again, as a clock time with a range, and corrects it as the work goes on. The time is saved in one small file per session, so the line above the prompt and the cockpit can show it."
 requirements: []
 tasks: ["[[TASK-0239-An-Agent-States-And-Saves-When-It-Will-Need-You-Again]]", "[[TASK-0240-The-Project-Line-Shows-The-Estimate-And-The-End-Of-The-Turn-Closes-It]]", "[[TASK-0244-The-Estimate-History-Leaves-Out-Waiting-And-Marks-A-Stopped-Job]]", "[[TASK-0245-The-Agent-Is-Reminded-To-Revise-Its-Estimate-When-A-Task-Finishes]]"]
 release: ""
@@ -27,19 +27,19 @@ related: ["[[project-os-cockpit#FEAT-0189-The-Cockpit-Shows-When-Each-Project-Wi
 
 ## Goal
 
-An agent that starts a long turn tells Edwin when he will be needed again, for example "back ~14:40, between 14:25 and 15:10". It corrects the time as the work goes on. He can then plan other work around it.
+An agent that starts a long turn tells the owner when he will be needed again, for example "back ~14:40, between 14:25 and 15:10". It corrects the time as the work goes on. He can then plan other work around it.
 
-"Back" means the moment Edwin is needed again: a question, a permission, or a result to look at. It is not only the moment the work is finished.
+"Back" means the moment the owner is needed again: a question, a permission, or a result to look at. It is not only the moment the work is finished.
 
 ## As requested
 
-> [!quote] Edwin, 2026-12-29, first prompt
-> I am wondering if we can ask the agents to estimate how long a job/prompt is going to take before I am needed again? This estimate can be quite rough at first and change over time when more information is available or certain tasks have been completed. This would help me understand how much time I can work on other things before having to come back and work on that thing again?
+> [!note] Required — 2026-12-29, first prompt
+> An agent estimates the time until the owner has to step in again. A rough figure is fine at the start; it is refined as the agent learns more or finishes tasks. The purpose: knowing how long there is for other work in between.
 
-> [!quote] Edwin, 2026-12-29, second prompt
-> file it and build the first version but I want to see this in the workers section and the projects section (where the current LLM activity is shown) of the cockpit. (should this then be built in the cockpit or in both the project-os and cockpit. While doing this I would like to change the mechanism on how the agents work, I would like for a project one main agent that is available to talk to always and which delegates the work to other agents, can you also review this and suggest how to add support for this?
+> [!note] Decided — 2026-12-29, second prompt
+> The feature is filed and a first version is built. The estimate must show in the cockpit, in the workers section and in the projects section, where the present LLM activity stands. Left open: whether the code goes in the cockpit alone or in project-os too. The way agents work also changes: each project gets a single main agent that can always be spoken to and hands work to others. That part was to be reviewed, with a proposal.
 
-The second prompt also asks for one main agent per project that delegates to others. That part is not filed here: it is [[FEAT-0046-You-Can-Talk-To-The-Main-Session-At-Any-Time-While-Helpers-Work|FEAT-0046]].
+The second prompt also covers one main agent per project that delegates to others. That part is not filed here: it is [[FEAT-0046-You-Can-Talk-To-The-Main-Session-At-Any-Time-While-Helpers-Work|FEAT-0046]].
 
 ## Scope
 
@@ -48,7 +48,7 @@ All of it is built in the template, `~/Dev/repos/project-os`. The cockpit's half
 1. [[TASK-0239-An-Agent-States-And-Saves-When-It-Will-Need-You-Again|TASK-0239]]: `tools/scripts/estimate.py`, the rule in `LIFECYCLE.md`, the new `tools/instructions/ESTIMATES.md`, and `test-estimate.sh`.
 2. [[TASK-0240-The-Project-Line-Shows-The-Estimate-And-The-End-Of-The-Turn-Closes-It|TASK-0240]]: the project-os mod shows the time on the project line and closes the estimate when the turn ends; the hand-over reminder names `estimate.py`; their tests.
 3. [[TASK-0244-The-Estimate-History-Leaves-Out-Waiting-And-Marks-A-Stopped-Job|TASK-0244]], added 2026-12-29 after a review: the history leaves out waiting, marks a stopped job and records the model, and the project line never shows a time that has passed.
-4. [[TASK-0245-The-Agent-Is-Reminded-To-Revise-Its-Estimate-When-A-Task-Finishes|TASK-0245]], added 2026-12-29 at Edwin's request: the main session is reminded to revise its open estimate when a task or a helper finishes. The hook is `estimate-reminder.sh`, contract HC-016 in `HOOKS.md`.
+4. [[TASK-0245-The-Agent-Is-Reminded-To-Revise-Its-Estimate-When-A-Task-Finishes|TASK-0245]], added 2026-12-29 at the owner's request: the main session is reminded to revise its open estimate when a task or a helper finishes. The hook is `estimate-reminder.sh`, contract HC-016 in `HOOKS.md`.
 
 Out of scope: learning from past estimates, a list of sessions sorted by return time, estimates per sub-agent, notifications, Codex, and the one-main-agent mechanism.
 
@@ -106,7 +106,7 @@ Two points the contract leaves open, with the reading taken here:
 
 Checked: REQ-0026 (word budgets), REQ-0038 and FEAT-0042 (the other files in `.project-os/`), FEAT-0041 with REFERENCE-PROJECT-LINE-CONTRACT (the project line), and HC-013 in `HOOKS.md`.
 
-- **Tension with [[REQ-0026]].** `LIFECYCLE.md` holds 999 words and must stay under 1,000, so the new rule has no room. The generated Cursor copy has its own limit of 1,040. TASK-0239 makes room by shortening other text in the file without dropping a rule. Raising the budget would be Edwin's decision.
+- **Tension with [[REQ-0026]].** `LIFECYCLE.md` holds 999 words and must stay under 1,000, so the new rule has no room. The generated Cursor copy has its own limit of 1,040. TASK-0239 makes room by shortening other text in the file without dropping a rule. Raising the budget would be the owner's decision.
 - **No conflict with the project line contract.** The time is one more project-os fact on its own line; the `segment:*` keys do not change.
 - **No conflict with HC-013.** The hook stays plain bash; it gains one file read, and only on the calls where it already speaks.
 - **Phase:** none, as for FEAT-0041 to FEAT-0044. It needs no later phase's work.
@@ -122,7 +122,7 @@ One trigger applies: a new artifact path, `.project-os/estimates/`. It adds no h
 - **A permission prompt from a background helper counts as waiting.** It is added to `waited` while a main turn runs, although that turn may not be standing still. Between main turns it is not counted.
 - **A background task that never ends keeps the estimate open.** A development server left running in a background shell is one. The time then stays on show after the turn, and from two hours past the expected time reads `overdue, was Tue 14:40`.
 
-TASK-0244 removed two earlier limits on 2026-12-29: the history now says how long the turn waited for Edwin, and a turn stopped with Esc now closes its estimate.
+TASK-0244 removed two earlier limits on 2026-12-29: the history now says how long the turn waited for the owner, and a turn stopped with Esc now closes its estimate.
 
 ## Open questions
 
@@ -130,7 +130,7 @@ TASK-0244 removed two earlier limits on 2026-12-29: the history now says how lon
 
 ## Verification
 
-Built and tested on 2026-12-29, committed in project-os `ff8b5ab` and not pushed; the results are in [[CHG-20261229-An-Agent-Says-When-It-Will-Need-You-Again]]. TASK-0244 followed the same day, committed in project-os `b6ef95d`, not pushed and not synced to any repo; see [[CHG-20261229-The-Line-Above-The-Prompt-Never-Shows-A-Passed-Time]]. TASK-0245 was built and tested the same day; see [[CHG-20261229-The-Agent-Is-Reminded-To-Revise-Its-Estimate]]. Still owed: Edwin's run of TST-0054 and the independent review, so the feature stays `doing`.
+Built and tested on 2026-12-29, committed in project-os `ff8b5ab` and not pushed; the results are in [[CHG-20261229-An-Agent-Says-When-It-Will-Need-You-Again]]. TASK-0244 followed the same day, committed in project-os `b6ef95d`, not pushed and not synced to any repo; see [[CHG-20261229-The-Line-Above-The-Prompt-Never-Shows-A-Passed-Time]]. TASK-0245 was built and tested the same day; see [[CHG-20261229-The-Agent-Is-Reminded-To-Revise-Its-Estimate]]. Still owed: the owner's run of TST-0054 and the independent review, so the feature stays `doing`.
 
 ## Links
 
@@ -141,7 +141,5 @@ Built and tested on 2026-12-29, committed in project-os `ff8b5ab` and not pushed
 ## Decision record
 
 > [!note] Answered in the bar, asked by agent:claude — 2026-12-29 (user:edwin)
-> 2 questions
-> → Accept:
-> 1. Should I build step 1 of the main-agent proposal and try it in one project for a week? → Yes, in all projects: The same change in every project at the next sync. Quicker, but a mistake in the rule affects all your work.
-> 2. Return times now work in project-os-dev and the cockpit. Should I copy the change to your other projects and push everything? → After I have seen it (Recommended): You restart the cockpit, watch one job of about ten minutes, and tell me it looks right. Nothing is pushed or copied before that.
+> 1. Is step 1 of the main-agent proposal built, and is it tried in a single project first? Decided: it is built for all projects and arrives with the next sync. This is faster; the accepted cost is that an error in the rule reaches every project.
+> 2. When do the return times, which work in project-os-dev and the cockpit, go to the other projects? Decided: only after the owner has restarted the cockpit, followed a job of some ten minutes there and approved what it shows. Until then nothing is copied or pushed.

@@ -8,7 +8,7 @@ phase: ""
 owner: user:edwin
 created: 2026-10-22
 updated: 2026-10-22
-source: ["Edwin, 2026-10-22, after your-trainer's pushes of 2026-10-21 and 2026-10-22: 'Plan and build, in one go, a way to see test progress while tests run, and to see CI failures, for every project-os project'", "Edwin, 2026-10-22, decided: build it in one go; no ISS note is created when CI fails; it lives in the template and reaches projects through the sync"]
+source: ["Chat, 2026-10-22, after your-trainer's pushes of 2026-10-21 and 2026-10-22, on seeing test progress and CI failures in every project-os project", "Decided 2026-10-22: build it in one go; no ISS note is created when CI fails; it lives in the template and reaches projects through the sync"]
 goal: "In every project-os repo, a person or agent can see how far a test run has got while it runs, from a second terminal, the Claude Code status line or the cockpit's Tests page; a timed-out test leaves no process behind; and a failed CI run on the branch is named at session start and on the status line until a later run is green."
 requirements: []
 tasks: ["[[TASK-0211]]", "[[TASK-0212]]", "[[TASK-0213]]", "[[TASK-0214]]", "[[TASK-0215]]", "[[TASK-0216]]", "[[TASK-0224]]", "[[TASK-0221]]"]
@@ -54,7 +54,7 @@ In scope, all in the template (`~/Dev/repos/project-os`), and in project-os-cock
 7. Session start prints one line per workflow whose latest run failed or is running. The pre-push hook tells the agent to run `ci-status.py --wait`, and LIFECYCLE.md step 9 points at it.
 8. Each command runs in its own process group, and a timed-out command's whole group is killed. The runner's own lines are written as soon as they are printed.
 
-Out of scope: changing any project's own tests or workflows; creating an `ISS-*` when CI fails (Edwin, 2026-10-22); the runner writing to a note (ADR-0025).
+Out of scope: changing any project's own tests or workflows; creating an `ISS-*` when CI fails (the owner, 2026-10-22); the runner writing to a note (ADR-0025).
 
 ## Acceptance
 

@@ -28,10 +28,10 @@ related: ["[[REQ-0032-Ranking-Claims-Measured]]", "[[FEAT-0021-Serve-Orientation
 
 ## Settled, 2026-09-21
 
-- **Which repo implements this.** The template, `~/Dev/repos/project-os`, `tools/scripts/`, dogfooded here. Edwin's decision. `project-os-bench` does not implement it; the overlap with its FEAT-0007 payoff study is recorded in the feature note.
+- **Which repo implements this.** The template, `~/Dev/repos/project-os`, `tools/scripts/`, dogfooded here. The owner's decision. `project-os-bench` does not implement it; the overlap with its FEAT-0007 payoff study is recorded in the feature note.
 - **Whether this opens a phase.** It does: [[PHASE-0008-Measured-Note-Ranking|PHASE-0008]], which this feature is the whole scope of.
 
 ## Open questions
 
-- **REQ-0032 is still `draft`, and that still holds the feature out of `doing`.** `tools/instructions/OWNERSHIP.md` makes a requirement's owner its approver, and this one's owner is Edwin. The repo question that originally justified the draft status is answered; the approval itself has not been given.
+- **REQ-0032 is still `draft`, and that still holds the feature out of `doing`.** `tools/instructions/OWNERSHIP.md` makes a requirement's owner its approver, and this one's owner is the owner. The repo question that originally justified the draft status is answered; the approval itself has not been given.
 - **What the misses are made of.** TASK-0154 reads them. Until it has, nothing here decides whether a semantic rerank stage is worth pricing, and no Jev work is scaffolded.

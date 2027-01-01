@@ -8,7 +8,7 @@ phase: "[[PHASE-0004]]"
 owner: user:edwin
 created: 2026-09-13
 updated: 2026-09-13
-source: ["[[ADR-0029-The-Walk-Sheet-Is-Derived-And-Its-Order-Is-Authored-Once]]", "[[REQ-0028-A-Release-Presents-Its-Owed-Checks-As-A-Walk]]", "Edwin, 2026-09-13, asking for the thing on top of the tests that says what to do in what order"]
+source: ["[[ADR-0029-The-Walk-Sheet-Is-Derived-And-Its-Order-Is-Authored-Once]]", "[[REQ-0028-A-Release-Presents-Its-Owed-Checks-As-A-Walk]]", "Chat, 2026-09-13, on a guide above the tests that gives the steps and their order"]
 goal: "Hand the person walking a release one generated sheet: the surfaces the release changed first, then every owed check in the project's authored sitting order with its setup, steps and expected result inline, so nobody writes a run plan by hand and the sheet can never disagree with the gate."
 requirements: ["[[REQ-0028-A-Release-Presents-Its-Owed-Checks-As-A-Walk]]"]
 tasks: ["[[TASK-0110-ADR-0027s-Four-Headings-Land-In-The-Test-Template]]", "[[TASK-0111-TESTING-md-States-The-Walk-Once]]", "[[TASK-0112-The-WALK-md-Template]]", "[[TASK-0113-The-Generator-And-Its-Fixture-Test]]", "[[TASK-0114-The-Skills-And-Note-Templates-Hand-Over-The-Sheet]]", "[[TASK-0115-Downstream-To-The-Consumers-And-The-Cockpit]]"]

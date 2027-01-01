@@ -61,5 +61,5 @@ At the start of a turn it expects to take over about five minutes, an agent now 
 - snapshot: updated
 
 ## Follow-ups
-- [ ] Edwin runs TST-0054; then the independent review of FEAT-0045.
+- [ ] The owner runs TST-0054; then the independent review of FEAT-0045.
 - [ ] Push project-os before project-os-dev: TST-0055 and TST-0056 run scripts in `../project-os`.

@@ -63,5 +63,5 @@ The estimate file stays at format version 1, so the cockpit's reader needs no ch
 - snapshot: updated
 
 ## Follow-ups
-- [ ] Edwin looks at the return times in the cockpit, then push project-os and sync.
-- [ ] Edwin runs TST-0054; then the independent review of FEAT-0045.
+- [ ] The owner looks at the return times in the cockpit, then push project-os and sync.
+- [ ] The owner runs TST-0054; then the independent review of FEAT-0045.

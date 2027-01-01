@@ -9,7 +9,7 @@ owner: user:edwin
 created: 2026-07-30
 updated: 2026-09-18
 component: docs
-source: ["project-os-cockpit ISS-0077, 2026-07-30 — counted after Edwin asked to review phase granularity"]
+source: ["project-os-cockpit ISS-0077, 2026-07-30 — counted during a review of phase granularity"]
 phase: "[[PHASE-999-Parking-Lot]]"
 related: []
 depends: []
@@ -37,7 +37,7 @@ Same count as the preceding twelve weeks, at a fifth of the size.
 
 That is a structural incentive, not carelessness — which is why "be more careful" will not fix it, and why the rule belongs in the instruction rather than in a habit.
 
-The split in that repo's own data shows it: `PHASE-011/012/013` were **planned together in one commit** when the user asked for a phase proposal, and are normally sized. `PHASE-014` through `019` were each created reactively, one per request, and are not.
+The split in that repo's own data shows it: `PHASE-011/012/013` were **planned together in one commit** as one phase proposal, and are normally sized. `PHASE-014` through `019` were each created reactively, one per request, and are not.
 
 ## Why it matters
 

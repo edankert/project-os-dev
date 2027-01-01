@@ -5,7 +5,7 @@ status: active
 owner: user:edwin
 created: 2026-10-22
 updated: 2026-10-22
-source: ["[[FEAT-0042-Test-Runs-And-CI-Results-Can-Be-Seen]]", "Edwin, 2026-10-22: 'Plan and build, in one go'"]
+source: ["[[FEAT-0042-Test-Runs-And-CI-Results-Can-Be-Seen]]", "Chat, 2026-10-22, on planning and building in one session"]
 implements: ["[[FEAT-0042-Test-Runs-And-CI-Results-Can-Be-Seen]]"]
 related: ["[[REQ-0038-A-Test-Run-Can-Be-Watched-From-Outside-The-Runner]]", "[[REQ-0039-A-Failed-CI-Run-Reaches-The-User-Without-Asking]]", "[[RISK-0007-Session-Start-And-The-Status-Line-Depend-On-GitHub-And-Gh]]", "[[RISK-0008-Killing-A-Timed-Out-Commands-Process-Group-Can-Reach-Further-Than-The-Test]]", "[[ADR-0025]]"]
 ---
@@ -13,7 +13,7 @@ related: ["[[REQ-0038-A-Test-Run-Can-Be-Watched-From-Outside-The-Runner]]", "[[R
 <!-- Plans deliberately carry no `id:` / `aliases:`; see docs/__templates__/plan.md. -->
 # Delivery plan: test runs that can be watched, and CI results that reach the user
 
-After this plan, every synced project-os repo writes a progress file while its tests run, and three viewers read it: a terminal view, a status-line segment, and the cockpit's Tests page. A script fetches CI's latest runs, and session start names a failed one. All code lands in the template, `~/Dev/repos/project-os`, except the Tests page, which is built in project-os-cockpit and released into the template's `tools/cockpit/`. Edwin asked for all of it in one session, so the six tasks are built in order without stopping between them.
+After this plan, every synced project-os repo writes a progress file while its tests run, and three viewers read it: a terminal view, a status-line segment, and the cockpit's Tests page. A script fetches CI's latest runs, and session start names a failed one. All code lands in the template, `~/Dev/repos/project-os`, except the Tests page, which is built in project-os-cockpit and released into the template's `tools/cockpit/`. Decided 2026-10-22: all of it is done in one session, so the six tasks are built in order without stopping between them.
 
 ## Where the code goes
 

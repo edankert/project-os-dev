@@ -54,7 +54,7 @@ Still open here: the validator's reports for missing or cyclic prerequisites, th
 
 ## Finishing, 2026-09-24
 
-Edwin asked for this task to be finished: the validator's contradictory-state and coverage checks, ADR-0045 and TESTING.md rule 9 made to allow retained preparation, FEAT-0033's acceptance boxes ticked with evidence, and the generator synced to project-os-cockpit and your-trainer.
+Required to finish this task: the validator's contradictory-state and coverage checks, ADR-0045 and TESTING.md rule 9 made to allow retained preparation, FEAT-0033's acceptance boxes ticked with evidence, and the generator synced to project-os-cockpit and your-trainer.
 
 **What "contradictory state" means here.** ADR-0046 and rule 9 forbid the generator from reading action prose, so it cannot judge whether "any tier" contradicts "PRO" (Your Trainer FEAT-0122 A3). That conflict is resolved by the author, or labelled with `readiness_for: {kind: decision}`. What the validator can see is structural, and that is what it will report:
 

@@ -29,7 +29,7 @@ This feature runs **after** [[FEAT-0024-One-Pause-Rule-And-The-Scope-Rules-The-G
 
 ## Open question for the owner
 
-**Budgets for the other four files.** The review states one number, LIFECYCLE.md under 800. STATUSES.md at 2,772 words is the largest and is loaded on demand rather than every session, so it may not want a number at all. [[REQ-0026-Instruction-Files-Carry-Rules-Not-History]] deliberately counts only the always-loaded file and gates the rest on shape. If the owner wants numbers for the other four, they belong in the requirement's acceptance list before [[TASK-0099]] starts.
+**Budgets for the other four files.** The review states one number, LIFECYCLE.md under 800. STATUSES.md at 2,772 words is the largest and is loaded on demand rather than every session, so it may not want a number at all. [[REQ-0026-Instruction-Files-Carry-Rules-Not-History]] deliberately counts only the always-loaded file and gates the rest on shape. If numbers for the other four are wanted, they belong in the requirement's acceptance list before [[TASK-0099]] starts.
 
 ## How the moved text is not lost
 

@@ -8,7 +8,7 @@ phase: "[[PHASE-0005]]"
 owner: user:edwin
 created: 2026-09-14
 updated: 2026-09-14
-source: ["Edwin, 2026-09-14, approved goal: 'It opens with the app screens this release changed: what each one now shows, with before and after screenshots.'", "Edwin, 2026-09-14: no new screens concept; update the surfaces to be the real screens"]
+source: ["Chat, 2026-09-14, approval of the goal: the sheet starts with the changed app screens and their before and after pictures", "Chat, 2026-09-14, on surfaces and screens: no separate screens concept"]
 goal: "The walk sheet's survey lists the app screens a release changed, each with a sentence a rider would understand and a before and after capture, because surfaces are screens and every change note says which screens it changed."
 requirements: ["[[REQ-0029-A-Release-Walk-Reads-As-A-Script]]"]
 tasks: ["[[TASK-0116-TAXONOMY-States-What-A-Surface-Is]]", "[[TASK-0117-A-Change-Note-Names-The-Screens-It-Changed]]", "[[TASK-0118-The-Survey-Comes-From-Change-Notes-And-Captures]]"]
@@ -94,7 +94,7 @@ All eight blocking findings are fixed with a fixture each, and five of the nine 
 
 **Non-blocking, fixed:** `--check` now reads every change note whatever the tag says, so a repo with no released `REL-*` note is still told which notes have no Impact list (the CHG note claimed this and the code did not do it); a retired citation gets the same message from the sheet as from `--check`, because `retired` is threaded into `attach_procedure`; a procedure whose written numbers do not match their positions is reported; `.svg` is a capture format; and rule 2 now says the survey reads what git says was **added**, so an uncommitted note and a back-filled Impact list are both outside it.
 
-**Non-blocking, filed rather than fixed:** [[ISS-0066-An-Expectation-Line-May-Quote-Any-Expect-Line-Of-Its-Check|ISS-0066]] (a line tagged `.1` may quote the check's step-3 expectation; three options costed, Edwin's call) and [[ISS-0067-Git-Rename-Detection-Can-Hide-A-New-Change-Note-From-The-Survey|ISS-0067]] (deleting a change note can make git pair it as a rename and hide a new one; reachable only by breaking LIFECYCLE's "never delete a completed note").
+**Non-blocking, filed rather than fixed:** [[ISS-0066-An-Expectation-Line-May-Quote-Any-Expect-Line-Of-Its-Check|ISS-0066]] (a line tagged `.1` may quote the check's step-3 expectation; three options costed, the owner's call) and [[ISS-0067-Git-Rename-Detection-Can-Hide-A-New-Change-Note-From-The-Survey|ISS-0067]] (deleting a change note can make git pair it as a rename and hide a new one; reachable only by breaking LIFECYCLE's "never delete a completed note").
 
 **Not reproduced by the reviewer either, and left alone:** a path traversal through a `gallery:` key. Appending an extension and the fixed directory depth defeated every escape tried. Worth a bounded key one day; not a defect anybody can demonstrate today.
 

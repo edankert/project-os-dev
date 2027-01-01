@@ -19,15 +19,14 @@ tests: ["[[TST-0007-The-Hooks-Emit-What-The-Contracts-Say]]"]
 
 ## Problem
 
-Every prompt Edwin submits in any project-os repo prints a hook error and no hint. `tools/adapters/claude-code/hooks/model-routing-hint.sh` is mode `644` on disk in all twelve repos under `~/Dev/repos/`, and `.claude/settings.json` runs it by bare path, so the shell refuses to execute it. The HC-008 contract says the hint informs and never blocks, and that holds — the prompt still goes through — but the focus line it exists to emit is lost on every turn, and a warning takes its place.
+Every prompt the owner submits in any project-os repo prints a hook error and no hint. `tools/adapters/claude-code/hooks/model-routing-hint.sh` is mode `644` on disk in all twelve repos under `~/Dev/repos/`, and `.claude/settings.json` runs it by bare path, so the shell refuses to execute it. The HC-008 contract says the hint informs and never blocks, and that holds — the prompt still goes through — but the focus line it exists to emit is lost on every turn, and a warning takes its place.
 
 The executable bit does not travel. The template repo records all eight hook scripts as `100644` in git and sets `core.fileMode = false`, so a `chmod +x` there is invisible to git and never reaches a downstream repo. `sync-project-os.py` copies with `shutil.copy2`, which carries the source file's mode, and the source file's mode is `644`. The seven older hooks are executable on disk only because someone once ran the `chmod +x tools/adapters/claude-code/hooks/*.sh` line that `ADAPTER.md:123` gives as an install step. That line runs once at install; `model-routing-hint.sh` arrived later, by sync, and nobody re-ran it.
 
-> [!quote] As reported — 2026-09-04 (user:edwin)
-> I am getting this error now:
+> [!note] Reported — 2026-09-04
+> Every prompt shows this error, and the cause, the fix and the need for the hook are to be checked:
 > UserPromptSubmit hook error
 > Failed with non-blocking status code: /bin/sh: /Users/Edwin/Dev/repos/your-trainer/tools/adapters/claude-code/hooks/model-routing-hint.sh: Permission denied
-> Can you check why this is and if we should have this and how to fix?
 
 ## Repro
 

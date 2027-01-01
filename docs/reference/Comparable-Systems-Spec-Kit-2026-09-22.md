@@ -23,7 +23,7 @@ related: ["[[Comparable-Systems-Review-2026-07]]", "[[Comparable-Systems-Sightin
 
 A close read of one system the July survey already covers in a table row. [[Comparable-Systems-Review-2026-07]] says to supersede rather than edit in place, so this is filed beside it, the same way [[Comparable-Systems-Sighting-Productics-2026-09-20]] was.
 
-It exists because Spec Kit changed substantially between July and now, and because July's row named one borrow — a layered template override stack — that was left unfiled. Five items were filed out of this read: [[ISS-0079-Converge-Pass]], [[ISS-0080-Ambiguity-Markers]], [[ISS-0081-Observable-Criteria]], [[ISS-0082-Reviewer-Owned-Notes]] and [[ISS-0083-Override-Layering]]. All five are parked at `triage` on Edwin's instruction of 2026-09-22; nothing here is scheduled.
+It exists because Spec Kit changed substantially between July and now, and because July's row named one borrow — a layered template override stack — that was left unfiled. Five items were filed out of this read: [[ISS-0079-Converge-Pass]], [[ISS-0080-Ambiguity-Markers]], [[ISS-0081-Observable-Criteria]], [[ISS-0082-Reviewer-Owned-Notes]] and [[ISS-0083-Override-Layering]]. All five are parked at `triage` on the owner's instruction of 2026-09-22; nothing here is scheduled.
 
 Read on 2026-09-22 from the repository's own `templates/`, `templates/commands/`, `scripts/` and `docs/` at `main`, not from the marketing pages.
 

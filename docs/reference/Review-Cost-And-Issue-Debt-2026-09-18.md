@@ -8,7 +8,7 @@ owner: user:edwin
 created: 2026-09-18
 updated: 2026-09-18
 scope: "fleet"
-source: ["Edwin, 2026-09-18: 'the review step/agent after doing an implementation seems to still take way too much effort (time and tokens) ... the projects is ending up with lots of issues ... most of them not reported by me or written in a way that I can understand ... but they are still reported and not fixed as part of the features they belong to and often they are marked as needing my input.'", "Edwin, 2026-09-18: 'My main concern is with the your-trainer repo'"]
+source: ["Chat, 2026-09-18, on the time and tokens a review takes and on the number of open issues agents file", "Chat, 2026-09-18, on your-trainer as the main concern"]
 related: ["[[PHASE-0007-Reviews-That-Fix-And-A-Backlog-That-Is-True]]", "[[ADR-0028-A-Review-Gate-Runs-Two-Rounds]]", "[[ADR-0047-A-Finding-Is-Fixed-In-The-Feature-That-Caused-It]]"]
 ---
 
@@ -21,7 +21,7 @@ This note holds the measurements behind [[PHASE-0007-Reviews-That-Fix-And-A-Back
 ## How it was measured
 
 - **Review cost** comes from the subagent transcripts under `~/.claude/projects/<repo>/*/subagents/`. Each run has a `.meta.json` naming its agent type and a `.jsonl` transcript. For each run we summed assistant turns, tool calls and output tokens, and took wall-clock time from the first and last timestamp. "Context tokens" is the sum of input, cache-read and cache-write tokens over every turn, so it counts the same context again on each turn.
-- **Issue origin** comes from each issue's `source:` frontmatter. A source mentioning a review or an audit counts as `review`. One quoting Edwin counts as `edwin`. An empty source counts as `none`. Anything else counts as `agent`, meaning an agent found it while doing other work.
+- **Issue origin** comes from each issue's `source:` frontmatter. A source mentioning a review or an audit counts as `review`. One quoting the owner counts as `owner`. An empty source counts as `none`. Anything else counts as `agent`, meaning an agent found it while doing other work.
 - **Open** means status `triage`, `open`, `active`, `blocked` or `deferred`.
 
 ## Review cost
@@ -70,17 +70,17 @@ The cockpit's `tools/instructions/QUALITY.md` is dated 2026-07-21. It has neithe
 | review | 121 | 55 |
 | agent | 180 | 34 |
 | none | 141 | 22 |
-| edwin | 38 | 10 |
+| owner | 38 | 10 |
 
 - **34 of the open issues come from one code review on 2026-03-01** (ISS-0070 to ISS-0106). Nobody came back to them in six and a half months. Their titles describe real defects: "ImperialSpeedShowsKmhAsMph", "DuplicateStravaUploadsForUploadingStatus", "TimerTaskDataRaceInDeinit", "UserDeleteLeavesOrphanedData".
 - **At least one of them looks obsolete.** ISS-0078 says `ActiveWorkoutView` labels a km/h value "mph". On 2026-09-18, no Swift file under `ios/` contains the string `mph`. The backlog can therefore be wrong in both directions: real bugs are sitting in it unfixed, and fixed or removed code is still listed as broken.
 - **A review found that FEAT-0107's main behaviour has no test that can fail, and the finding was filed instead of fixed.** The feature's main behaviour is that the app stops sending control writes to a trainer that only reports data. The reviewer deleted all six guards that stop those writes, and all 1322 Android unit tests still passed. That was filed as ISS-0466. Three more findings on the same feature were filed beside it, all against its own code: ISS-0464, ISS-0465 and ISS-0469. ADR-0028 allows this, because a missing test is not a behavioural finding. FEAT-0107 is still `doing`.
-- **September alone added 94 issues**: 33 from reviews, 25 found by agents, 36 from Edwin.
-- **16 open issues say in the text that they wait on Edwin**, for example "Edwin's call" or "for Edwin".
+- **September alone added 94 issues**: 33 from reviews, 25 found by agents, 36 from the owner.
+- **16 open issues say in the text that they wait on the owner**, for example "the owner's call" or "for the owner".
 
 ### project-os-cockpit
 
-313 issues in total. **37 are open**: 15 from reviews, 11 with no source, 6 found by agents, 5 from Edwin.
+313 issues in total. **37 are open**: 15 from reviews, 11 with no source, 6 found by agents, 5 from the owner.
 
 Several are real bugs in the feature that caused them:
 
@@ -103,7 +103,7 @@ Four rules send findings into the backlog instead of into the fix:
 3. `LIFECYCLE.md`, "Scope of a change", says a bug the task did not ask for is filed rather than fixed. Agents apply that even to code they wrote in the same session.
 4. The FEAT-0051 close-out rule says every validator error is "fixed or filed".
 
-Nothing brings a `triage` issue back for a decision. "Edwin's call" is the easy way for an agent to close without deciding.
+Nothing brings a `triage` issue back for a decision. "The owner's call" is the easy way for an agent to close without deciding.
 
 ## Measured again, 2026-09-20
 
@@ -120,7 +120,7 @@ The cleanup ([[FEAT-0036-The-Backlogs-Are-Cleared-Once|FEAT-0036]]) checked ever
 | `articles` | 3 | 2 |
 | **Total** | **290** | **112** |
 
-**Where the remaining issues come from**, by `reported_by:` rather than by parsing `source:` as the 2026-09-18 pass had to: 62 found by an agent doing other work, 31 from a review, 19 from Edwin. Every one carries the field, so this count is read rather than inferred.
+**Where the remaining issues come from**, by `reported_by:` rather than by parsing `source:` as the 2026-09-18 pass had to: 62 found by an agent doing other work, 31 from a review, 19 from the owner. Every one carries the field, so this count is read rather than inferred.
 
 **Checked by the review of 2026-09-20, and what a recount moves.** Two independent reviewers recounted this table. One reproduced 112 exactly, per repo and in the origin mix. The other counted 113, because `your-trainer` ISS-0487 was filed that morning, after the measurement; it was fixed the same day and the count returned to 112. **112 stands as the figure for 2026-09-20.** A third recount an hour later gives 113 again, this time because [[ISS-0073-A-Validator-Test-Can-Run-Against-Code-That-Is-Not-The-Source|ISS-0073]] was filed here.
 

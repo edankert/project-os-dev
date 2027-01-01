@@ -23,7 +23,7 @@ related: ["[[TASK-0241-One-Rule-Says-The-Main-Session-Hands-Over-Long-Work-And-S
 
 ## Summary
 
-The template now tells the main session, the one you type into, to hand work over about two minutes to a helper running in the background and then end its turn. You can then ask it something while the work goes on. project-os-dev and the other projects do not have this change yet, because Edwin first wants to see the return times of FEAT-0045.
+The template now tells the main session, the one you type into, to hand work over about two minutes to a helper running in the background and then end its turn. You can then ask it something while the work goes on. project-os-dev and the other projects do not have this change yet, because the return times of FEAT-0045 are to be looked at first.
 
 ## What changed
 
@@ -65,7 +65,7 @@ One trigger applies: a new optional setting, `PROJECT_OS_MAIN_EDITS`. It has a d
 - snapshot: updated
 
 ## Follow-ups
-- [ ] Edwin looks at the return times of FEAT-0045; then the sync.
-- [ ] Edwin runs TST-0060; then the independent review of FEAT-0046.
+- [ ] The owner looks at the return times of FEAT-0045; then the sync.
+- [ ] The owner runs TST-0060; then the independent review of FEAT-0046.
 - [ ] Push project-os before project-os-dev: TST-0057 to TST-0059 run scripts in `../project-os`.
 - [ ] One week after the sync, repeat the measurement in FEAT-0046.

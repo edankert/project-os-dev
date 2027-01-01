@@ -8,7 +8,7 @@ phase: ""
 owner: user:edwin
 created: 2026-10-21
 updated: 2026-10-21
-source: ["[[ISS-0108-The-Release-Gate-Blocks-On-Every-Hand-Run-Check]]", "your-trainer TASK-1127 and FEAT-0140, plan section \"Formats\"", "Edwin, 2026-10-21, in your-trainer: 'I will go with the recommendations, implement as suggested (but implement this for 2.2.0 since this will reduce the testing time significantly).'"]
+source: ["[[ISS-0108-The-Release-Gate-Blocks-On-Every-Hand-Run-Check]]", "your-trainer TASK-1127 and FEAT-0140, plan section \"Formats\"", "Chat, 2026-10-21, in your-trainer: the recommendations are followed, and built for 2.2.0 because they shorten its testing"]
 parent: "[[ISS-0108-The-Release-Gate-Blocks-On-Every-Hand-Run-Check]]"
 effort: "M"
 due: ""

@@ -37,7 +37,7 @@ It also leaves a whole class of finding with no home. `project-os-cockpit` shipp
 
 Anything still failing that you cannot or should not fix becomes an `ISS-*` carrying the error's `[CODE]` and message verbatim, linking the note it names. Deduped on `(code, subject)` — subject being the error's note ID, its repo-relative path, or the literal `SNAPSHOT.yaml` for snapshot-level errors — so a recurring error updates one issue rather than minting a new one each session. Closing that issue is what fixing it looks like; no separate bookkeeping.
 
-**Not an automatic filer.** Considered and declined downstream (Edwin, 2026-07-30): issues appearing without anyone asking is a worse failure than one occasionally missed, and close-out is where the check already runs. The dependency on the agent performing the step is the same one every other close-out obligation carries.
+**Not an automatic filer.** Considered and declined downstream (the owner, 2026-07-30): issues appearing without anyone asking is a worse failure than one occasionally missed, and close-out is where the check already runs. The dependency on the agent performing the step is the same one every other close-out obligation carries.
 
 ## Next Actions
 

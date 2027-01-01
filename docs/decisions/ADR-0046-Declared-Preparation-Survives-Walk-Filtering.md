@@ -9,7 +9,7 @@ owner: user:edwin
 created: 2026-09-16
 updated: 2026-09-16
 decided: 2026-09-16
-source: ["Your Trainer FEAT-0122 and Edwin's 2026-09-16 instruction to implement it fully"]
+source: ["Your Trainer FEAT-0122 and the owner's 2026-09-16 instruction to implement it fully"]
 decision: "Amend ADR-0045's step-filtering rule: a procedure may declare earlier prerequisite steps, setup tied to steps, and platform variants. The generator retains the transitive prerequisite actions for owed steps in authored order. Preparation contributes no verdict. The validator reports invalid declarations; the owed check set remains the ledger's set. No dependency is inferred from prose."
 context: "Filtering a procedure to steps that cite owed checks can remove the workout start and finish actions required to reach later owed observations. Printing full setup also asks for equipment used only by omitted work."
 alternatives: ["Keep every step and all setup", "Infer required actions from prose at generation time"]

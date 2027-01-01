@@ -9,8 +9,8 @@ created: 2026-12-29
 updated: 2026-12-29
 scope: "project"
 source:
-  - "Edwin, 2026-12-29: 'I would like for a project one main agent that is available to talk to always and which delegates the work to other agents, can you also review this and suggest how to add support for this?'"
-  - "Claude Code transcripts on Edwin's Mac, 45 days up to 2026-12-29"
+  - "Chat, 2026-12-29, on one main agent per project that hands work to others"
+  - "Claude Code transcripts on the owner's Mac, 45 days up to 2026-12-29"
   - "https://code.claude.com/docs/en/sub-agents.md, https://code.claude.com/docs/en/hooks.md, https://code.claude.com/docs/en/worktrees.md, read 2026-12-29"
 related: ["[[FEAT-0046-You-Can-Talk-To-The-Main-Session-At-Any-Time-While-Helpers-Work]]", "[[ISS-0085]]", "[[ISS-0112]]"]
 ---
@@ -21,7 +21,7 @@ related: ["[[FEAT-0046-You-Can-Talk-To-The-Main-Session-At-Any-Time-While-Helper
 
 **Most of this already exists, so I suggest making it stricter instead of building something new.** Since November the main session is meant to talk to you and hand long work to helpers (cockpit FEAT-0186). Claude Code now runs those helpers in the background, so the main session can answer you while they work. What is missing is anything that makes the main session stay free.
 
-**Step 1 is decided.** On 2026-12-29 Edwin chose to build it for all projects at the next sync, without a trial week in one project first. It is [[FEAT-0046-You-Can-Talk-To-The-Main-Session-At-Any-Time-While-Helpers-Work|FEAT-0046]]. Nothing is copied to a project until he has seen the return times of FEAT-0045 in the cockpit. Steps 2 and 3 are still a proposal.
+**Step 1 is decided.** Decided 2026-12-29: it is built for all projects at the next sync, without a trial week in one project first. It is [[FEAT-0046-You-Can-Talk-To-The-Main-Session-At-Any-Time-While-Helpers-Work|FEAT-0046]]. Nothing is copied to a project until the owner has seen the return times of FEAT-0045 in the cockpit. Steps 2 and 3 are still a proposal.
 
 ## What happens today
 

@@ -8,7 +8,7 @@ phase: "[[PHASE-0009]]"
 owner: user:edwin
 created: 2026-09-26
 updated: 2026-09-26
-source: ["Edwin, 2026-09-26: 'Can you turn on derived lists (and other parts of the solution) and archive or migrate the notes for each of these repos?'"]
+source: ["Chat, 2026-09-26, on derived lists and the archive or migration of notes in each repo"]
 parent: "[[ISS-0091-Finished-Notes-Have-No-Archive]]"
 effort: M
 due: ""

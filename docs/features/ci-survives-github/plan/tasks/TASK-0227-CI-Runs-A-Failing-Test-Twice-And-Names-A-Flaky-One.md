@@ -22,7 +22,7 @@ tests: ["[[TST-0053-A-Push-Gets-A-Docs-Verdict-And-A-Tests-Verdict-And-A-Flaky-T
 
 About 10 of the test failures in CI since July passed on the next run with no change to the code under test. Each one turned a whole push red and sent someone to investigate. A second run in CI separates those from real failures, and naming each one keeps the flaky test visible so it still gets fixed.
 
-**Waits for Edwin's decision:** REQ-0040 says runs other than the pre-push run behave as before, and ADR-0025 says the CI run is the verdict (FEAT-0044, open questions 2 and 3).
+**Waits for the owner's decision:** REQ-0040 says runs other than the pre-push run behave as before, and ADR-0025 says the CI run is the verdict (FEAT-0044, open questions 2 and 3).
 
 ## Definition of Done
 - [x] With `CI` set, `run-tests.py` runs a command that ended `failing` once more. If the second run passes, the command counts as `passing`, and the run is marked flaky. If it fails again, it counts as `failing`.
@@ -33,7 +33,7 @@ About 10 of the test failures in CI since July passed on the next run with no ch
 - [x] Only `failing` is retried. `unrunnable` and `timed_out` are not.
 - [x] The progress file records that a command was flaky, and TEST-RUNS.md says how, so `ci-status.py` and the cockpit's Tests page can show it later.
 - [x] A test script (`test-run-progress.sh` extended, or a new one) checks: a command that fails on its first run and passes on its second counts as passing in CI, is named, and prints the annotation; the same command fails without `CI` and with `PROJECT_OS_CI_RETRIES=0`; a command that always fails is `failing`. Each assertion fails with the retry removed.
-- [x] REQ-0040 and ADR-0025 are amended, or a new note written, as Edwin decides.
+- [x] REQ-0040 and ADR-0025 are amended, or a new note written, as the owner decides.
 
 ## Steps
 - [x] Retry in `run-tests.py`, and the end-of-run lines and annotation

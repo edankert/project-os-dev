@@ -8,7 +8,7 @@ phase: "[[PHASE-0007]]"
 owner: user:edwin
 created: 2026-09-19
 updated: 2026-09-19
-source: ["your-health, 2026-09-19: Edwin asked whether PHASES.md is superseded by the phase notes"]
+source: ["Chat, 2026-09-19, in your-health, on PHASES.md beside the phase notes"]
 reported_by: user:edwin
 question: ""
 severity: low
@@ -26,8 +26,8 @@ In your-health, the table in `docs/PHASES.md` showed a finished phase as planned
 
 FEAT-0008 (done) had "Replace `docs/PHASES.md` registry with individual phase notes" in scope. The template still ships `PHASES.md` with an example table, though. It still says the file "can either list simple phase definitions directly or point to first-class `PHASE-*` notes". So nothing tells a repo with phase notes to stop keeping the table.
 
-> [!quote] As reported — 2026-09-19 (user:edwin)
-> is phases.md not superseded by the new phase type?
+> [!note] Reported — 2026-09-19
+> `PHASES.md` looks redundant now that phases have their own note type.
 
 ## Evidence
 

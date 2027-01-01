@@ -22,7 +22,7 @@ tests: ["[[TST-0053-A-Push-Gets-A-Docs-Verdict-And-A-Tests-Verdict-And-A-Flaky-T
 
 All four documentation failures in CI since July were a commit that differed from the working tree: a status or a derived field updated in the file but not staged. `validate-docs.sh --as-committed` finds that in seconds, but only LIFECYCLE.md close-out step 8 asks anyone to run it.
 
-**Waits for Edwin's decision:** REQ-0040 says the hook refuses a push only for a failing test command. This task adds a second reason (FEAT-0044, open question 1).
+**Waits for the owner's decision:** REQ-0040 says the hook refuses a push only for a failing test command. This task adds a second reason (FEAT-0044, open question 1).
 
 ## Definition of Done
 - [x] `tools/scripts/hooks/pre-push` runs `bash tools/scripts/validate-docs.sh --as-committed` before `run-tests.py --pre-push`.
@@ -31,7 +31,7 @@ All four documentation failures in CI since July were a commit that differed fro
 - [x] A repo without `validate-docs.sh` skips the check, the same way the hook skips the tests without `run-tests.py`.
 - [x] `test-prepush.sh` gains assertions: a commit whose `SNAPSHOT.yaml` has an unstaged fix is refused and no test runs; a clean commit reaches the tests. Each assertion fails with the hook change reverted.
 - [x] `tools/instructions/HOOKS.md` describes the new step. LIFECYCLE.md close-out step 8 says the hook now runs it.
-- [x] REQ-0040 is amended or left as Edwin decides.
+- [x] REQ-0040 is amended or left as the owner decides.
 
 ## Steps
 - [x] Hook

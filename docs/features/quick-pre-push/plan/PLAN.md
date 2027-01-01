@@ -5,7 +5,7 @@ status: active
 owner: user:edwin
 created: 2026-10-22
 updated: 2026-10-22
-source: ["[[FEAT-0043-A-Push-Waits-Minutes-Not-Hours]]", "Edwin, 2026-10-22: 'Can you build the suggested implementation to make sure pushing doesn't take this long in the future?'"]
+source: ["[[FEAT-0043-A-Push-Waits-Minutes-Not-Hours]]", "Chat, 2026-10-22, go-ahead to build the proposed way to keep pushes short"]
 implements: ["[[FEAT-0043-A-Push-Waits-Minutes-Not-Hours]]"]
 related: ["[[REQ-0040-A-Push-Is-Held-Only-By-A-Real-Failure-And-Only-For-A-Set-Time]]", "[[RISK-0009-A-Quicker-Pre-Push-Lets-More-Failures-Reach-CI]]", "[[ADR-0025]]", "[[FEAT-0042-Test-Runs-And-CI-Results-Can-Be-Seen]]"]
 ---

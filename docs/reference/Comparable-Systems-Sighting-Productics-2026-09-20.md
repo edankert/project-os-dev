@@ -20,7 +20,7 @@ related: [REFERENCE-COMPARABLE-SYSTEMS, ADR-0009, ADR-0010, ADR-0014]
 
 A single sighting, not a survey. [[Comparable-Systems-Review-2026-07]] says to supersede rather than edit in place, so this is filed beside it instead of inside it. It records one entrant that the July review's three families do not have a shelf for, and it should be folded into the next full survey rather than maintained here.
 
-Edwin found it while reading for the `articles` repo. The evidence-bearing half of the same author's output is filed there; this note covers only what bears on project-os.
+The owner found it while reading for the `articles` repo. The evidence-bearing half of the same author's output is filed there; this note covers only what bears on project-os.
 
 ## The claim
 

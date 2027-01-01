@@ -29,7 +29,7 @@ tests: [TST-0006]
 - [x] `generate-adapters.py --check`, `test-word-budgets.sh` and `run-tests.py` pass in the template.
 
 ## Notes
-- ADR-0047 was accepted by Edwin on 2026-09-18.
+- ADR-0047 was accepted by the owner on 2026-09-18.
 
 ## Done, 2026-09-18
 Implemented in `3c979ee`. `QUALITY.md` replaces ADR-0028's severity bar with "A finding is fixed in the feature that caused it" and "The filing bar". `LIFECYCLE.md` "Scope of a change" now fixes a defect in code the feature changed, at 990 words against its 1,000-word budget. The review skill's "After the review" section and the close-out skill follow. The close-out skill now says what to do with a validator error you cannot fix, which closes [[ISS-0028-Close-Out-Has-No-Answer-For-Cannot-Fix|ISS-0028]].

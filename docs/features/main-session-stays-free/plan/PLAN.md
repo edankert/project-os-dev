@@ -18,8 +18,8 @@ related: ["[[One-Main-Agent-Per-Project-2026-12-29]]"]
 2. [[TASK-0242-The-Close-Out-Check-Waits-While-A-Helper-Still-Runs|TASK-0242]]: the close-out check waits while a helper runs.
 3. [[TASK-0243-The-Main-Session-Is-Warned-When-It-Starts-Editing-Code-Itself|TASK-0243]]: the warning. Its message repeats the rule from step 1.
 4. A local commit in project-os and one in project-os-dev. No push and no sync.
-5. **Edwin's word.** He looks at the return times of FEAT-0045 in the cockpit first. The sync then takes FEAT-0045 and this feature to every project together.
-6. Edwin runs [[TST-0060-You-Get-An-Answer-Quickly-While-Helpers-Work|TST-0060]] in a synced repo; then the independent review.
+5. **The owner's go-ahead.** He looks at the return times of FEAT-0045 in the cockpit first. The sync then takes FEAT-0045 and this feature to every project together.
+6. The owner runs [[TST-0060-You-Get-An-Answer-Quickly-While-Helpers-Work|TST-0060]] in a synced repo; then the independent review.
 7. One week after the sync, the measurement in the feature note is repeated.
 
 ## Dependencies

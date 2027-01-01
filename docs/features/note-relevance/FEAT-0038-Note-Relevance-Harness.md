@@ -8,7 +8,7 @@ phase: "[[PHASE-0008-Measured-Note-Ranking]]"
 owner: user:edwin
 created: 2026-09-21
 updated: 2026-09-21
-source: ["Edwin, 2026-09-21: 'make it so'", "measurement session 2026-09-21, project-os-dev: 467 notes, 86 labelled commits, 9 transcripts"]
+source: ["Chat, 2026-09-21, approval", "measurement session 2026-09-21, project-os-dev: 467 notes, 86 labelled commits, 9 transcripts"]
 goal: "Build the thing that can tell a good answer from a bad one first: a harness that scores any note ranker against ground truth already in the repo, with the snapshot's own ordering as the baseline. Then ship the cheapest candidate — a BM25 ranker with no dependencies — and let the harness say what it is worth."
 requirements: ["[[REQ-0032-Ranking-Claims-Measured]]"]
 tasks: ["[[TASK-0150-Git-History-Benchmark]]", "[[TASK-0151-Cold-Start-Baseline]]", "[[TASK-0152-Transcript-Benchmark]]", "[[TASK-0153-Supported-Ranker-Script]]", "[[TASK-0154-Parameter-Sweep]]", "[[TASK-0155-First-Run-Recorded]]"]
@@ -95,9 +95,9 @@ Four limits, each of which is somebody's task below rather than a footnote.
 
 ## Where the code lands
 
-**The notes live here; the code lands in the template.** `~/Dev/repos/project-os`, as `tools/scripts/rank-notes.py` and `tools/scripts/rank-bench.py`, dogfooded in this repo through the vendored copy. Settled by Edwin on 2026-09-21, and it is what this repo's `CLAUDE.md` already says: project-os-dev is the planning and tracking layer, and the template repo is the implementation target. A session picking up TASK-0150 should not have to work this out again.
+**The notes live here; the code lands in the template.** `~/Dev/repos/project-os`, as `tools/scripts/rank-notes.py` and `tools/scripts/rank-bench.py`, dogfooded in this repo through the vendored copy. Settled on 2026-09-21, and it is what this repo's `CLAUDE.md` already says: project-os-dev is the planning and tracking layer, and the template repo is the implementation target. A session picking up TASK-0150 should not have to work this out again.
 
-**The overlap with `project-os-bench` is recorded, not acted on.** That repo's FEAT-0007 payoff study owns the adjacent question — is the snapshot worth its tokens — and its TASK-0008 orientation probe proposes to answer it by running a fresh agent in two arms, with and without `SNAPSHOT.yaml`. This feature's cold-start baseline (TASK-0151) is a cheaper, offline, partial answer to the same question: it scores the snapshot's ordering as a retrieval index rather than watching an agent use it. Edwin settled on 2026-09-21 that bench does not implement this work and that the overlap needs a line here rather than a new item. This is that line.
+**The overlap with `project-os-bench` is recorded, not acted on.** That repo's FEAT-0007 payoff study owns the adjacent question — is the snapshot worth its tokens — and its TASK-0008 orientation probe proposes to answer it by running a fresh agent in two arms, with and without `SNAPSHOT.yaml`. This feature's cold-start baseline (TASK-0151) is a cheaper, offline, partial answer to the same question: it scores the snapshot's ordering as a retrieval index rather than watching an agent use it. Settled on 2026-09-21: bench does not implement this work, and the overlap needs a line here rather than a new item. This is that line.
 
 ## Acceptance
 

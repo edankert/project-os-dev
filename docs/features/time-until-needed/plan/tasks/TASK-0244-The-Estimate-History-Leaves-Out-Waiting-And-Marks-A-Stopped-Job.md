@@ -8,7 +8,7 @@ phase: ""
 owner: user:edwin
 created: 2026-12-29
 updated: 2026-12-29
-source: ["Edwin, 2026-12-29: 'build the three fixes, new wording and the free-for line'"]
+source: ["Chat, 2026-12-29, after the review of FEAT-0189"]
 parent: "[[FEAT-0045-An-Agent-Says-When-It-Will-Need-You-Again]]"
 effort: "M"
 due: ""
@@ -20,10 +20,10 @@ tests: ["[[TST-0055-The-Estimate-Script-Saves-Revises-And-Finishes-A-Time]]"]
 
 # The estimate history can be learned from
 
-Each finished estimate adds one line to `history.jsonl`, so that agents can later learn how far off they are. Today that line is wrong in three cases. The time a permission prompt waited for Edwin counts as work. A job stopped with Esc stays open until the session's next turn ends, and that turn's estimate is saved as a revision of it. The model is not recorded, though it decides the speed.
+Each finished estimate adds one line to `history.jsonl`, so that agents can later learn how far off they are. Today that line is wrong in three cases. The time a permission prompt waited for the owner counts as work. A job stopped with Esc stays open until the session's next turn ends, and that turn's estimate is saved as a revision of it. The model is not recorded, though it decides the speed.
 
-> [!quote] Edwin, 2026-12-29, after the review of FEAT-0189
-> build the three fixes, new wording and the free-for line
+> [!note] Decided — 2026-12-29, after the review of FEAT-0189
+> All three fixes are built, including the changed wording and the "Free for" line.
 
 This is the third of the three fixes. The other two, the wording and the "Free for" line are in the cockpit: TASK-0850 to TASK-0852 there.
 
@@ -36,7 +36,7 @@ This is the third of the three fixes. The other two, the wording and the "Free f
 - [x] `--segment` never shows a time that has passed: between the expected and the latest time it prints `any moment, by 15:10`, and after it `12 min over, was 14:40`. A time on another day names the day. This is the same defect as on the cockpit's cards.
 - [x] `HOOKS.md` and `ADAPTER.md` state what the plugin does now. The calls keep a timeout, and a failure leaves the turn as it is today.
 - [x] Tests: `test-estimate.sh` and the plugin tests cover each line above.
-- [x] Committed in project-os (`b6ef95d`). Pushed, and synced to all 26 repos, on 2026-12-29 after Edwin had looked at the return times in the cockpit: "the cards look right, push it and sync the other projects".
+- [x] Committed in project-os (`b6ef95d`). Pushed, and synced to all 26 repos, on 2026-12-29 after the owner had looked at the return times in the cockpit and approved the cards, the push and the sync.
 
 ## Notes
 

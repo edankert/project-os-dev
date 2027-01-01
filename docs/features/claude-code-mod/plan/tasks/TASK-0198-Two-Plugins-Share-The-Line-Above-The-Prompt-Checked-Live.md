@@ -31,7 +31,7 @@ The contract for the line assumes three things the type declarations do not sett
 - [x] Recorded: whether `.claude/settings.json` can offer a plugin from a folder inside the repo (`claude plugin marketplace add --scope project <folder>` and the enable step), what keys that writes, and what a person sees the first time a session starts there. Does it need a per-machine install, and does a template sync that rewrites the folder update it without one?
 - [x] Recorded: whether a `.ts` hooks module runs with no Node toolchain in the repo, and whether `$.process.run` can run `git` and `python3` from a hook.
 - [x] The findings are written into [[REFERENCE-PROJECT-LINE-CONTRACT]] ("What the declarations say") and [[ISS-0106-Project-Os-As-A-Plugin]] ("What is true today"), each with the Claude Code version.
-- [x] Not triggered: the outer hook sees the inner tree, and neither tree is dropped. If the outer hook cannot see the inner tree, or one of two `user` plugins' trees is dropped: stop, and put the contract's fallback to Edwin before TASK-0202 or cockpit TASK-0673 starts.
+- [x] Not triggered: the outer hook sees the inner tree, and neither tree is dropped. If the outer hook cannot see the inner tree, or one of two `user` plugins' trees is dropped: stop, and put the contract's fallback to the owner before TASK-0202 or cockpit TASK-0673 starts.
 
 ## Steps
 

@@ -7,7 +7,7 @@ status: merged
 owner: user:edwin
 created: 2026-09-13
 updated: "2026-09-13"
-source: ["[[ADR-0029-The-Walk-Sheet-Is-Derived-And-Its-Order-Is-Authored-Once]]", "Edwin, 2026-09-13, asking what to do in what order to satisfy the outstanding acceptance checks, and noting that nothing tells him to look at the changed screens"]
+source: ["[[ADR-0029-The-Walk-Sheet-Is-Derived-And-Its-Order-Is-Authored-Once]]", "Chat, 2026-09-13, on the order of the outstanding acceptance checks and the changed screens"]
 commit: ""
 pr: ""
 impacts: ["tools/scripts/walk-sheet.py", "tools/scripts/test-walk-sheet.sh", "tools/instructions/TESTING.md", "docs/__templates__/walk.md", "docs/__templates__/test.md", "docs/__templates__/task.md", "docs/__templates__/change.md", "docs/__templates__/release.md", "docs/__templates__/SCHEMAS.md", "docs/GLOSSARY.md", "docs/tests/README.md", "tools/skills/release-prep/SKILL.md", "tools/skills/release-verification/SKILL.md", "tools/skills/close-out/SKILL.md", "tools/skills/test-authoring/SKILL.md"]

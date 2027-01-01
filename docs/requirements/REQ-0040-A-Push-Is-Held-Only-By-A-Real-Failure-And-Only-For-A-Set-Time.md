@@ -8,7 +8,7 @@ phase: ""
 owner: user:edwin
 created: 2026-10-22
 updated: 2026-12-19
-source: ["Edwin, 2026-10-22: 'We cannot be held hostage to the testing frameworks and the tests, can you fix this?'"]
+source: ["Chat, 2026-10-22, on pushes blocked by test frameworks and tests"]
 priority: high
 scope: "tools/scripts/run-tests.py --pre-push and tools/scripts/hooks/pre-push"
 acceptance:
@@ -42,7 +42,7 @@ The pre-push hook SHALL finish within the repo's pre-push budget, 15 minutes by 
 
 ## Amendment 2026-12-19
 
-Edwin, 2026-12-19, on FEAT-0044's two conflicts with the statement above: "go with all your recommendations". Two sentences of the statement change:
+Decided 2026-12-19, on FEAT-0044's two conflicts with the statement above: both recommendations are accepted. Two sentences of the statement change:
 
 - The pre-push hook SHALL refuse a push when a command it ran ended `failing`, **or when the commit fails the docs checks CI runs** (`validate-docs.sh --as-committed`). That check takes seconds and is outside the budget. Built in [[TASK-0226-The-Pre-Push-Hook-Refuses-A-Commit-That-Fails-The-Docs-Checks|TASK-0226]]; evidence: `test-prepush.sh`, 50 assertions passing 2026-12-19.
 - Runs other than the pre-push run SHALL behave as before, apart from exit 75 **and apart from CI running a failing command a second time** ([[ADR-0025]], amendment of the same day). Built in [[TASK-0227-CI-Runs-A-Failing-Test-Twice-And-Names-A-Flaky-One|TASK-0227]]; evidence: `test-run-progress.sh`, 46 assertions passing 2026-12-19.

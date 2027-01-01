@@ -8,7 +8,7 @@ phase: "[[PHASE-0009]]"
 owner: unassigned
 created: 2026-09-26
 updated: 2026-09-26
-source: ["Edwin, 2026-09-26: 'why don't we build a database of the links before the session starts ... (review and suggest)', 'should we use rg instead of grep?', then 'Do as suggested'"]
+source: ["Chat, 2026-09-26, on a link database built before a session, on rg in place of grep, and the go-ahead for the proposal"]
 reported_by: agent
 question: ""
 severity: low

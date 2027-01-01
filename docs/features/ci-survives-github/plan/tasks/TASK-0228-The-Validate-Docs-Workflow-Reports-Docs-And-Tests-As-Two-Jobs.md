@@ -44,6 +44,6 @@ Today the product tests run inside the one job named validate-docs. A failing Je
 
 2026-12-19, in the template's working tree (not committed, not pushed): the workflow has the two jobs, and both files parse as YAML with the expected steps in each job. The `tests` job also gained the Node setup step (`package-lock.json` present: Node 20 and `npm ci`). Eight Supernote plugin repos each carried that step as a local edit to this template-owned file; without it in the template, the next sync would report all eight as diverged, or with `--force` remove the step and make every `npm test` unrunnable.
 
-Not done: the run on GitHub with one failing test. It needs a push, which waits for Edwin. project-os-dev and your-trainer keep their own edited copies of this file and need a merge by hand at the next sync.
+Not done: the run on GitHub with one failing test. It needs a push, which waits for the owner. project-os-dev and your-trainer keep their own edited copies of this file and need a merge by hand at the next sync.
 
 2026-12-19, after the push: the template's run on 9119609 shows the two jobs, `docs` and `tests`, both green (https://github.com/edankert/project-os/actions/runs/50500977178). The first two runs were red in `tests` only, with `docs` green, for TASK-0232 and TASK-0233; `ci-status.py --wait` printed "job tests" each time. project-os-dev's own copy is merged by hand into the same two jobs. The task stays `doing` until TST-0053 is walked.

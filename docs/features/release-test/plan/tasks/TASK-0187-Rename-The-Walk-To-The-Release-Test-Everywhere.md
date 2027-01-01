@@ -42,8 +42,8 @@ Every name in ADR-0050's rename map changes in the template in one commit, and c
 - [x] Update this repo's five test notes, and TST-0028.
 
 ## Notes
-- The ledger's stored key `mark` becomes `result` (Edwin, 2026-09-27, ADR-0050). New entries write `result`, every reader accepts `mark` forever, and the migration script rewrites unsealed `WORKING-*.json` ledgers once. An entry whose `result` and `mark` disagree is a LEDGER-ENTRY error.
-- The three kinds of test (feature, regression, automated) are renamed from "sections" to "test kinds" in `TESTING.md` and in code (Edwin, 2026-09-27, ADR-0050).
+- The ledger's stored key `mark` becomes `result` (the owner, 2026-09-27, ADR-0050). New entries write `result`, every reader accepts `mark` forever, and the migration script rewrites unsealed `WORKING-*.json` ledgers once. An entry whose `result` and `mark` disagree is a LEDGER-ENTRY error.
+- The three kinds of test (feature, regression, automated) are renamed from "sections" to "test kinds" in `TESTING.md` and in code (the owner, 2026-09-27, ADR-0050).
 - Moving many files in one commit is when git's rename detection can hide a new change note from "what changed" ([[ISS-0067-Git-Rename-Detection-Can-Hide-A-New-Change-Note-From-The-Survey|ISS-0067]]). The moves are project-os 66cee10 alone, and the change note is its own commit in this repo.
 - The cockpit's bundle, route and tests are renamed in project-os-cockpit FEAT-0155, the release test page in the Tests pane. This task only changes what the cockpit bundles. Until then the cockpit's bundler looks for `walk-sheet.py`, which the template no longer has.
 - Nothing was synced: not project-os-cockpit, not your-trainer, and not this repo's own vendored `tools/`, which still says walk until TASK-0195's sync.

@@ -8,7 +8,7 @@ phase: ""
 owner: user:edwin
 created: 2026-10-20
 updated: 2026-10-21
-source: ["your-trainer ADR-0020, accepted by Edwin on 2026-10-20: 'I have read it and agree, please continue ...'", "your-trainer REVIEW-2026-10-ManualValidationAtScale"]
+source: ["your-trainer ADR-0020, accepted 2026-10-20", "your-trainer REVIEW-2026-10-ManualValidationAtScale"]
 reported_by: agent
 question: "Should the template's \"Release gating\" adopt your-trainer's budget, ten hand-run checks per platform and only for taste, real hardware or a real account, and should release-test.py print the budget line and refuse to seal over it?"
 severity: high
@@ -28,8 +28,8 @@ tasks: ["[[TASK-0205]]", "[[TASK-0207]]"]
 your-trainer measured what that costs:
 
 - 345 of its 449 active acceptance checks are run only by hand. The next Android release owes 98 of them, and the first iOS release owes all 345.
-- In v2.1.8, Edwin recorded 107 results by hand over four days, and one of them found a real regression.
-- Riders and beta testers found 63 of its 183 trainer bugs, on trainers Edwin does not own. Acceptance testing found about 15.
+- In v2.1.8, the owner recorded 107 results by hand over four days, and one of them found a real regression.
+- Riders and beta testers found 63 of its 183 trainer bugs, on trainers the owner does not own. Acceptance testing found about 15.
 - The same setup is being copied into your-sudoku, project-os-cockpit and project-os-deck.
 
 ## What your-trainer decided

@@ -8,7 +8,7 @@ phase: "[[PHASE-0005]]"
 owner: user:edwin
 created: 2026-09-14
 updated: 2026-09-14
-source: ["Edwin, 2026-09-14, approved goal: 'Then it gives one procedure per sitting (checks sharing one setup): the setup stated once, each step naming the screen it happens on, and each expectation tagged with the check it satisfies.'", "Edwin, 2026-09-14: 'an LLM can always be integrated in these solutions'"]
+source: ["Chat, 2026-09-14, approval of the goal: a procedure for each sitting, with a single setup, a screen for every step and a check tag for every expectation", "Chat, 2026-09-14, on using an LLM in the solution"]
 goal: "A person walks a sitting from one procedure instead of from each check in turn: the setup is stated once, every step names its screen, every expectation line says which check step it satisfies, and a script refuses the procedure if it misses or double-counts anything the release owes."
 requirements: ["[[REQ-0029-A-Release-Walk-Reads-As-A-Script]]"]
 tasks: ["[[TASK-0119-The-Procedure-Format]]", "[[TASK-0120-The-Procedure-Validator]]", "[[TASK-0121-The-Sheet-Prints-The-Owed-Parts-Of-A-Procedure]]", "[[TASK-0122-A-Skill-Regenerates-A-Sittings-Procedure]]", "[[TASK-0123-Downstream-To-The-Consumers-And-The-Cockpit]]"]
@@ -47,7 +47,7 @@ Out:
 
 ## What an owed part is
 
-The validator needs a unit to count. Decided by Edwin on 2026-09-14: an **owed part** is one numbered item under a check's `## Steps` heading (or `## Procedure` where Steps is absent), for a check the ledger says this platform owes. A check whose steps are not numbered is one part, cited by its bare id. This matches the way the review counted repetition ("TST-0648 steps 12 to 15").
+The validator needs a unit to count. Decided by the owner on 2026-09-14: an **owed part** is one numbered item under a check's `## Steps` heading (or `## Procedure` where Steps is absent), for a check the ledger says this platform owes. A check whose steps are not numbered is one part, cited by its bare id. This matches the way the review counted repetition ("TST-0648 steps 12 to 15").
 
 It depends on how many owed checks have numbered steps. [[ISS-0064-A-Walk-Row-Falls-Back-For-Steps-And-Not-For-Expect|ISS-0064]] measured that most your-trainer rows keep their procedure in unheaded prose, so many will be one part each. The LLM writing a sitting's procedure numbers those steps in the check note when it gets to them, and the check then has one part per step.
 
@@ -108,7 +108,7 @@ All eight blocking findings are fixed with a fixture each, and five of the nine 
 
 **Non-blocking, fixed:** `--check` now reads every change note whatever the tag says, so a repo with no released `REL-*` note is still told which notes have no Impact list (the CHG note claimed this and the code did not do it); a retired citation gets the same message from the sheet as from `--check`, because `retired` is threaded into `attach_procedure`; a procedure whose written numbers do not match their positions is reported; `.svg` is a capture format; and rule 2 now says the survey reads what git says was **added**, so an uncommitted note and a back-filled Impact list are both outside it.
 
-**Non-blocking, filed rather than fixed:** [[ISS-0066-An-Expectation-Line-May-Quote-Any-Expect-Line-Of-Its-Check|ISS-0066]] (a line tagged `.1` may quote the check's step-3 expectation; three options costed, Edwin's call) and [[ISS-0067-Git-Rename-Detection-Can-Hide-A-New-Change-Note-From-The-Survey|ISS-0067]] (deleting a change note can make git pair it as a rename and hide a new one; reachable only by breaking LIFECYCLE's "never delete a completed note").
+**Non-blocking, filed rather than fixed:** [[ISS-0066-An-Expectation-Line-May-Quote-Any-Expect-Line-Of-Its-Check|ISS-0066]] (a line tagged `.1` may quote the check's step-3 expectation; three options costed, the owner's call) and [[ISS-0067-Git-Rename-Detection-Can-Hide-A-New-Change-Note-From-The-Survey|ISS-0067]] (deleting a change note can make git pair it as a rename and hide a new one; reachable only by breaking LIFECYCLE's "never delete a completed note").
 
 **Not reproduced by the reviewer either, and left alone:** a path traversal through a `gallery:` key. Appending an extension and the fixed directory depth defeated every escape tried. Worth a bounded key one day; not a defect anybody can demonstrate today.
 

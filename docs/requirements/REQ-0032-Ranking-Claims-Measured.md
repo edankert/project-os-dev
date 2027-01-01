@@ -8,7 +8,7 @@ phase: "[[PHASE-0008-Measured-Note-Ranking]]"
 owner: user:edwin
 created: 2026-09-21
 updated: 2026-09-21
-source: ["Edwin, 2026-09-21: 'make it so'", "measurement session 2026-09-21 against project-os-dev: 467 notes, 2,321,813 bytes"]
+source: ["Chat, 2026-09-21, approval", "measurement session 2026-09-21 against project-os-dev: 467 notes, 2,321,813 bytes"]
 priority: high
 scope: "Any mechanism that hands an agent a subset of the notes"
 acceptance: ["One command scores a ranker against ground truth already in the repo", "Every reported recall names the ground truth and the budget it was scored at", "The snapshot baseline is reported beside the ranker at the same budget", "A number whose ground truth is known to be biased carries that caveat wherever it is printed", "The harness runs on the standard library alone and is never added to the commit gate"]
@@ -28,9 +28,9 @@ A recall figure on its own is not a measurement. Ground truth drawn from git his
 
 ## Approved, 2026-09-21
 
-Edwin approved these acceptance criteria on 2026-09-21 ("approve REQ-0032"), which releases [[FEAT-0038-Note-Relevance-Harness|FEAT-0038]] from the requirement-approval gate (`tools/instructions/STATUSES.md` `[[feature]]`). Approval means these five criteria are the ones the work builds against; a departure is amended here rather than reconciled at close-out.
+These acceptance criteria were approved on 2026-09-21 (user:edwin), which releases [[FEAT-0038-Note-Relevance-Harness|FEAT-0038]] from the requirement-approval gate (`tools/instructions/STATUSES.md` `[[feature]]`). Approval means these five criteria are the ones the work builds against; a departure is amended here rather than reconciled at close-out.
 
-Which document says the approval is his was itself unclear: `tools/skills/feature-scaffold/SKILL.md` step 7 addresses the scaffolding agent and names no human, while `tools/instructions/OWNERSHIP.md` makes a requirement's owner its stakeholder and approver. [[ISS-0077-Who-Approves-Requirements|ISS-0077]] carries that disagreement.
+Which document says the approval is the owner's was itself unclear: `tools/skills/feature-scaffold/SKILL.md` step 7 addresses the scaffolding agent and names no human, while `tools/instructions/OWNERSHIP.md` makes a requirement's owner its stakeholder and approver. [[ISS-0077-Who-Approves-Requirements|ISS-0077]] carries that disagreement.
 
 ## Acceptance Criteria
 

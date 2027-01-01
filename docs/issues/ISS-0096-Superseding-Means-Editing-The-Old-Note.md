@@ -8,7 +8,7 @@ phase: "[[PHASE-0009]]"
 owner: unassigned
 created: 2026-09-26
 updated: 2026-09-26
-source: ["ADR-0048 (proposed), from Edwin's question on 2026-09-26 and the your-trainer time review"]
+source: ["ADR-0048 (proposed), from the owner's question on 2026-09-26 and the your-trainer time review"]
 reported_by: agent
 question: ""
 severity: medium
@@ -27,7 +27,7 @@ DECISIONS.md, "Superseding", has the author write `supersedes:` on the new ADR a
 
 ## Expected
 
-The author writes `supersedes:` (or `amends:`) once, on the new note. `sync-snapshot.py` stamps the old note's back-pointer and status; `snapshot-query.py` shows it; the validator warns when a live note cites a superseded one. Edwin proposed dropping the back-pointer, on the grounds that reading goes newest-first. ADR-0048, option 2, records why reading does not go newest-first, so the pointer stays but is generated rather than written by hand.
+The author writes `supersedes:` (or `amends:`) once, on the new note. `sync-snapshot.py` stamps the old note's back-pointer and status; `snapshot-query.py` shows it; the validator warns when a live note cites a superseded one. One proposal was to drop the back-pointer, on the grounds that reading goes newest-first. ADR-0048, option 2, records why reading does not go newest-first, so the pointer stays but is generated rather than written by hand.
 
 ## Decided
 

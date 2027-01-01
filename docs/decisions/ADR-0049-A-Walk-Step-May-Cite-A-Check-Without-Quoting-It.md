@@ -7,7 +7,7 @@ status: accepted
 owner: user:edwin
 created: 2026-09-26
 updated: 2026-09-26
-source: ["[[ISS-0088-Editing-A-Check-Breaks-Every-Walk-That-Quotes-It]]", "Edwin, 2026-09-26 (/goal): 'implement and test PHASE-0009 fully and on the open issues .. ISS-091 implement as suggested, ISS-0088 also as suggested.'"]
+source: ["[[ISS-0088-Editing-A-Check-Breaks-Every-Walk-That-Quotes-It]]", "Chat, 2026-09-26 (/goal), on PHASE-0009, ISS-0091 and ISS-0088"]
 decision: "A procedure's expectation line may be its tags alone. The sheet and the cockpit print the check's current Expect text for it: line N for `.N` when the check has one Expect line per numbered step, otherwise every line. Quoted lines keep working and are still compared word for word; walk-tags.py rewrites them as tags where that prints the same words, and re-quotes them from the check when it is reworded."
 context: "ADR-0045 requires each expectation line to quote the check word for word, so rewording a check breaks every walk that quotes it."
 alternatives: ["Keep the quote rule and fix each walk by hand", "Generate the whole expectation text into the procedure file"]
@@ -39,7 +39,7 @@ Measured on your-trainer the same day: 956 quoted lines in 11 procedures. 308 of
 
 ## Decision
 
-**Option 1**, as the ISS-0088 report proposed and Edwin asked for it to be built on 2026-09-26 ("ISS-0088 also as suggested").
+**Option 1**, as the ISS-0088 report proposed. Decided 2026-09-26: build it that way.
 
 - **A tag-only line** is `` - `TST-0480.1` ``. The sheet and the cockpit's payload print the check's current Expect text in its place, each line carrying the tag.
 - **Which lines it prints.** When a check has exactly one Expect line per numbered step, `.N` prints line N, which is how walks already quote those checks. Otherwise a tag prints all of the check's Expect lines, because nothing in the check says which line belongs to which step.

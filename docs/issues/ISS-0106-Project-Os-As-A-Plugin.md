@@ -8,9 +8,9 @@ phase: ""
 owner: user:edwin
 created: 2026-10-14
 updated: 2026-10-14
-source: ["project-os-cockpit PHASE-046, 2026-10-08: 'project-os as a plugin marketplace (the suggested leg 6) ... Recorded as a follow-up for project-os'", "project-os-dev, 2026-10-14: Edwin agreed to file it"]
+source: ["project-os-cockpit PHASE-046, 2026-10-08: 'project-os as a plugin marketplace (the suggested leg 6) ... Recorded as a follow-up for project-os'", "project-os-dev, 2026-10-14: filing agreed"]
 reported_by: user:edwin
-question: "DECIDED 2026-10-14 at FEAT-0041 start, by the planning session under the recommendation below: option (a); Edwin may overturn it. How should the project-os mod reach each repo? Options: (a) the template sync generates the plugin, as it already generates the agent files and skill wrappers; (b) a plugin marketplace carrying only the mod; (c) a marketplace carrying the mod, the skill wrappers and the agent files, which renames every skill to plugin:skill. Recommendation: (a), because it needs no new install step and renames nothing. Decide when FEAT-0041 starts, and write an ADR only for (b) or (c)."
+question: "DECIDED 2026-10-14 at FEAT-0041 start, by the planning session under the recommendation below: option (a); the owner may overturn it. How should the project-os mod reach each repo? Options: (a) the template sync generates the plugin, as it already generates the agent files and skill wrappers; (b) a plugin marketplace carrying only the mod; (c) a marketplace carrying the mod, the skill wrappers and the agent files, which renames every skill to plugin:skill. Recommendation: (a), because it needs no new install step and renames nothing. Decide when FEAT-0041 starts, and write an ADR only for (b) or (c)."
 severity: low
 component: "adapters"
 parent: "[[FEAT-0041-Project-Os-Mod]]"
@@ -41,7 +41,7 @@ The project-os mod in [[FEAT-0041-Project-Os-Mod]] has to reach all the fleet re
 
 ## Decision (2026-10-14)
 
-**Option (a).** FEAT-0041 started on 2026-10-14, when Edwin chose in project-os-cockpit to build it before cockpit FEAT-0157 ("Build FEAT-0041 too"). The mod cannot reach a session outside a cockpit terminal without some way of loading, so the minimum of this issue is part of FEAT-0041 and is built as [[TASK-0199-The-Mod-Reaches-Every-Repo-Through-The-Template-Sync|TASK-0199]]. The planning session took option (a), as recommended above: it renames nothing, needs no marketplace, and needs no ADR. Edwin may overturn it.
+**Option (a).** FEAT-0041 started on 2026-10-14, when it was decided in project-os-cockpit to build it before cockpit FEAT-0157. The mod cannot reach a session outside a cockpit terminal without some way of loading, so the minimum of this issue is part of FEAT-0041 and is built as [[TASK-0199-The-Mod-Reaches-Every-Repo-Through-The-Template-Sync|TASK-0199]]. The planning session took option (a), as recommended above: it renames nothing, needs no marketplace, and needs no ADR. The owner may overturn it.
 
 One fact found at planning: `claude plugin marketplace add` takes `--scope project`, which declares a marketplace in the repo's own `.claude/settings.json`. Whether a person must still confirm an install once per machine is checked live in [[TASK-0198-Two-Plugins-Share-The-Line-Above-The-Prompt-Checked-Live|TASK-0198]].
 
@@ -72,7 +72,7 @@ Everything the check registered on this machine was removed afterwards: both scr
 
 ## Next Actions
 
-- [x] Edwin answers the question in the frontmatter when FEAT-0041 starts. Taken as option (a) at start, by the recommendation; see Decision.
+- [x] The owner answers the question in the frontmatter when FEAT-0041 starts. Taken as option (a) at start, by the recommendation; see Decision.
 - [x] Check whether `.claude/settings.json` can load a plugin from a folder in the repo (option (a)). TASK-0198: yes, through a marketplace inside the repo with a name unique to each repo; not through `CLAUDE_CODE_PLUGIN_DIRS`.
 - [x] Correct the stale sentence in project-os-cockpit's CLAUDE.md ("Model routing") in that repo. Done 2026-10-14; it also said the cockpit carries no generator and nothing detects drift, and both were stale too.
 

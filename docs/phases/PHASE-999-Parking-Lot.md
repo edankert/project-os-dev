@@ -39,7 +39,7 @@ The sentinel phase every project-os repo uses as the destination for work that i
 
 ## Decided 2026-09-03 — a phase, not parking
 
-Twenty-six items arrived here from one review and left the same day. The parking lot is for work with no owner and no date; a coherent body of work with an order and a plan is a phase. Edwin: "I would use a real phase instead of having them in phase-999." They are now [[PHASE-0003-Prompting-Guide-Conformance|PHASE-0003]]. [[ISS-0027-Terminal-Items-Are-Stranded-In-The-Parking-Lot-Phase]] is the cost of getting this wrong in one direction, and ISS-0029 is the cost of getting it wrong in the other.
+Twenty-six items arrived here from one review and left the same day. The parking lot is for work with no owner and no date; a coherent body of work with an order and a plan is a phase. Decided: they belong in a phase of their own, not here. They are now [[PHASE-0003-Prompting-Guide-Conformance|PHASE-0003]]. [[ISS-0027-Terminal-Items-Are-Stranded-In-The-Parking-Lot-Phase]] is the cost of getting this wrong in one direction, and ISS-0029 is the cost of getting it wrong in the other.
 
 ## Out of scope
 

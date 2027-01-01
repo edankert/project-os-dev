@@ -8,7 +8,7 @@ phase: "[[PHASE-0007]]"
 owner: user:edwin
 created: 2026-09-19
 updated: 2026-09-19
-source: ["Edwin, 2026-09-19: 'You should not care if those failures were for today, they need to be fixed. Make sure to update the rules around this!'"]
+source: ["Chat, 2026-09-19, on failing tests that were set aside as older than that day"]
 parent: "[[FEAT-0035-A-Finding-Is-Fixed-Before-It-Is-Filed]]"
 effort: "Small"
 due: ""
@@ -37,4 +37,4 @@ tests: []
 - The desktop app had no labels for REVIEW-ROUND, ACCEPT-LOCATION, ISSUE-REPORTER and ISSUE-QUESTION.
 - The runtime-freshness case failed only because a file changed mid-run.
 
-**Template test scripts, run in all twelve repos.** project-os-cockpit failed five runner checks in `test-verdict-model.sh`, because it keeps its own `run-tests.py` on purpose (its ADR-0038). Those checks now skip there with that reason (project-os `60f87f7`). articles failed three scripts only because another session's uncommitted edit leaves its working `SNAPSHOT.yaml` unparseable; at its committed state all pass. That edit is the other session's to fix, and Edwin was told.
+**Template test scripts, run in all twelve repos.** project-os-cockpit failed five runner checks in `test-verdict-model.sh`, because it keeps its own `run-tests.py` on purpose (its ADR-0038). Those checks now skip there with that reason (project-os `60f87f7`). articles failed three scripts only because another session's uncommitted edit leaves its working `SNAPSHOT.yaml` unparseable; at its committed state all pass. That edit is the other session's to fix, and the owner was told.

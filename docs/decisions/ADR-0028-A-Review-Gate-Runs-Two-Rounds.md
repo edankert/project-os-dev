@@ -7,7 +7,7 @@ status: "accepted"
 owner: user:edwin
 created: 2026-09-10
 updated: "2026-09-10"
-source: ["Edwin, 2026-09-10, asking whether the independent-review cycle should follow ADR-0026 and whether reviewers should exchange positions", "[[ISS-0033-Prune-Deletes-Entries-Whose-Notes-Cannot-Replace-Them]] through [[ISS-0039-The-Restatement-Reached-Three-Surfaces-Of-Four]], seven rounds on one change", "arXiv 2603.16244, More Rounds More Noise", "arXiv 2608.18167, Adversarial Review", "arXiv 2509.16533, Challenging the Evaluator", "arXiv 2604.19049, Refute-or-Promote"]
+source: ["Chat, 2026-09-10, on whether the independent review should follow ADR-0026 and whether reviewers should exchange positions", "[[ISS-0033-Prune-Deletes-Entries-Whose-Notes-Cannot-Replace-Them]] through [[ISS-0039-The-Restatement-Reached-Three-Surfaces-Of-Four]], seven rounds on one change", "arXiv 2603.16244, More Rounds More Noise", "arXiv 2608.18167, Adversarial Review", "arXiv 2509.16533, Challenging the Evaluator", "arXiv 2604.19049, Refute-or-Promote"]
 decision: "Option 4. A review gate runs at most two rounds: round one reviews the work, round two verifies the fixes to round one's blocking findings and nothing else. A finding blocks a terminal status only when it refutes a claim about behaviour or an acceptance criterion; every other true finding becomes an ISS-* at triage and does not block. When round two still returns changes-requested the gate does not run round three — it runs one adjudicated exchange between a reviewer and a separate critic, where every disagreement cites specific code and both positions reach the adjudicator side by side, and its output is a decision for the owner rather than another round. The author never answers the reviewer in turns."
 context: "The gate has no round cap and no severity bar, so any true finding loops it. One change here was reviewed eight times; rounds four to seven found no code defect and blocked on stale numbers in notes. ADR-0026 left the gate alone on a changes-requested rate of about 10%, but that rate counts final verdicts in frontmatter, which has nowhere to record a round — the eight-round change reads `approved` and the five-round change reads empty."
 alternatives: ["Change nothing", "Mirror ADR-0026 and run three parallel reviewers at every gate", "Cap the rounds and stop there", "Record rounds first and decide later"]
@@ -22,8 +22,8 @@ decided_option: "4"
 
 ## Context
 
-> [!quote] As raised — 2026-09-10 (user:edwin)
-> Can you do some investigation/research (online or whereever) and tell me if the independent-review cycle should follow the same logic and if the reviewers exchanging positions would be beneficial. At the moment, I notice that another review cycle seems to be going on forever.
+> [!note] Raised — 2026-09-10
+> A review was again running through cycle after cycle with no end in sight. Two questions were to be researched, online or elsewhere: whether the rule of ADR-0026 should also bound the independent review, and whether it helps when reviewers exchange positions.
 
 [[ADR-0026-When-A-Drift-Sweep-Stops|ADR-0026]] bounded the docs-audit sweep and deliberately left the independent-review gate alone. This decision covers the gate.
 
@@ -124,8 +124,8 @@ Rule 2 is the one that fixes the case that prompted this. Applied to the eight-r
 ## Decision record
 
 > [!note] Accept — 2026-09-10 (user:edwin)
-> write it up
+> Decided: record the decision in this ADR.
 >
-> and down stream the change.
+> Decided: bring the change to the downstream repos.
 >
 > Given after the research summary that became the Context section above. The second line instructed the template implementation, which is what makes this `accepted` rather than `proposed`.

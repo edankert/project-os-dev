@@ -7,7 +7,7 @@ status: proposed
 owner: user:edwin
 created: 2026-07-29
 updated: 2026-07-29
-source: ["design conversation 2026-07-29: 'what if we created a hosted solution where project-os was the main driver'"]
+source: ["Design conversation, 2026-07-29, on a hosted product built around project-os"]
 decision: "Park the hosted product; do not build it yet. If it is ever built, three positions are pre-committed: git remains the object store and is written as an output, never replaced; the git host and the runner are pluggable adapters, so no single vendor is a foundation; and agents run on the user's machine with the user's keys, never on the service"
 context: "Code hosting assumes a human authored the diff, so review is line-by-line and provenance is 'who committed'. Agent-authored change breaks both: the diff is the least informative artifact, and intent lives in a spec the platform cannot see. The question is whether project-os should become the hosting layer that does see it"
 alternatives:

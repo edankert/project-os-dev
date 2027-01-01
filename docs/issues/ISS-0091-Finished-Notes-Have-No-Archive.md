@@ -8,9 +8,9 @@ phase: "[[PHASE-0009]]"
 owner: unassigned
 created: 2026-09-26
 updated: "2026-09-26"
-source: ["your-trainer session your-trainer-b8, on Edwin's instruction (2026-09-26: 'review where most of the time went', then 'Make it so')"]
+source: ["your-trainer session your-trainer-b8, 2026-09-26, a requested review of where the time went, and the go-ahead to act on it"]
 reported_by: review
-question: "How should finished notes be archived? Edwin's proposal: archive finished tasks and one-off issues, and keep the lasting record in phases, features, ADRs and requirements. The your-trainer session's recommendation, not yet answered: archive finished tasks, finished issues, merged change notes and retired checks once the release that shipped them is out; move lasting facts into the feature or an ADR at close-out; move notes to docs/archive/ under the same sub-path, never delete; add a .ignore so search skips it; validate only that links into it resolve. Also: a validator option that prints only warnings for files changed since HEAD."
+question: "How should finished notes be archived? The owner's proposal: archive finished tasks and one-off issues, and keep the lasting record in phases, features, ADRs and requirements. The your-trainer session's recommendation, not yet answered: archive finished tasks, finished issues, merged change notes and retired checks once the release that shipped them is out; move lasting facts into the feature or an ADR at close-out; move notes to docs/archive/ under the same sub-path, never delete; add a .ignore so search skips it; validate only that links into it resolve. Also: a validator option that prints only warnings for files changed since HEAD."
 severity: medium
 component: "tools/instructions/LIFECYCLE.md; tools/instructions/SNAPSHOT.md; tools/scripts/validate-docs.py"
 parent: ""
@@ -31,7 +31,7 @@ LIFECYCLE says "the notes are the archive" and "Never delete a completed note", 
 - A search for one rule returned 57 notes, 27 of them finished tasks, issues and change notes. Each still had to be opened and judged as history.
 - The validator prints about 1,100 warnings per run, mostly about old notes.
 
-## Proposal (from the report), not yet answered by Edwin
+## Proposal (from the report), not yet answered by the owner
 
 - Archive finished tasks, finished issues, merged change notes and retired checks. Keep features, phases, ADRs, requirements, risks, releases and active checks where they are.
 - Archive only once the release that shipped the item is out, not when its status goes terminal. In the session, an issue and a task closed the day before were both needed, and both were changed.

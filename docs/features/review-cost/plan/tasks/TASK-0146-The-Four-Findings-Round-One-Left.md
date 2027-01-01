@@ -8,7 +8,7 @@ phase: "[[PHASE-0007]]"
 owner: user:edwin
 created: 2026-09-20
 updated: 2026-09-20
-source: ["The FEAT-0034 independent review, round 1, 2026-09-20", "Edwin, 2026-09-20: 'Finish the FEAT-0034 as suggested'"]
+source: ["The FEAT-0034 independent review, round 1, 2026-09-20", "Chat, 2026-09-20, go-ahead to finish FEAT-0034"]
 parent: "[[FEAT-0034-A-Review-Costs-What-The-Change-Is-Worth]]"
 effort: "Medium"
 due: ""
@@ -73,7 +73,7 @@ Template `c264bd6`, then eight files to twelve repos, each committed by named pa
 
 ## What the new checker found, and what it got wrong
 
-Its first run reported **5 files across 3 repos**. Edwin asked why a full review had not already found them. It had: [[TASK-0142-A-Merge-File-Nobody-Edited-Takes-The-Template|TASK-0142]] listed all five on 2026-09-19, and four are recorded decisions with reasons in that repo's `.project-os-sync` under `keep_local:`.
+Its first run reported **5 files across 3 repos**. That raised the question why a full review had not already found them. It had: [[TASK-0142-A-Merge-File-Nobody-Edited-Takes-The-Template|TASK-0142]] listed all five on 2026-09-19, and four are recorded decisions with reasons in that repo's `.project-os-sync` under `keep_local:`.
 
 **So the checker was wrong, not the fleet.** It read `MANIFEST.yaml` for ownership and ignored `.project-os-sync`, where a repo records that it diverges on purpose. Re-raising a settled decision is not a harmless false positive: it buries the one file that really is stale among four that are fine, in a tool whose only value is that its output can be trusted.
 

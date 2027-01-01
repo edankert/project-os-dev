@@ -9,8 +9,8 @@ owner: user:edwin
 created: 2026-09-27
 updated: 2026-09-27
 decided: 2026-09-27
-source: ["Edwin, 2026-09-27: 'We have a problem with the amount of text the walk procedure has. It is just a wall of text, there are no clear paragraphs or headings and all together it is just way too much. [...] Review and suggest how to make this more human friendly. More concise and better formatting to start with!!'", "Edwin, 2026-09-27: 'At first I want to see concise information about what has changed for the section we plan to test (including the before/after screen-shots), then I want to see the setup for the section (but this can be hidden away behind a open/close option) and then I would like to see the actual checks as concise and complete as possible.'", "Edwin, 2026-09-27: 'on the checks, I need to be able to record not just pass and fail, so please add back the other options as well'", "Edwin, 2026-09-27: 'I have said this before I don't like calling this a walk, can we think about what this is and how we present this / how to open this in the cockpit?'", "Edwin, 2026-09-27: '1. do as recommended. 2. rename all in one go. (to avoid confusion later on) ... if this cannot be fully automated, I have no problem if we would use an LLM agent / skill to hand edit some of this info when going to a release?' (1: the short expected text lives in the test notes; 2: internal names are renamed too)", "Measurement of your-trainer's REL-0017 Android sheet, 2026-09-27: 86 owed checks, 353 steps, 37,254 words", "Edwin, 2026-09-27, choosing the recommended answer to each open question: rename the old meaning of section; rename the ledger key mark to result; let the pilot set the section budget"]
-decision: "Option 1, three decisions Edwin made on 2026-09-27. D1: the walk is called the release test everywhere, internal names included; a sitting is a section, the survey is 'what changed', a mark shown to a person is a result, and 'check' stays. Closed ADRs, change notes and archived notes are not rewritten. D2: each check's short expected result is written in the test note's own Expect lines, one line per platform where the platforms differ; procedures carry actions and tags only, never their own copy of an expectation. D3: text that cannot be generated mechanically (the per-section what-changed lines, shortened Expect lines, short action lines) may be written by an agent during release preparation, and the length guard checks the result."
+source: ["Chat, 2026-09-27, on the amount and the layout of the text in the walk procedure", "Chat, 2026-09-27, on the order of a section: what changed with its pictures, then the setup, which can be folded away, then the checks", "Chat, 2026-09-27, on recording other results than pass and fail", "Chat, 2026-09-27, on the name walk and how the page opens in the cockpit", "Chat, 2026-09-27, answers to the three design questions (1: the short expected text lives in the test notes; 2: internal names are renamed too; 3: an agent may write text that cannot be generated)", "Measurement of your-trainer's REL-0017 Android sheet, 2026-09-27: 86 owed checks, 353 steps, 37,254 words", "Chat, 2026-09-27, the recommended answer to each open question: rename the old meaning of section; rename the ledger key mark to result; let the pilot set the section budget"]
+decision: "Option 1, three decisions made on 2026-09-27. D1: the walk is called the release test everywhere, internal names included; a sitting is a section, the survey is 'what changed', a mark shown to a person is a result, and 'check' stays. Closed ADRs, change notes and archived notes are not rewritten. D2: each check's short expected result is written in the test note's own Expect lines, one line per platform where the platforms differ; procedures carry actions and tags only, never their own copy of an expectation. D3: text that cannot be generated mechanically (the per-section what-changed lines, shortened Expect lines, short action lines) may be written by an agent during release preparation, and the length guard checks the result."
 context: "Your Trainer's v2.2.0 Android sheet turned 86 owed checks into 353 steps and 37,254 words. The procedures grew from 33,000 to 74,000 words after 2026-09-14. A person cannot read that at the bench."
 alternatives: ["Keep the vocabulary and only shorten the output", "Let procedures carry their own short expected text beside the check's long text", "Generate every short line mechanically and accept whatever length results"]
 consequences: ["Every script, field, path, skill, template and instruction that says walk, sitting or survey is renamed in one template release, and consumers take it with a migration script", "Test notes become the only place an expected result is written, so rewording one changes every page that shows it and no procedure drifts", "Test notes gain a per-platform form for Expect lines", "Release preparation gains an agent step, and the validator gains a length guard that starts as a warning", "ADR-0045's rule that an expectation line quotes the check word for word is replaced by tags only"]
@@ -32,14 +32,14 @@ The page a person reads while testing a release by hand has become too long to u
 - iOS wording appears in the Android sheet.
 - The list of changed screens is 4,400 words long, comes before the first step, and quotes the title of every change note.
 
-Edwin approved a redesign on 2026-09-27. The approved example is one section, the Equipment Hub on Android. Each check on it is a number, one short action line, one short expected line, and its TST tag. Its 28 checks take about 1,000 words, where today's sheet uses about 4,300. The page itself is built in project-os-cockpit. This decision covers what the template's generator, notes and skills must change to feed it.
+A redesign was approved on 2026-09-27. The approved example is one section, the Equipment Hub on Android. Each check on it is a number, one short action line, one short expected line, and its TST tag. Its 28 checks take about 1,000 words, where today's sheet uses about 4,300. The page itself is built in project-os-cockpit. This decision covers what the template's generator, notes and skills must change to feed it.
 
-Three questions came up while designing it, and Edwin answered all three the same day. They are D1, D2 and D3 below.
+Three questions came up while designing it, and all three were answered the same day. They are D1, D2 and D3 below.
 
 ## Options
 
 1. **Rename once, keep one source for each expected result, and let an agent write the short text at release time.** Costs one large rename across three repositories and a new release-preparation step. Buys a page that uses the same words as the tooling, expectations that cannot drift, and short lines that do not depend on a person rewriting 350 steps by hand.
-2. **Keep the words "walk", "sitting" and "survey", and only shorten the output.** Cheaper now. The page would say "section" while every script, field and instruction says "sitting", which is the confusion Edwin wants to avoid.
+2. **Keep the words "walk", "sitting" and "survey", and only shorten the output.** Cheaper now. The page would say "section" while every script, field and instruction says "sitting", which is the confusion this rename is meant to avoid.
 3. **Let each procedure carry its own short expected line beside the check's long one.** Shorter procedures without touching test notes. Two texts for one expectation drift apart. A result would also no longer rest on the check's own words, which project-os-cockpit ADR-0041 requires.
 
 ## Decision
@@ -48,7 +48,7 @@ Three questions came up while designing it, and Edwin answered all three the sam
 
 ### D1. The vocabulary is renamed everywhere, in one go
 
-A person testing a release and the code that builds the page use the same words. Edwin, 2026-09-27: rename internal names too, "to avoid confusion later on".
+A person testing a release and the code that builds the page use the same words. Decided 2026-09-27: the internal names change as well, in the same step, so that two sets of names never exist side by side.
 
 | Old word | New word | What it means |
 |---|---|---|
@@ -63,7 +63,7 @@ A person testing a release and the code that builds the page use the same words.
 
 The stored result values stay as they are: `pass`, `partial`, `na`, `excused`, `blocked`, `question`, `fail`.
 
-"Section" already named the three kinds of test (feature, regression, automated) in `TESTING.md` and in project-os-cockpit ADR-0039. Edwin decided on 2026-09-27 that the old meaning is renamed: those three are now **kinds** of test ("test kinds"), in the same rename. After it, "section" means only a group of checks tested with one setup.
+"Section" already named the three kinds of test (feature, regression, automated) in `TESTING.md` and in project-os-cockpit ADR-0039. Decided 2026-09-27: the old meaning is renamed. Those three are now **kinds** of test ("test kinds"), in the same rename. After it, "section" means only a group of checks tested with one setup.
 
 **What is not rewritten.** Closed ADRs, change notes and archived notes are history. They keep the old words. A new note that cites one of them may quote it.
 
@@ -97,7 +97,7 @@ The stored result values stay as they are: `pass`, `partial`, `na`, `excused`, `
 | Cockpit route (project-os-cockpit) | `/api/cockpit/walk` | `/api/cockpit/release-test` |
 | Cockpit tests (project-os-cockpit) | `test_walk_payload.py`, `test_walk_bundle.py`, `test_walk_survey.py`, `walk-page.test.mjs` | `test_release_test_payload.py`, `test_release_test_bundle.py`, `test_what_changed.py`, `release-test-page.test.mjs` |
 
-**No shims.** The old script names are not kept as aliases. A consumer that calls one gets "file not found" and the migration message in the sync log. Edwin asked for one rename, not a period with two names.
+**No shims.** The old script names are not kept as aliases. A consumer that calls one gets "file not found" and the migration message in the sync log. The decision is one rename, not a period with two names.
 
 **Old names in consumer files are migrated, then refused.** A migration script rewrites a consumer's `WALK.md`, `walk/` folder, `sitting:` and `walk_readiness_for:` fields. After that, the validator reports an old name as an error that names the new one. Nothing is silently ignored.
 
@@ -106,7 +106,7 @@ The stored result values stay as they are: `pass`, `partial`, `na`, `excused`, `
 - (a) Keep `mark` as the stored key. Only what a person sees says "result".
 - (b) New entries write `result`. Every reader accepts `mark` forever, so sealed ledgers stay valid. The migration script rewrites unsealed `WORKING-*.json` ledgers once.
 
-Edwin chose (b) on 2026-09-27. New entries write `result`, every reader accepts `mark` forever, and the migration script rewrites unsealed `WORKING-*.json` ledgers once.
+Decided 2026-09-27: (b). New entries write `result`, every reader accepts `mark` forever, and the migration script rewrites unsealed `WORKING-*.json` ledgers once.
 
 ### D2. The short expected result lives in the test note
 
@@ -123,7 +123,7 @@ Reasons:
 
 ### D3. An agent may write what cannot be generated
 
-Some of the new page's text cannot come from the notes mechanically. Edwin, 2026-09-27: "if this cannot be fully automated, I have no problem if we would use an LLM agent / skill to hand edit some of this info when going to a release". An agent may write:
+Some of the new page's text cannot come from the notes mechanically. Decided 2026-09-27: where full automation is not possible, an agent or a skill may edit that text by hand during release preparation. An agent may write:
 
 - the per-section, per-platform "what changed" lines;
 - shortened Expect lines in test notes;
@@ -146,9 +146,9 @@ A new skill, `tools/skills/release-test-prep/`, does these edits during release 
 - Release preparation gains an agent step. The length guard starts as a warning and becomes an error once your-trainer's Android and iOS sections pass it.
 - The printed check numbers restart at 1 in each section. Text the generator writes, such as "Later: check 13 needs Pro", uses those numbers. Procedure prose no longer refers to step numbers, which answers [[ISS-0086-Sheet-Step-Numbers-Do-Not-Match-Procedure-Prose|ISS-0086]].
 
-## Questions Edwin answered on 2026-09-27
+## Questions answered on 2026-09-27
 
-Edwin answered the open questions on the same day, choosing the recommended option each time.
+The open questions were answered on the same day, with the recommended option each time.
 
 1. **The ledger's stored key becomes `result`.** New entries write `result`. Readers accept `mark` forever, so sealed ledgers stay valid. Unsealed `WORKING-*.json` ledgers are migrated once.
 2. **The three kinds of test stop being called sections.** Feature tests, regression tests and automated tests are "test kinds" in `TESTING.md`, in code and in project-os-cockpit, in the same rename. "Section" then has one meaning: a group of checks tested with one setup.
@@ -157,5 +157,5 @@ Edwin answered the open questions on the same day, choosing the recommended opti
 ## Decision record
 
 > [!note] Accept — 2026-09-27 (user:edwin)
-> "1. do as recommended. 2. rename all in one go. (to avoid confusion later on) ... if this cannot be fully automated, I have no problem if we would use an LLM agent / skill to hand edit some of this info when going to a release?"
-> Recorded as Option 1. Point 1 is D2: the short expected text lives in the test notes. Point 2 is D1: internal names are renamed too. The last sentence is D3. Edwin then answered the remaining questions: the ledger key becomes `result`, the three kinds of test are renamed "test kinds", and the pilot sets the section budget.
+> Where does the short expected text live, how far does the rename go, and who writes text that cannot be generated?
+> Decided: option 1. D2: the short expected text lives in the test notes. D1: internal names are renamed too, all at once. D3: an agent or skill may write what cannot be fully automated, when a release is prepared. The remaining questions were then decided: the ledger key becomes `result`, the three kinds of test are renamed "test kinds", and the pilot sets the section budget.

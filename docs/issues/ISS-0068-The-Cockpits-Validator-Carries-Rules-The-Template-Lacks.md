@@ -40,7 +40,7 @@ It is too large for the session that found it. TASK-0136 moved the four checks t
 - [x] Port each rule with its cockpit test turned into a template fixture. Run each over the fleet, and give it a promotion date where there is debt.
 - [x] Then the cockpit takes the template's validator, and the `keep_local:` line goes.
 
-## Plan, 2026-09-18 (Edwin: "Do ISS-0068 now")
+## Plan, 2026-09-18 (decided: done now)
 
 A function-by-function diff of the two copies, run before starting:
 

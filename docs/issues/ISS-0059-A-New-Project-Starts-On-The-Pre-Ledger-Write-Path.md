@@ -10,7 +10,7 @@ owner: user:edwin
 created: 2026-09-06
 updated: 2026-09-18
 component: templates
-source: ["Edwin, 2026-09-06, recording the first acceptance verdict in a project initialised from the template three days earlier: 'why did this happen for a new project, is this an issue with the project-os functionality, what do we need to do to fix this?'"]
+source: ["Chat, 2026-09-06, on the first acceptance verdict in a project initialised from the template three days earlier"]
 related: ["[[project-os-cockpit#ISS-0285]]", "[[project-os-cockpit#ISS-0286]]", "[[project-os-cockpit#ADR-0037]]"]
 tasks: []
 tests: []

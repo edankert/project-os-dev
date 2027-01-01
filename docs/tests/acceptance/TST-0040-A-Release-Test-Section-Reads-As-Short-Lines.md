@@ -32,7 +32,7 @@ after: []
 
 ## Purpose
 
-Confirms that the template produces the page Edwin approved on 2026-09-27, for Your Trainer's Equipment section on Android.
+Confirms that the template produces the page the owner approved on 2026-09-27, for Your Trainer's Equipment section on Android.
 
 ## Setup
 
@@ -74,4 +74,4 @@ Tested by an agent session on your-trainer's Equipment section, REL-0017, genera
 - `release-test.py --check` reports nothing for the section on either platform.
 - The iOS page carries no Android-only expected line.
 
-Edwin reviewed the same section in the cockpit on 2026-09-27 (your-trainer TASK-0975).
+The owner reviewed the same section in the cockpit on 2026-09-27 (your-trainer TASK-0975).

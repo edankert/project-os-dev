@@ -18,7 +18,7 @@ related: ["[[project-os-cockpit#FEAT-0189-The-Cockpit-Shows-When-Each-Project-Wi
 2. [[TASK-0240-The-Project-Line-Shows-The-Estimate-And-The-End-Of-The-Turn-Closes-It|TASK-0240]]: the mod, the reminder hook and their tests.
 3. Sync the template to project-os-dev and project-os-cockpit.
 4. The cockpit builds [[project-os-cockpit#FEAT-0189-The-Cockpit-Shows-When-Each-Project-Will-Need-You-Again]] against the format.
-5. Edwin runs [[TST-0054-An-Agent-Says-When-It-Will-Need-You-Again-And-Keeps-The-Time-Current|TST-0054]] and the cockpit's TST-0125 in one sitting; then the independent review.
+5. The owner runs [[TST-0054-An-Agent-Says-When-It-Will-Need-You-Again-And-Keeps-The-Time-Current|TST-0054]] and the cockpit's TST-0125 in one sitting; then the independent review.
 
 ## Dependencies
 

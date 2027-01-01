@@ -8,7 +8,7 @@ phase: "[[PHASE-0009]]"
 owner: unassigned
 created: 2026-09-26
 updated: 2026-09-26
-source: ["ADR-0048 (proposed), from Edwin's question on 2026-09-26 and the your-trainer time review"]
+source: ["ADR-0048 (proposed), from a question on 2026-09-26 and the your-trainer time review"]
 reported_by: agent
 question: ""
 severity: high
@@ -41,7 +41,7 @@ ADR-0048 was accepted with option 4 on 2026-09-26: tickets freeze at release, a 
 
 ## Widened, 2026-09-26: the cache becomes the note index
 
-Edwin asked whether a database of the links, built before a session starts, would make things faster and reduce reliance on grep. Searching is not the slow part (0.06 to 0.3 s on your-trainer); reading what comes back is. So the parse cache this issue asks for should also be the index the other tools use, rather than a second system:
+One idea raised was a database of the links, built before a session starts, to make things faster and lean less on grep. Searching is not the slow part (0.06 to 0.3 s on your-trainer); reading what comes back is. So the parse cache this issue asks for should also be the index the other tools use, rather than a second system:
 
 - **Per note:** id, path, type, status, phase, parent, released or frozen, superseded by, outgoing links (wikilinks and bare ids), and headings. Backlinks are derived from the outgoing links.
 - **Always current, never committed.** Keyed by path, size and mtime, so a run re-reads only changed notes (`stat` on every note: 8 ms; a full rebuild with libyaml: about 0.3 s). It is built on first use; the SessionStart hook may warm it. A missing or unreadable cache is rebuilt, never trusted.

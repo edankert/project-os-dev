@@ -35,6 +35,6 @@ The length check counts the words a tester sees on the page and reports what is 
 - [x] Document the limits once in TESTING.md (rule 10, "The length check"; SCHEMAS.md lists `length_limits`).
 
 ## Notes
-- The section budget's form waits on Edwin (REQ-0036): the pilot sets it. The default is 300 words plus 40 per printed check, which allows the approved example (about 1,000 words for 28 checks) about 1,420. your-trainer TASK-0975 measures its rewritten Equipment section and the default is set from that.
+- The section budget's form waits on the owner (REQ-0036): the pilot sets it. The default is 300 words plus 40 per printed check, which allows the approved example (about 1,000 words for 28 checks) about 1,420. your-trainer TASK-0975 measures its rewritten Equipment section and the default is set from that.
 - **Printed checks, not test notes.** The Equipment section has 4 test notes and 28 printed checks; the approved example counts 28. The page's table and header now count printed checks too, with the test notes beside them.
 - On a scratch copy of your-trainer before any rewrite: 827 reports over both platforms, and every Android section is over its budget (the Equipment section prints 2,750 words against 1,420). `--check --quiet` prints them as one counted line and still exits 0.

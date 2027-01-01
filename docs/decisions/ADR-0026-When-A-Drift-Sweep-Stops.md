@@ -7,7 +7,7 @@ status: "accepted"
 owner: user:edwin
 created: 2026-09-04
 updated: 2026-09-25
-source: ["Edwin, 2026-09-04, asking whether the clean-context review is worth its cost", "[[ISS-0048-Thirty-Six-Rules-Are-Still-Stated-In-More-Than-One-File]] passes 1 to 12", "arXiv 2603.16244, More Rounds More Noise", "arXiv 2608.18167, Adversarial Review"]
+source: ["Chat, 2026-09-04, on whether the clean-context review is worth its cost", "[[ISS-0048-Thirty-Six-Rules-Are-Still-Stated-In-More-Than-One-File]] passes 1 to 12", "arXiv 2603.16244, More Rounds More Noise", "arXiv 2608.18167, Adversarial Review"]
 decision: "Option 5. A sweep runs one round of three parallel clean-context passes at one commit, unions their findings, requires a reproduction with each, verifies those reproductions, fixes what survives, records the residue and stops. The human sees decisions owed, not findings. Amended at implementation: findings are unioned rather than kept on two-of-three agreement, provisionally, on the reason that discarding a true finding costs more than verifying a false one. Confirmed by the owner 2026-09-04; the overlap it assumes is still unmeasured (acceptance criterion 4)."
 context: "The docs-audit skill says an audit is complete only after two consecutive passes find zero defects. Twelve passes over the project-os template have never produced two clean passes in a row, and the evidence says they cannot: each clean-context pass samples a different part of the corpus rather than converging on it."
 alternatives: ["Keep the quiescence rule and run it less often", "Drop the sweep and rely on the validator", "Require a different model family (settled by ADR-0013)"]
@@ -22,8 +22,8 @@ decided_option: "5"
 
 ## Context
 
-> [!quote] As raised — 2026-09-04 (user:edwin)
-> I am a bit concerned about the running of the independent reviewer, it seems to delay the task completion significantly and I cannot say if this is actually beneficial, since I don't know if the reviewer is actually reviewing the right things and pushes the implementer in the right direction or steers it in the wrong direction. Instead it might be better to limit the number of review cycles significantly and/or have a human acceptance test in the loop somehow/womewhere. Review this and push back if required and suggest solutions.
+> [!note] Raised — 2026-09-04
+> The independent review makes tasks finish much later, and its benefit is unproven: nobody can tell whether it looks at the right things or sends the implementer the wrong way. Proposed instead: far fewer review cycles, a human acceptance test at some point in the process, or both. The proposal was to be examined critically, with objections where needed and with solutions.
 
 Two mechanisms were in scope for that question and only one of them is expensive, so this ADR separates them. The **independent review gate** (`QUALITY.md`) fires on three status transitions and had produced 18 recorded verdicts when this was written: 16 approved, 2 changes-requested. That is not where the time goes, and a changes-requested rate around 10% is real signal rather than a rubber stamp, so this ADR proposes no change to it. The gate then proved the point on this ADR's own implementation: the review of REQ-0027 returned `changes-requested` and caught, among other things, that the first justification for the amendment below was invalid and that `BASE-STATUS` had been described in a commit that did not contain it. The **docs-audit quiescence rule** is the expensive one, and it is what follows.
 
@@ -56,7 +56,7 @@ The caveat belongs here too: that first study used synthetic injected errors on 
 2. **Stop on a budget.** Run a fixed number of passes — one, or two for a corpus that has just changed a lot — fix what is confirmed, record the rest on the issue, and stop. The audit ends in bounded time and the residue is written down instead of chased.
 3. **Run passes in parallel, not in sequence.** Three independent sweeps at one commit, their findings combined (union, or kept on two-of-three agreement — settled in the Decision). One wall-clock interval instead of three, and it is the configuration the research scored highest. Costs three times the tokens of a single pass.
 4. **Make each finding carry a reproduction, and verify before fixing.** No finding is actionable without a command that demonstrates it, and a separate step runs those commands. Attacks false-positive pressure directly. This was done by hand for passes 11 and 12 and 17 of 17 findings held.
-5. **Adopt 2, 3 and 4 together, and move the human checkpoint onto decisions.** The sweep becomes: three parallel passes at one commit, their findings combined, each carrying a reproduction that is verified, fixed in one bounded round, residue recorded. How they are combined is the one part of this option that changed at implementation; see the Decision. Edwin sees the decisions owed — not the findings — and nothing waits on him that he would approve every time.
+5. **Adopt 2, 3 and 4 together, and move the human checkpoint onto decisions.** The sweep becomes: three parallel passes at one commit, their findings combined, each carrying a reproduction that is verified, fixed in one bounded round, residue recorded. How they are combined is the one part of this option that changed at implementation; see the Decision. The owner sees the decisions owed — not the findings — and nothing waits on him that he would approve every time.
 
 ## Decision
 
@@ -70,7 +70,7 @@ What the data does support is narrower and still useful: **one pass misses real 
 
 Union is therefore adopted **as a provisional default on a reason, not a measurement**: discarding a true finding costs more than verifying a false one, and verification is cheap. Majority voting works in the study that recommended it because every reviewer there read one artifact with known injected errors; whether it works here is criterion 4 below.
 
-Options 2, 3 and 4 are independent of each other and each is an improvement alone; 5 is the package, and the human checkpoint is the part that answers what Edwin actually asked. Adopting 5 also implies a sixth thing this ADR does not decide: every finding class that keeps recurring should become a mechanical check, at which point the sweep only has to hunt new classes. `test-pause-rule.sh` is the existing proof that the pattern works — it asserts one rule is stated once and linked from ten named sites, runs in milliseconds, and caught a real regression during this work. That is the subject of the first acceptance criterion below and reopens the RULE-ONCE question [[ADR-0024-A-Normative-Rule-Is-Stated-Once|ADR-0024]] declined at a count of 36.
+Options 2, 3 and 4 are independent of each other and each is an improvement alone; 5 is the package, and the human checkpoint is the part that answers the concern raised above. Adopting 5 also implies a sixth thing this ADR does not decide: every finding class that keeps recurring should become a mechanical check, at which point the sweep only has to hunt new classes. `test-pause-rule.sh` is the existing proof that the pattern works — it asserts one rule is stated once and linked from ten named sites, runs in milliseconds, and caught a real regression during this work. That is the subject of the first acceptance criterion below and reopens the RULE-ONCE question [[ADR-0024-A-Normative-Rule-Is-Stated-Once|ADR-0024]] declined at a count of 36.
 
 ## Alternatives
 
@@ -90,7 +90,7 @@ Options 2, 3 and 4 are independent of each other and each is an improvement alon
 
 - [x] **The budget number: one round of three parallel passes** — evidence: the research this ADR cites scored single-pass above every multi-turn variant and a three-way ensemble above single-pass, and twelve sequential rounds here never terminated. Landed in `docs-audit/SKILL.md` (template `17edc84`). What one round misses is caught by the cadence, not by re-running.
 - [x] **REQ-0027 criteria 1 and 3 reworded** off the clean-pair test, which no longer exists — see that note. They now tick on a bounded round with its residue recorded.
-- [x] **The amendment is confirmed by the owner** — user:edwin, 2026-09-04, "I am happy with that change". Union stands. The overlap rate it assumes is still unmeasured, and the first real ensemble run should record how many findings each pass reported and how many two or more reported: high overlap would make two-of-three affordable again. That is a cheap improvement, not an open question blocking anything.
+- [x] **The amendment is confirmed by the owner** — user:edwin, 2026-09-04. Union stands. The overlap rate it assumes is still unmeasured, and the first real ensemble run should record how many findings each pass reported and how many two or more reported: high overlap would make two-of-three affordable again. That is a cheap improvement, not an open question blocking anything.
 - [x] **The recurring finding classes: listed and decided below.** Four of five become mechanical checks; the first is built, the rest are [[ISS-0052-Three-More-Drift-Classes-Should-Be-Checks|ISS-0052]]. This is the RULE-ONCE reconsideration ADR-0024 asked for, and the count that decided it is not 36 but "~25 per pass, indefinitely".
 
 ### The recurring classes
@@ -108,13 +108,13 @@ Taken from passes 11 and 12, the two that read the widest domain. A class is wor
 ## Decision record
 
 > [!note] Accept — 2026-09-04 (user:edwin)
-> accept option 5 and implement it
+> Decided: option 5, to be implemented.
 
 > [!note] Amend — 2026-09-04 (model:claude-opus-5[1m], at implementation)
 > Option 5's "two of three agreement" is replaced by "union, then verify each reproduction". Recorded here rather than implemented silently, because it changes what was accepted.
 
 > [!note] Confirm — 2026-09-04 (user:edwin)
-> I am happy with that change.
+> Decided: the amendment stands.
 >
 > Confirming the amendment below: findings are unioned, not kept on two-of-three agreement.
 
@@ -135,4 +135,4 @@ ISS-0052's checks were built (TASK-0164 to TASK-0166). This section records what
 
 For indexes and fields, the checks find everything the passes found and more, in milliseconds on every commit; those two classes no longer need a sweep. For citations they find a small part: most of the 22 were a quote that does not say what the citing file claims, or a bare `ADR-####` that means a different decision, which only reading can judge. Together with the README trigger-list copies (the fifth class, decided "no") and rules restated in two files (ISS-0048's class, RULE-ONCE declined), the sweep's remaining work is reading for meaning.
 
-**Recommendation.** The drift dimension keeps its cadence slot (release-prep and grooming, ADR-0026), with a narrower brief: skip what INDEX-COVERAGE, FIELD-UNDOCUMENTED, CITATION and BASE-STATUS report, and read for citations that misquote, restated rules and README copies. That cuts a pass's reading without dropping the classes only a reader finds. Changing the docs-audit skill's brief is Edwin's call and is not done here.
+**Recommendation.** The drift dimension keeps its cadence slot (release-prep and grooming, ADR-0026), with a narrower brief: skip what INDEX-COVERAGE, FIELD-UNDOCUMENTED, CITATION and BASE-STATUS report, and read for citations that misquote, restated rules and README copies. That cuts a pass's reading without dropping the classes only a reader finds. Changing the docs-audit skill's brief is the owner's call and is not done here.

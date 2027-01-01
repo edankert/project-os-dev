@@ -7,8 +7,8 @@ status: accepted
 owner: user:edwin
 created: 2026-09-26
 updated: 2026-09-26
-source: ["Edwin, 2026-09-26: 'Would it for instance make sense if we always assume later decisions and tickets overrule previous tickets and decisions or should we update the scan/validate/check scripts to only work with later (not completed or not released) tickets?'", "your-trainer session your-trainer-b8, time review, 2026-09-26 (ISS-0087 to ISS-0092)"]
-decision: "Option 4, accepted by Edwin 2026-09-26: a ticket is frozen once its release is out; supersession is written once in the new note and a tool writes the back-pointer into the old one; an edit to a frozen ticket is a warning, not an error, so unforeseen corrections stay possible. Every relationship is written once, on the child, and the reverse lists are derived; a content rule judges only notes open when it arrived; the tools parse each note once and cache it."
+source: ["Chat, 2026-09-26, on whether later notes overrule earlier ones and which notes the scripts should check", "your-trainer session your-trainer-b8, time review, 2026-09-26 (ISS-0087 to ISS-0092)"]
+decision: "Option 4, accepted by the owner 2026-09-26: a ticket is frozen once its release is out; supersession is written once in the new note and a tool writes the back-pointer into the old one; an edit to a frozen ticket is a warning, not an error, so unforeseen corrections stay possible. Every relationship is written once, on the child, and the reverse lists are derived; a content rule judges only notes open when it arrived; the tools parse each note once and cache it."
 context: "Agents spend most of a session's time keeping older notes consistent and waiting on checks that re-read every note, not on the change itself."
 alternatives: ["Keep reconciling old tickets", "Later notes overrule earlier ones with no pointer", "Run the tools only on live notes"]
 consequences: ["Authors write each fact once and never edit a released ticket", "Hand-written reverse lists become generated", "Pre-commit and Stop hooks fall to seconds once parsing is shared and cached (estimated)", "Tools gain an optional libyaml dependency with the current parser as fallback"]
@@ -23,7 +23,7 @@ related: ["[[PHASE-0009-A-Change-Costs-Only-Its-Own-Work]]", "[[ISS-0087-A-Parke
 
 ## Context
 
-A your-trainer session on 2026-09-26 answered a user's question with a two-call-site code change and one test, and spent almost all of its time on documentation upkeep (ISS-0087 to ISS-0092). Edwin asked whether later notes should simply overrule earlier ones, or whether the checking scripts should only look at work that is not yet finished or released, and why the scripts take so long.
+A your-trainer session on 2026-09-26 answered a user's question with a two-call-site code change and one test, and spent almost all of its time on documentation upkeep (ISS-0087 to ISS-0092). That raised three questions: should later notes simply overrule earlier ones, should the checking scripts look only at work that is not yet finished or released, and why do the scripts take so long?
 
 Measured on 2026-09-26:
 
@@ -39,17 +39,17 @@ Measured on 2026-09-26:
 4. **Separate records by kind, write each fact once, and derive the rest.**
    - **A ticket (task, issue, change note, acceptance run) is a record of an event.** Once the release that shipped it is out, it is frozen: never edited to match later work, apart from a supersession pointer that tooling writes. Until then it may still change, which the your-trainer session needed.
    - **A standing record (ADR, requirement, feature, active acceptance check, phase) describes how things are.** It is changed by amendment or supersession, never left to be overruled silently.
-   - **Supersession is written once, in the new note** (`supersedes: [[ADR-0045]]`), which is what Edwin proposed. The back-pointer on the old note is derived, not authored: `sync-snapshot.py` stamps `superseded_by:` and the status, `snapshot-query.py` shows it, and the validator warns when a live note cites something superseded. Nobody opens the old note to keep it current, and an agent that reaches it by a link is still told.
+   - **Supersession is written once, in the new note** (`supersedes: [[ADR-0045]]`), as proposed on 2026-09-26. The back-pointer on the old note is derived, not authored: `sync-snapshot.py` stamps `superseded_by:` and the status, `snapshot-query.py` shows it, and the validator warns when a live note cites something superseded. Nobody opens the old note to keep it current, and an agent that reaches it by a link is still told.
    - **Every relationship is written once, on the child** (`parent:`, `phase:`, `implements:`, `supersedes:`). The parent's `tasks:`, the phase's lists and the snapshot's membership are generated, as statuses already are (ADR-0009).
    - **A content rule judges only notes still open when the rule arrived.** Structural checks (links resolve, ids unique, frontmatter parses, counters) still cover every note.
    - **The tools parse each note once, with libyaml where present, and cache by path, size and mtime across runs and across scripts.** A second run re-reads only what changed.
 
 ## Decision
 
-**Option 4, accepted by Edwin on 2026-09-26.**
+**Option 4, accepted by the owner on 2026-09-26.**
 
-> [!quote] Decided — 2026-09-26 (user:edwin)
-> 1. when its released, okay write it in the old note, I don't know what this would mean error or warning, I think warning we need to allow editing frozen tickets for unforeseen circumstances?
+> [!note] Decided — 2026-09-26 (user:edwin)
+> A ticket freezes at its release. The back-pointer goes into the old note. An edit to a frozen ticket gives a warning rather than an error, because an unforeseen case may need one.
 
 - **Freeze boundary:** a ticket is frozen once the release that shipped it is out.
 - **Back-pointer:** a tool (`sync-snapshot.py`) writes it into the old note; nobody writes it by hand.
@@ -71,10 +71,10 @@ Measured on 2026-09-26:
 
 ## Acceptance
 
-- [x] Edwin decides the option, and for option 4 the three threads below — option 4, 2026-09-26
-- [x] The freeze boundary — when its release is out (Edwin, 2026-09-26)
-- [x] The back-pointer — written into the old note by the tool (Edwin, 2026-09-26)
-- [x] Enforcement — a warning, so unforeseen corrections stay possible (Edwin, 2026-09-26; the draft had proposed an error)
+- [x] The owner decides the option, and for option 4 the three threads below — option 4, 2026-09-26
+- [x] The freeze boundary — when its release is out (the owner, 2026-09-26)
+- [x] The back-pointer — written into the old note by the tool (the owner, 2026-09-26)
+- [x] Enforcement — a warning, so unforeseen corrections stay possible (the owner, 2026-09-26; the draft had proposed an error)
 
 ## Implementation, filed 2026-09-26
 

@@ -20,7 +20,7 @@ tests: []
 
 # After a rule's date, a finding the repo already had warns and a new finding is an error
 
-TASK-0231 went too far. It made every finding of a rule past its date a warning outside the release check, new ones included. Edwin, 2026-12-19, after seeing that: "I was only considering the old findings, new findings need to be addressed." His earlier sentence still holds for the old ones: "these only needs to be considered when doing a release, they cannot stop a commit or push and should not result in errors."
+TASK-0231 went too far. It made every finding of a rule past its date a warning outside the release check, new ones included. Clarified 2026-12-19, after that was built: the exception was meant for old findings only, and a new finding must be fixed. The earlier requirement still holds for the old ones: they count only at a release, and before that they block no commit and no push and give no error.
 
 So a rule in the validator's `PROMOTIONS` table behaves like this once its date has passed:
 
@@ -34,7 +34,7 @@ Before its date a rule warns everywhere, as now. An expired waiver stays as TASK
 
 ## How the validator tells old from new
 
-This is my proposal; Edwin has not seen the mechanism, only the behaviour above.
+This is my proposal; the owner has not seen the mechanism, only the behaviour above.
 
 - `tools/GRANDFATHERED.yaml` gets a second section, `old:`, with one list of item ids per rule: the findings the repo had when that rule's date passed.
 - `python3 tools/scripts/grandfather.py --old` writes it. For each rule past its date that has no list yet, it records every finding the validator reports for that rule now, even when there are none (an empty list).

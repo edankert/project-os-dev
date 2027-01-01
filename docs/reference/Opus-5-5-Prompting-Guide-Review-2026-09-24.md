@@ -22,7 +22,7 @@ related:
 
 ## Purpose
 
-Edwin asked on 2026-09-24 how project-os should change the way it gives an agent context, from `CLAUDE.md` and `AGENTS.md` down to the notes and hooks, after the Opus 5.5 prompting guide was published. This note records the answer. It follows the 2026-09-03 review of the Claude 5 guides ([[Prompting-Guide-Review-2026-09-03]]), and its changes are PHASE-0003 work: [[FEAT-0039-Opus-5-5-Prompting-Guide-Conformance]] and [[TASK-0080]].
+This note says how project-os should change the way it gives an agent context, from `CLAUDE.md` and `AGENTS.md` down to the notes and hooks, now that the Opus 5.5 prompting guide is published. The question was raised on 2026-09-24. It follows the 2026-09-03 review of the Claude 5 guides ([[Prompting-Guide-Review-2026-09-03]]), and its changes are PHASE-0003 work: [[FEAT-0039-Opus-5-5-Prompting-Guide-Conformance]] and [[TASK-0080]].
 
 The short answer is that most of what the guide asks for is already in place. Six changes are worth making. Two correct stale settings, and four copy a specific wording or harness pattern from the guide.
 
@@ -50,8 +50,8 @@ Much of the guide is for teams calling the API directly: thinking-disabled promp
 ## Not taken
 
 - **Listing recently modified notes at session start.** PHASE-0008 found that sorting by modification date recalls about as well as the BM25 ranker, and both recall about a quarter of what a session goes on to read. That is not worth a fixed cost on every session start.
-- **The guide's full "keep working" paragraph.** The guide says to leave it out where a person is present to answer, and Edwin's sessions are interactive. TASK-0158 takes only the four named stops.
-- **Editing the user-level `~/.claude/CLAUDE.md`.** It also tells the agent to read the snapshot at session start. It is Edwin's own file and covers every repo, so the change is proposed to him rather than made.
+- **The guide's full "keep working" paragraph.** The guide says to leave it out where a person is present to answer, and the owner's sessions are interactive. TASK-0158 takes only the four named stops.
+- **Editing the user-level `~/.claude/CLAUDE.md`.** It also tells the agent to read the snapshot at session start. It is the owner's own file and covers every repo, so the change is proposed to him rather than made.
 
 ## Maintenance
 

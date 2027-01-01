@@ -7,7 +7,7 @@ phase: "[[PHASE-0007]]"
 owner: user:edwin
 created: 2026-09-18
 updated: 2026-09-19
-source: ["Edwin, 2026-09-18: 'Can you enumerate the changes needed for the template files in the different projects and suggest how to resolve?', then 'Implement as suggested.'", "[[TASK-0131-Roll-Out-And-Measure-Five-Reviews]] hand-merge list"]
+source: ["Chat, 2026-09-18, on the template changes each project still needs, and the go-ahead for the proposal", "[[TASK-0131-Roll-Out-And-Measure-Five-Reviews]] hand-merge list"]
 goal: "The template sync fast-forwards every file that has no local edits. Files that belong to a project stop being reported. Work that was built in a project first reaches the template. So a sync reports only files that really need a person."
 requirements: []
 tasks: [TASK-0134, TASK-0135, TASK-0136, TASK-0137, TASK-0142, TASK-0223]

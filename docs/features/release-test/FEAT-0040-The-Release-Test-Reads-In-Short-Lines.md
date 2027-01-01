@@ -8,7 +8,7 @@ phase: "[[PHASE-0010-The-Release-Test-Reads-In-Short-Lines]]"
 owner: user:edwin
 created: 2026-09-27
 updated: 2026-09-27
-source: ["Edwin, 2026-09-27: 'We have a problem with the amount of text the walk procedure has. It is just a wall of text, there are no clear paragraphs or headings and all together it is just way too much. [...] Review and suggest how to make this more human friendly. More concise and better formatting to start with!!'", "Edwin, 2026-09-27: 'At first I want to see concise information about what has changed for the section we plan to test (including the before/after screen-shots), then I want to see the setup for the section (but this can be hidden away behind a open/close option) and then I would like to see the actual checks as concise and complete as possible.'", "Edwin, 2026-09-27: 'on the checks, I need to be able to record not just pass and fail, so please add back the other options as well'", "Edwin, 2026-09-27: 'I have said this before I don't like calling this a walk, can we think about what this is and how we present this / how to open this in the cockpit?'", "Edwin, 2026-09-27: '1. do as recommended. 2. rename all in one go. (to avoid confusion later on) ... if this cannot be fully automated, I have no problem if we would use an LLM agent / skill to hand edit some of this info when going to a release?' (1: the short expected text lives in the test notes; 2: internal names are renamed too)", "[[ADR-0050-The-Walk-Becomes-The-Release-Test-And-Its-Expected-Results-Live-In-The-Checks]]"]
+source: ["Chat, 2026-09-27, on the length and layout of the walk procedure", "Chat, 2026-09-27, on the order of a section: what changed, setup, checks", "Chat, 2026-09-27, on recording more results than pass and fail", "Chat, 2026-09-27, on another name than walk and how the cockpit opens it", "Chat, 2026-09-27, on the open questions; decided: the short expected text lives in the test notes, internal names are renamed too and in one go, and an agent or skill may edit by hand at a release what cannot be automated", "[[ADR-0050-The-Walk-Becomes-The-Release-Test-And-Its-Expected-Results-Live-In-The-Checks]]"]
 goal: "The template's generator, notes and skills produce, for each section and platform, a page a tester can read at the bench: what changed, setup folded away, and each check as a number, one action line, one expected line and its tag."
 requirements: ["[[REQ-0033-A-Section-Prints-Each-Check-As-One-Action-And-One-Expected-Line]]", "[[REQ-0034-A-Check-Writes-Its-Expected-Result-Once-Per-Platform]]", "[[REQ-0035-Each-Section-Says-What-Changed-On-This-Platform]]", "[[REQ-0036-A-Line-Or-Section-Over-Its-Word-Limit-Is-Reported]]", "[[REQ-0037-The-Walk-Is-Called-The-Release-Test-Everywhere]]"]
 tasks: ["[[TASK-0187]]", "[[TASK-0188]]", "[[TASK-0189]]", "[[TASK-0190]]", "[[TASK-0191]]", "[[TASK-0192]]", "[[TASK-0193]]", "[[TASK-0194]]", "[[TASK-0195]]", "[[TASK-0196]]"]
@@ -31,7 +31,7 @@ The decisions are in [[ADR-0050-The-Walk-Becomes-The-Release-Test-And-Its-Expect
 
 ## The shared finish line
 
-Edwin set one goal for this feature, project-os-dev FEAT-0040, project-os-cockpit FEAT-0155 and your-trainer FEAT-0129 on 2026-09-27: **Edwin can test v2.2.0 on Android and iOS from the cockpit's Tests pane, every section opens in the approved layout, and one `release-test-prep` request prepared all of them.** your-trainer FEAT-0129, "The shared finish line for all three features", states the seven conditions and the nine stages. The three features finish together.
+One goal was set on 2026-09-27 for this feature, project-os-dev FEAT-0040, and for project-os-cockpit FEAT-0155 and your-trainer FEAT-0129: **the owner can test v2.2.0 on Android and iOS from the cockpit's Tests pane, every section opens in the approved layout, and one `release-test-prep` request prepared all of them.** your-trainer FEAT-0129, "The shared finish line for all three features", states the seven conditions and the nine stages. The three features finish together.
 
 ## Scope
 
@@ -50,7 +50,7 @@ Out of scope:
 - Rewriting closed ADRs, change notes and archived notes.
 - Recording results other than pass and fail. The template's ledger already stores all seven (pass, fail, partial, question, blocked, N/A, excused); offering them on the page is the cockpit's work.
 
-Open for Edwin, from ADR-0050: whether the ledger's stored key `mark` becomes `result`, and what to do about "section" already naming the three kinds of test (feature, regression, automated). REQ-0036 adds a third: the form of a section's word budget.
+Open for the owner, from ADR-0050: whether the ledger's stored key `mark` becomes `result`, and what to do about "section" already naming the three kinds of test (feature, regression, automated). REQ-0036 adds a third: the form of a section's word budget.
 
 ## Acceptance
 

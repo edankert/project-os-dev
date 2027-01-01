@@ -21,7 +21,7 @@ tests: ["[[TST-0008]]"]
 
 ## Goal
 
-A test note with a `command:` stops carrying a verdict. The runner runs it and reports; CI gates on the exit code; the validator treats the test as settled by CI. Every file that said otherwise (the runner, the test template, SCHEMAS.md, the test-authoring and release-verification skills, and this repo's seven automated tests) follows STATUSES.md and TESTING.md, which already said this. Decided by Edwin on 2026-09-03 ([[ADR-0025-An-Executable-Test-Records-No-Verdict|ADR-0025]]).
+A test note with a `command:` stops carrying a verdict. The runner runs it and reports; CI gates on the exit code; the validator treats the test as settled by CI. Every file that said otherwise (the runner, the test template, SCHEMAS.md, the test-authoring and release-verification skills, and this repo's seven automated tests) follows STATUSES.md and TESTING.md, which already said this. Decided by the owner on 2026-09-03 ([[ADR-0025-An-Executable-Test-Records-No-Verdict|ADR-0025]]).
 
 ## Scope
 

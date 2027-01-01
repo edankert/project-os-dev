@@ -83,6 +83,6 @@ Five of the nine non-blocking findings are fixed too. Two are filed at `triage`:
 
 ## Follow-ups
 
-- [ ] your-trainer PHASE-024: the surface mapping Edwin approves (TASK-0900), the `area:` rewrite, where captures live, and the v2.2.0 procedures.
+- [ ] your-trainer PHASE-024: the surface mapping the owner approves (TASK-0900), the `area:` rewrite, where captures live, and the v2.2.0 procedures.
 - [ ] project-os-cockpit PHASE-044: the survey as screen cards, each sitting as its procedure, and a tick per step. Its TASK-0622 records what this sync already landed there.
 - [ ] The sync manifest globs `tools/scripts/`, so it had been copying `__pycache__/*.pyc` between repos. One tracked `.pyc` was removed from your-trainer and the copies deleted; teaching the manifest to skip them is unowned. File an `ISS-*` if it comes back.

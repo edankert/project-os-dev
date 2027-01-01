@@ -45,7 +45,7 @@ tests: []
 
 ## Why zero new status values matters
 
-Edwin's standing constraint (2026-07-26): *"I prefer not to introduce new states."* ADR-0008 is the reason — it collapsed the fleet vocabulary from 64 values to 53 after measuring that several had never been written once.
+Standing constraint since 2026-07-26: avoid adding new states where possible. ADR-0008 is the reason — it collapsed the fleet vocabulary from 64 values to 53 after measuring that several had never been written once.
 
 A design's lifecycle is expressible entirely in values already in use:
 

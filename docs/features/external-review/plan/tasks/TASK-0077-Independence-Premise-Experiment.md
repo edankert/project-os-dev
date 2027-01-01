@@ -23,7 +23,7 @@ tests: []
 
 `QUALITY.md` requires "a different model family or a human", and `independent-review/SKILL.md` justifies it: *"A second session of the same model is NOT independent — it reproduces the same blind spots."*
 
-**That premise has never been tested in this fleet.** It has been asserted, disclosed as unmet in every review note, and used to justify a standing debt. Edwin's hypothesis (2026-07-27): a clean-context Opus might match or beat Fable, because the mechanism doing the work may be *fresh context* rather than *different weights* — the skill already withholds the author's reasoning trace (rule 3), so a fresh reviewer of any family starts from notes and diff alone.
+**That premise has never been tested in this fleet.** It has been asserted, disclosed as unmet in every review note, and used to justify a standing debt. The owner's hypothesis (2026-07-27): a clean-context Opus might match or beat Fable, because the mechanism doing the work may be *fresh context* rather than *different weights* — the skill already withholds the author's reasoning trace (rule 3), so a fresh reviewer of any family starts from notes and diff alone.
 
 Both readings are plausible and they predict different things:
 
@@ -107,7 +107,7 @@ Worth recording because `project-os-bench` reuses this adapter, where a hung can
 - A third, found later: the runner's own timeout must exceed the CLI's internal one. A 360s outer limit against `agy`'s 5m default killed a run that was working. `agy` is also extremely slow — 849 seconds for a single file read — so reviews need hours, not minutes.
 - The runner never closed stdin. `codex exec` appends piped stdin to the prompt, so an inherited pipe that never reaches EOF blocks it **before any network call**. `stdin=subprocess.DEVNULL`, applied to every runner.
 
-Both presented as ~60ms of CPU over many minutes with no output and no exit — indistinguishable from a slow review unless you check CPU time. Found only because Edwin asked twice whether anything was actually happening.
+Both presented as ~60ms of CPU over many minutes with no output and no exit — indistinguishable from a slow review unless you check CPU time. Found only after two questions, on separate occasions, about whether the run was making progress.
 
 ## Honest limits, recorded before seeing results
 

@@ -8,7 +8,7 @@ phase: "[[PHASE-0007]]"
 owner: user:edwin
 created: 2026-09-20
 updated: 2026-09-20
-source: ["[[ISS-0074-The-Feature-Template-Lacks-The-Acceptance-And-Design-Fields-The-Cockpit-Uses]]", "Edwin, 2026-09-20: 'Fix ISS-0074 and ISS-0075 fully!'"]
+source: ["[[ISS-0074-The-Feature-Template-Lacks-The-Acceptance-And-Design-Fields-The-Cockpit-Uses]]", "Chat, 2026-09-20, on fixing ISS-0074 and ISS-0075 completely"]
 parent: "[[ISS-0074-The-Feature-Template-Lacks-The-Acceptance-And-Design-Fields-The-Cockpit-Uses]]"
 effort: "Small"
 due: ""

@@ -21,7 +21,7 @@ tests: []
 # Roll out and measure five reviews
 
 ## Definition of Done
-- [ ] ADR-0047 is accepted, or Edwin has said to roll this out without it.
+- [ ] ADR-0047 is accepted, or the owner approves rolling this out without it.
 - [ ] The template changes are synced to `your-trainer` and `project-os-cockpit`, together with the cockpit's `QUALITY.md`, which is two months behind. The cockpit's `.claude/agents/independent-reviewer.md` is re-copied by hand and the hook is installed in both repos.
 - [x] ~~**Sonnet trial.**~~ Dropped on 2026-09-19; see "The Sonnet trial is dropped" below.
 - [x] ~~**Five measured reviews.**~~ Cancelled on 2026-09-20; see "Cancelled" below.
@@ -42,7 +42,7 @@ tests: []
 
 ## Fleet rollout, 2026-09-18
 
-Edwin, 2026-09-18: "Is this up-streamed and down-streamed to all projects?", then "go ahead". **Every fleet repo now carries the rules**: the packet script, the budget hook registered in `.claude/settings.json`, the review skill, and the validator checks. Each was checked after its commit: validator green, generated adapters current, and uncommitted work unchanged. Nothing is pushed.
+Decided 2026-09-18: the change goes upstream and to all projects. **Every fleet repo now carries the rules**: the packet script, the budget hook registered in `.claude/settings.json`, the review skill, and the validator checks. Each was checked after its commit: validator green, generated adapters current, and uncommitted work unchanged. Nothing is pushed.
 
 | Repo | How | Commits |
 |---|---|---|
@@ -71,15 +71,15 @@ Edwin, 2026-09-18: "Is this up-streamed and down-streamed to all projects?", the
 
 ## The Sonnet trial is dropped, 2026-09-19
 
-The trial planned three small reviews on Sonnet, each compared with one Opus review of the same packet. TASK-0130 showed after this was written that it could not give an answer. A single run of the same reviewer found ISS-0463 only half the time, so single runs vary more than two setups differ. Three comparisons cannot tell a weaker model from that noise. The decision that stands is Edwin's of 2026-09-18: two reviewers per packet, on the model the agent file names (`claude-opus-5`, `effort: medium`). Edwin asked on 2026-09-19 that nothing already decided be done again, and this was the one step that would have re-opened the choice of reviewer.
+The trial planned three small reviews on Sonnet, each compared with one Opus review of the same packet. TASK-0130 showed after this was written that it could not give an answer. A single run of the same reviewer found ISS-0463 only half the time, so single runs vary more than two setups differ. Three comparisons cannot tell a weaker model from that noise. The decision that stands is that of 2026-09-18: two reviewers per packet, on the model the agent file names (`claude-opus-5`, `effort: medium`). Since 2026-09-19 nothing already decided is done again, and this was the one step that would have re-opened the choice of reviewer.
 
 **Still to do, and nothing to run for it.** The five measurements come from your-trainer's next five feature reviews as they happen in normal work. None has happened since 2026-09-18.
 
 ## Cancelled, 2026-09-20
 
-**The five measured reviews will not be run.** Two reviewers on one packet is the settled way a review runs, and it was chosen on measured evidence, not on a guess. Edwin, 2026-09-20: "we agreed we would have the 2 parallel verification/validation agents instead ... this was reviewed previously and was deemed to be the most suitable solution, no need to re-test."
+**The five measured reviews will not be run.** Two reviewers on one packet is the settled way a review runs, and it was chosen on measured evidence, not on a guess. Decided 2026-09-20: the two parallel reviewers replace the measurement. They were compared earlier and came out best, so no new test is needed.
 
-The evidence is in [[TASK-0130-Re-Run-The-FEAT-0107-Review-The-New-Way|TASK-0130]], which ran option 1 (one reviewer spending leftover budget attacking its own *holds* verdicts) against option 2 (two reviewers in parallel, findings combined), four clean runs at `your-trainer` `a5425c6e^`. The pair found both blocking defects; neither option-1 run did. The rule that came out of it is stated in `QUALITY.md`: "Each review is two reviewers run at once on the same packet, their reports combined by the author (Edwin, 2026-09-18, after a measured comparison in project-os-dev TASK-0130)."
+The evidence is in [[TASK-0130-Re-Run-The-FEAT-0107-Review-The-New-Way|TASK-0130]], which ran option 1 (one reviewer spending leftover budget attacking its own *holds* verdicts) against option 2 (two reviewers in parallel, findings combined), four clean runs at `your-trainer` `a5425c6e^`. The pair found both blocking defects; neither option-1 run did. The rule that came out of it is stated in `QUALITY.md`: "Each review is two reviewers run at once on the same packet, their reports combined by the author (the owner, 2026-09-18, after a measured comparison in project-os-dev TASK-0130)."
 
 **FEAT-0034's cost targets are already met by that same measurement.** The pair on FEAT-0107's known review took 64 tool calls, 10.1M context tokens and 6.2 minutes wall-clock, against targets of 40 calls per reviewer, 12M tokens per pair and 12 minutes. The baseline was one reviewer at about 95 calls, about 20 minutes and 16-32M tokens. Five more reviews would repeat a measurement that has already answered the question.
 

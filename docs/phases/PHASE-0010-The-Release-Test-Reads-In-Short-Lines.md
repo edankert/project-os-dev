@@ -21,7 +21,7 @@ tags: [phase, acceptance, release-test]
 
 ## Goal
 
-The page Edwin reads while testing a release by hand becomes short enough to use at the bench. Your Trainer's v2.2.0 Android sheet has 86 owed checks spread over 353 steps and 37,254 words. The approved example shows one section, the Equipment Hub, as 28 checks in about 1,000 words.
+The page the owner reads while testing a release by hand becomes short enough to use at the bench. Your Trainer's v2.2.0 Android sheet has 86 owed checks spread over 353 steps and 37,254 words. The approved example shows one section, the Equipment Hub, as 28 checks in about 1,000 words.
 
 Each section shows three things, in this order:
 
@@ -62,4 +62,4 @@ The decisions behind this phase are in [[ADR-0050-The-Walk-Becomes-The-Release-T
 
 ## Closed 2026-09-27
 
-Every exit criterion is met, and FEAT-0040 passed its independent review in two rounds. Edwin asked to close the work after using the release test in the cockpit: *"It looks great, I think we can now fully close out the cockpit phase-0010 and the release test functionality."*
+Every exit criterion is met, and FEAT-0040 passed its independent review in two rounds. Decided after the release test had been used in the cockpit: this phase and the release test work are closed, on the cockpit side too.

@@ -132,7 +132,7 @@ The amendment is not retrofitted. The sentence it leans on — "Re-set them from
 
 The exception is DECISIONS.md. The second amendment does not use the pre-committed method; it sets each budget to "the next round number above the measured count", which passes every file by construction. For STATUSES.md (60.0%), TESTING.md (59.8%) and QUALITY.md (62.3%) this makes no difference, because they met the ratio and missed only the rounding. DECISIONS.md landed at 69.1%. Applying the pre-committed ratio would have given about 828 words and left it failing; the round-up rule gives 1,000 and passes it, an 18% raise. The stated reason — two fenced examples and the three-section rule-ADR block are the convention itself — is checkable and I believe it, but the switch of method is not disclosed. Say that the shape rule, not the ratio, is what settled DECISIONS.md.
 
-One knock-on: FEAT-0026's Out of scope still says "The word budgets for the other five files ... The others are shaped, not counted", and the plan's open question still asks whether the owner wants numbers. REQ-0026 now carries four counted budgets as ticked criteria. Reconcile the three documents.
+One knock-on: FEAT-0026's Out of scope still says "The word budgets for the other five files ... The others are shaped, not counted", and the plan's open question still asks whether numbers are wanted. REQ-0026 now carries four counted budgets as ticked criteria. Reconcile the three documents.
 
 ### Close-out and consistency defects
 

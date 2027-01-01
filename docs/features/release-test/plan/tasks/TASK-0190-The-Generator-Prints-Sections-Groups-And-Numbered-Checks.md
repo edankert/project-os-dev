@@ -42,7 +42,7 @@ This is the new output. For each platform the generator lists the sections with 
 
 ## Notes
 - The cockpit draws the page from the JSON: project-os-cockpit FEAT-0155, the release test page in the Tests pane. The payload shape is written in TESTING.md rule 10 for TASK-0640 to read; the cockpit has not built against it yet.
-- The approved example is the Equipment Hub section, Android, v2.2.0. It was a static HTML page Edwin approved on 2026-09-27.
+- The approved example is the Equipment Hub section, Android, v2.2.0. It was a static HTML page the owner approved on 2026-09-27.
 - **Your Trainer's Equipment section on Android**, from a scratch copy with its current procedure (not yet rewritten; that is your-trainer TASK-0975): 3,052 words and 6 headings, against about 4,300 words and 28 headings on today's page and about 1,000 words on the approved example. What is still longer than the example: the action lines still start with a bold screen name and run to 40 words; the expected lines are the checks' full Expect sentences, some mixing both platforms; the "Later" items are the procedure's long setup sentences; and state_for lines repeat "the ride from step 10". All four are the pilot's rewrite and TASK-0977's shorter Expect lines, not the generator.
 - **Checks already passed.** Beside each expected line only the tags still owed print. A passed tag stays in the JSON (`passed`, `passed_lines`), for a host that wants to show it.
 - **Per-check rows keep Setup and Steps.** REQ-0033 says a row's action is the check's title. A title alone cannot be tested, so the row also carries the note's Setup and Steps, indented. The length check (TASK-0192) will count them.

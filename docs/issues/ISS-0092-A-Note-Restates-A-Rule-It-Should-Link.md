@@ -8,7 +8,7 @@ phase: "[[PHASE-0009]]"
 owner: unassigned
 created: 2026-09-26
 updated: "2026-09-26"
-source: ["your-trainer session your-trainer-b8, on Edwin's instruction (2026-09-26: 'review where most of the time went', then 'Make it so')"]
+source: ["your-trainer session your-trainer-b8, 2026-09-26, a requested review of where the time went, and the go-ahead to act on it"]
 reported_by: review
 question: ""
 severity: low

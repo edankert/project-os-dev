@@ -10,7 +10,7 @@ owner: user:edwin
 created: 2026-09-05
 updated: 2026-09-05
 component: adapters-hooks
-source: ["Edwin, 2026-09-05, in a project-os-cockpit session, immediately after ISS-0057"]
+source: ["Chat, 2026-09-05, in a project-os-cockpit session, immediately after ISS-0057"]
 related: ["[[ISS-0057-The-Reviewer-Pin-Costs-Twice-What-The-Gate-Requires]]", "[[ISS-0044-The-Adapter-Calls-The-Pinned-Subagent-Model-The-Strongest]]", "[[ADR-0013-Independence-Is-Clean-Context]]"]
 tasks: []
 tests: []
@@ -22,8 +22,8 @@ tests: []
 
 `PLANNER_MODEL` is still `claude-fable-5-1` at twice the per-token price of `claude-opus-5`, and the planner runs far more often than the reviewer. Preflight fires whenever a prompt implies work; review fires only at the gates `QUALITY.md` names. [[ISS-0057]] moved the reviewer an hour ago and said so in its Scope section: moving the cheap half of a bill is a small result.
 
-> [!quote] As requested — 2026-09-05 (user:edwin)
-> also change the planner to opus.
+> [!note] Required — 2026-09-05
+> The planner moves to Opus too.
 
 ## Why this is a separate note
 
@@ -68,4 +68,4 @@ Both pins are now Opus 5 and no Fable model is left in the adapter surface, so t
 ## Decision record
 
 > [!note] Decide — 2026-09-05 (user:edwin)
-> Move the planner to Opus 5 as well. Asked for directly, minutes after the reviewer change landed, with the cost figures already on the table.
+> Decided: the planner runs on Opus 5 too. Requested directly, minutes after the reviewer change landed, with the cost figures already on the table.

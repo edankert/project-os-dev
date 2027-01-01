@@ -56,7 +56,7 @@ Censused at landing (2026-08-12): `grep '^## Rule'` over `docs/decisions/*.md` a
 ## Documentation Coverage (All Types Considered)
 
 - features: updated ([[FEAT-0023]] done, criteria ticked with evidence)
-- requirements: updated ([[REQ-0025]] draft → approved → implemented; authority Edwin 2026-08-12)
+- requirements: updated ([[REQ-0025]] draft → approved → implemented; authority the owner 2026-08-12)
 - tasks: updated (TASK-0086..0089 done with evidence; TASK-0089 carries the bundled-copy record)
 - issues: not-applicable (none filed; the one unfixable-here obligation is a follow-up below, not a validator error)
 - tests: new ([[TST-0004]])

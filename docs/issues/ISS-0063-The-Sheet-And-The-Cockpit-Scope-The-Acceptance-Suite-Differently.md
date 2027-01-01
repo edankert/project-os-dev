@@ -38,7 +38,7 @@ What is left is latent. Counted across the fleet the same day, **zero** acceptan
 - [ ] Decide which scoping is the rule: the cockpit widens to every acceptance note under `docs/`, or `TESTING.md` narrows acceptance checks to `docs/tests/acceptance/` and `LIFECYCLE.md`'s hybrid rule stops applying to them. The second is closer to what all four repos already do.
 - [ ] Whichever wins, state it once in `TESTING.md` and make both readers cite it.
 
-## Checked against the template, 2026-09-18: a question for Edwin
+## Checked against the template, 2026-09-18: a question for the owner
 
 The cockpit reads acceptance checks from one folder, while `walk-sheet.py` reads every `level: acceptance` note, and LIFECYCLE.md allows them inside a feature folder. This repo has 7 such notes, all automated, and keeps no ledgers, so nothing differs yet.
 
@@ -46,4 +46,4 @@ Checked as part of FEAT-0036 (TASK-0140).
 
 ## Answered and fixed, 2026-09-18
 
-Edwin, 2026-09-18: no. Template 7595361: LIFECYCLE.md and TESTING.md say a walked check lives under `docs/tests/acceptance/`, where the walk and the cockpit both look, and an automated one (with a `command:`) may sit beside its feature. The validator reports a walked check stored elsewhere as ACCEPT-LOCATION, an error. Measured first: 666 walked checks in four repos, none outside that folder. Three cases in `test-ledger-checks.sh`.
+Decided 2026-09-18: no. Template 7595361: LIFECYCLE.md and TESTING.md say a walked check lives under `docs/tests/acceptance/`, where the walk and the cockpit both look, and an automated one (with a `command:`) may sit beside its feature. The validator reports a walked check stored elsewhere as ACCEPT-LOCATION, an error. Measured first: 666 walked checks in four repos, none outside that folder. Three cases in `test-ledger-checks.sh`.

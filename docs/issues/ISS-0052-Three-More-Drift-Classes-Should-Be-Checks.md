@@ -74,7 +74,7 @@ Checked as part of FEAT-0036 (TASK-0140).
 
 ## Tasks, 2026-09-25
 
-Edwin asked for PHASE-0003 to be completed and tested in full. The remaining work is [[TASK-0164]], [[TASK-0165]], [[TASK-0166]], [[TASK-0167]].
+Required since 2026-09-25: PHASE-0003 is completed and tested in full. The remaining work is [[TASK-0164]], [[TASK-0165]], [[TASK-0166]], [[TASK-0167]].
 
 ## Resolution, 2026-09-25
 

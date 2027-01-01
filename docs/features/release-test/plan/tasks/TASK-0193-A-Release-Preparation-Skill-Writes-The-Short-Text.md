@@ -8,7 +8,7 @@ phase: "[[PHASE-0010-The-Release-Test-Reads-In-Short-Lines]]"
 owner: user:edwin
 created: 2026-09-27
 updated: 2026-09-27
-source: ["[[FEAT-0040-The-Release-Test-Reads-In-Short-Lines]]", "Edwin, 2026-09-27: 'Are we considering writing a release skill which enables an LLM to build the release test pages?'", "Edwin, 2026-09-27: 'widen the task as suggested'"]
+source: ["[[FEAT-0040-The-Release-Test-Reads-In-Short-Lines]]", "Chat, 2026-09-27, on a release skill with which an LLM writes the release test pages", "Chat, 2026-09-27, agreement to widen the task"]
 parent: "[[FEAT-0040-The-Release-Test-Reads-In-Short-Lines]]"
 effort: "L"
 due: ""
@@ -24,7 +24,7 @@ waiver_expires: 2026-12-27
 
 A new skill, `tools/skills/release-test-prep/SKILL.md`, turns "prepare v2.3.0 for testing" into one request. It does every job that gets a release test ready, for each platform, in a fixed order. An agent writes the words ([[ADR-0050-The-Walk-Becomes-The-Release-Test-And-Its-Expected-Results-Live-In-The-Checks|ADR-0050]], D3). Code still draws the page, keeps the progress and writes results to the ledger. Every edit the agent makes is checked by the length check and the validator before it is kept.
 
-Edwin widened this task on 2026-09-27. It first covered only the what-changed lines and shortening over-long lines. Four jobs had no owner: recapturing screenshots, rewriting a changed section's setup, marking checks that cannot be done yet, and one place to start.
+This task was widened on 2026-09-27. It first covered only the what-changed lines and shortening over-long lines. Four jobs had no owner: recapturing screenshots, rewriting a changed section's setup, marking checks that cannot be done yet, and one place to start.
 
 ## The order the skill follows
 

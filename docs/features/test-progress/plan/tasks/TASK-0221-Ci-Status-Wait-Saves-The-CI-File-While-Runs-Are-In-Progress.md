@@ -20,7 +20,7 @@ tests: []
 
 # ci-status.py --wait saves the CI file while runs are in progress
 
-`ci-status.py --wait` polled `gh` and saved `.project-os/ci/latest.json` only after every run on the pushed commit had finished. The cockpit's strip above its terminal reads that file, and Edwin wants it to show "waiting for CI/CD to return". With the project line off in cockpit terminals (TASK-0220), nothing else refreshes the file during a run.
+`ci-status.py --wait` polled `gh` and saved `.project-os/ci/latest.json` only after every run on the pushed commit had finished. The cockpit's strip above its terminal reads that file, and it has to show that CI is still running. With the project line off in cockpit terminals (TASK-0220), nothing else refreshes the file during a run.
 
 ## Definition of Done
 

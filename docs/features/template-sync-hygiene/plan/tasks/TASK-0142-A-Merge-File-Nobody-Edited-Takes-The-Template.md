@@ -8,7 +8,7 @@ phase: "[[PHASE-0007]]"
 owner: user:edwin
 created: 2026-09-19
 updated: 2026-09-19
-source: ["[[ISS-0071-A-Merge-Owned-File-Nobody-Edited-Never-Receives-Template-Updates]]", "project-os-cockpit ISS-0257", "Edwin, 2026-09-19: 'Do all 5 steps in the suggested order'"]
+source: ["[[ISS-0071-A-Merge-Owned-File-Nobody-Edited-Never-Receives-Template-Updates]]", "project-os-cockpit ISS-0257", "Chat, 2026-09-19, go-ahead for the five proposed steps"]
 parent: "[[FEAT-0037-Every-Repo-Can-Take-The-Template-Again]]"
 effort: "Small"
 due: ""
@@ -27,7 +27,7 @@ tests: ["[[TST-0016-The-Sync-Fast-Forwards-Only-What-Nobody-Edited]]"]
 - [x] The fleet is synced, and `SCHEMAS.md` is current in every repo that never edited it.
 
 ## Decision
-Edwin's recommendation, accepted with "Do all 5 steps in the suggested order" (2026-09-19): yes, fast-forward a `merge` file that exactly equals an older template version. Such a copy holds no project content, so nothing can be lost.
+Decided 2026-09-19, when all five proposed steps were accepted in their proposed order: yes, fast-forward a `merge` file that exactly equals an older template version. Such a copy holds no project content, so nothing can be lost.
 
 ## Done, 2026-09-19
 Template `01031af`; synced to all twelve fleet repos, each checked with `validate-docs.sh --as-committed`. The new assertions in `test-sync-stale.sh` fail on the old code (1 for the merge rule, 2 for build output) and pass on the new. How far the rule reached, and the seven copies brought current by hand, are in [[ISS-0071-A-Merge-Owned-File-Nobody-Edited-Never-Receives-Template-Updates|ISS-0071]].

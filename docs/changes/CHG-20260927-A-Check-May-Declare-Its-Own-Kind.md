@@ -23,7 +23,7 @@ related: ["[[ISS-0069-A-Regression-Check-A-Change-Overlaps-Cannot-Be-Reopened]]"
 
 ## Summary
 
-A check author can now say which kind of test a check is. Before, a check that named an `ISS-*` in `covers:` was always a regression test, and a later change never reopened it, even when the check stated how the product behaves now. Now `kind: feature` or `kind: regression` on the note decides it, and the `ISS-*` stays in `covers:` as the record of the defect. A `command:` still makes a check automated. Edwin chose this on 2026-09-27 as option 1 of your-trainer ISS-0414, and it replaces ISS-0069's rule of splitting such a check in two.
+A check author can now say which kind of test a check is. Before, a check that named an `ISS-*` in `covers:` was always a regression test, and a later change never reopened it, even when the check stated how the product behaves now. Now `kind: feature` or `kind: regression` on the note decides it, and the `ISS-*` stays in `covers:` as the record of the defect. A `command:` still makes a check automated. Decided 2026-09-27, as option 1 of your-trainer ISS-0414. It replaces ISS-0069's rule of splitting such a check in two.
 
 ## Impact
 
@@ -41,7 +41,7 @@ A check author can now say which kind of test a check is. Before, a check that n
 - issues: updated (ISS-0104 fixed; project-os-cockpit ISS-0316 fixed; your-trainer ISS-0414 fixed)
 - tests: updated (test-ledger-checks.sh, test-release-test-preparation.py, project-os-cockpit tests/test_invalidation_scope.py)
 - workflows: not-applicable
-- decisions: not-applicable (Edwin's decision is quoted in ISS-0104)
+- decisions: not-applicable (the decision is recorded in ISS-0104)
 - risks: not-applicable (no new dependency, variable, path or credential)
 - changes: new
 - snapshot: updated

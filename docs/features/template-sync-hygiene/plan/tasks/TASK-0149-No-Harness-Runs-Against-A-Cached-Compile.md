@@ -8,7 +8,7 @@ phase: "[[PHASE-0007]]"
 owner: user:edwin
 created: 2026-09-20
 updated: 2026-09-20
-source: ["[[ISS-0073-A-Validator-Test-Can-Run-Against-Code-That-Is-Not-The-Source]]", "Edwin, 2026-09-20: 'Can we close the PHASE-0007 now as well'"]
+source: ["[[ISS-0073-A-Validator-Test-Can-Run-Against-Code-That-Is-Not-The-Source]]", "Chat, 2026-09-20, on closing PHASE-0007"]
 parent: "[[ISS-0073-A-Validator-Test-Can-Run-Against-Code-That-Is-Not-The-Source]]"
 effort: "Small"
 due: ""

@@ -20,7 +20,7 @@ tests: []
 
 # A terminal can turn off the project line
 
-In a cockpit terminal, the facts on the project line now sit in the strip above the terminal instead (project-os-cockpit FEAT-0162). Edwin decided on 2026-10-24 to "hide the whole line in cockpit terminals". The cockpit must not reach into project-os's drawing to do that, so project-os gains a switch it names and documents, and the cockpit's shell sets it.
+In a cockpit terminal, the facts on the project line now sit in the strip above the terminal instead (project-os-cockpit FEAT-0162). Decided 2026-10-24: cockpit terminals do not show the project line at all. The cockpit must not reach into project-os's drawing to do that, so project-os gains a switch it names and documents, and the cockpit's shell sets it.
 
 ## Definition of Done
 

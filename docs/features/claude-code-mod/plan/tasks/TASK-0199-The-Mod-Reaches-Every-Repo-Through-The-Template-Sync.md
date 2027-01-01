@@ -42,7 +42,7 @@ Today a repo gets project-os's Claude Code hooks from `.claude/settings.json`, w
 
 **TASK-0198 settled the registration (ISS-0106, "How a repo loads the mod: checked live").** It is a marketplace inside the repo, not `CLAUDE_CODE_PLUGIN_DIRS`, which project settings may not set. The generator writes `extraKnownMarketplaces` with `{ "source": "directory", "path": "./" }` and `enabledPlugins`, and a `.claude-plugin/marketplace.json` that lists `tools/adapters/claude-code/plugin` by relative path. The marketplace name must differ in every repo, for example `project-os-<repo folder name>`. Two repos sharing one name run each other's copy of the plugin. No per-machine install is needed. Checked only with the marketplace file at the repo root (`path: "./"`); if it is placed elsewhere, check that path in this task's live session.
 
-If a project-scope registration had still needed a one-time `claude plugin install` per machine, the generator cannot do that step for the person. Then ADAPTER.md says so, the session-start orientation (HC-002) names the missing step when the plugin is not loaded, and Edwin is told before the task closes.
+If a project-scope registration had still needed a one-time `claude plugin install` per machine, the generator cannot do that step for the person. Then ADAPTER.md says so, the session-start orientation (HC-002) names the missing step when the plugin is not loaded, and the owner is told before the task closes.
 
 ## Result (2026-10-14)
 
@@ -57,4 +57,4 @@ Tests: `tools/scripts/test-plugin-registration.sh`, nine cases on a fixture repo
 
 Live check in this repository after the sync, Claude Code 2.1.300, `--debug`: "Added marketplace source: project-os-project-os-dev", then "Loading plugin project-os from source: ./tools/adapters/claude-code/plugin", then "plugin.register: project-os ... admitted". Nothing was asked of the person.
 
-Running every template `test-*.sh` before the commit found two failures that predate this task. Both came in with project-os `30e2486` (TASK-0197) and need Edwin's decision, so they are [[ISS-0107-Two-Template-Tests-Fail-Since-The-Fix-What-You-Find-Rule]].
+Running every template `test-*.sh` before the commit found two failures that predate this task. Both came in with project-os `30e2486` (TASK-0197) and need the owner's decision, so they are [[ISS-0107-Two-Template-Tests-Fail-Since-The-Fix-What-You-Find-Rule]].

@@ -60,4 +60,4 @@ Success criteria, required to be technology-agnostic and measurable:
 - [ ] Decide (see `question:` in the frontmatter).
 - [ ] Before building anything, sample a dozen existing `REQ-*` notes and count how many have an observable outcome that is not already a test. If the answer is low, this is ceremony and should be declined.
 - [ ] Compare against EARS notation, which [[Comparable-Systems-Review-2026-07]] recorded as an unfiled groomable from Kiro. EARS constrains how a criterion is phrased; this constrains what kinds of criteria exist. They are complementary and should be decided together.
-- [x] Triaged by Edwin on 2026-09-22 and parked in [[PHASE-999-Parking-Lot|PHASE-999]]. Deferred means still wanted: the `question:` above is the decision re-adoption has to make, not one that is waiting on anyone now.
+- [x] Triaged by the owner on 2026-09-22 and parked in [[PHASE-999-Parking-Lot|PHASE-999]]. Deferred means still wanted: the `question:` above is the decision re-adoption has to make, not one that is waiting on anyone now.

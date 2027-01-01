@@ -55,6 +55,6 @@ Risk scan: no new `RISK-*`. The one new dependency, `python3` for the slice, is 
 ## Follow-ups
 
 - [ ] The other fleet repos pick this up at their next `sync-project-os.sh`. Their own `CLAUDE.md` files still say to read the snapshot at session start and should drop the line when they sync.
-- [ ] The user-level `~/.claude/CLAUDE.md` says the same; Edwin decides whether to change it.
+- [ ] The user-level `~/.claude/CLAUDE.md` says the same; the owner decides whether to change it.
 - [ ] The new subagent pins take effect from the next session. This session's reviewers ran the definition loaded at its start (TASK-0156).
 - [ ] Nothing here is committed in either repo. The template's working tree also holds the uncommitted `rank-*.py` scripts and the `dispatch.py` status-quoting fix from earlier work, and the sync copied both here.

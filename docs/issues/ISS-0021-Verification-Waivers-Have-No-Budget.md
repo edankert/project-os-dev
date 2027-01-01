@@ -80,6 +80,6 @@ Metrics are additive and fleet-safe. Any check is not: the fleet's waiver popula
 
 ## Fixed, 2026-09-18
 
-3e12cff: the snapshot can count `waivers_outstanding`. Separately, 19 waivers in this repo expire on 2026-10-23 and are in the list sent to Edwin.
+3e12cff: the snapshot can count `waivers_outstanding`. Separately, 19 waivers in this repo expire on 2026-10-23 and are in the list sent to the owner.
 
 Checked as part of FEAT-0036 (TASK-0140).

@@ -25,7 +25,7 @@ The rename goes first, because every other task edits the files it renames. Then
 | 6 | [[TASK-0195]] | Sync to project-os-cockpit and your-trainer; the Equipment section pilot on Android | TASK-0190 to TASK-0194 |
 | 7 | [[TASK-0196]] | The length check becomes an error | TASK-0195 and your-trainer's other sections |
 
-Rollout, as Edwin set it on 2026-09-27: pilot the Equipment section end to end in Your Trainer on Android, then the other Android sections, then iOS, then turn the warning into an error.
+Rollout, decided 2026-09-27: pilot the Equipment section end to end in Your Trainer on Android, then the other Android sections, then iOS, then turn the warning into an error.
 
 Work in the other two repositories:
 

@@ -25,10 +25,10 @@ The cost is one extra model turn per user turn, in that repo, indefinitely. `sto
 
 `HOOKS.md` states HC-006's trigger as *"before final response after implementation work"*. The shipped hook fires before every final response. That gap between the stated contract and the code is the defect; the same class as [[ISS-0049-The-Schema-Claims-A-Refusal-The-Shipped-Validator-Does-Not-Make|ISS-0049]] and [[ISS-0050-Surface-Statuses-Live-Outside-The-File-That-Enforces-Them|ISS-0050]].
 
-> [!quote] As reported — 2026-09-04 (relayed by user:edwin from a your-trainer session)
-> The hook fired on focus.task: TASK-0783 for the third time. Nothing to change there again: TASK-0783 is untouched by this session, still legitimately doing, and its note already carries the 2026-09-03 handoff naming the one open decision on it.
+> [!note] Reported — 2026-09-04 (from a your-trainer session)
+> The hook fired a third time in a row on `focus.task: TASK-0783`, although the session had not touched that task. TASK-0783 is rightly `doing`, and its note holds the 2026-09-03 handoff with the one decision still open.
 >
-> Worth flagging since it has now happened three times in a row: close-out-check.sh treats any set focus.task as unfinished business at every stop, so it fires on turns that never touched the focus item — two questions and now a scaffolding turn. The focus item is parked, not abandoned. If you want the check to stay useful, it probably needs to compare against whether the session actually wrote to the focus task's note or its feature's files.
+> The turns were two questions and one scaffolding turn. `close-out-check.sh` reads any set `focus.task` as unfinished work at every stop, while this item is parked. Suggested: look at whether the session wrote to the focus task's note or to its feature's files.
 
 ## Not the finding retracted in ISS-0048
 
@@ -80,7 +80,7 @@ Whichever is chosen, two things go with it: keep the HC-007 validator branch blo
 
 ## Resolution
 
-Edwin chose option 1 on 2026-09-04 and it is implemented across the fleet.
+Decided 2026-09-04: option 1. It is implemented across the fleet.
 
 `session-touch.sh`, a new `PostToolUse` hook on `Write|Edit|NotebookEdit`, records the session's first write as a zero-byte marker in the temp directory keyed by session and project. `close-out-check.sh` consumes that marker when it blocks. A question-only turn finds no marker and the stop goes through; a turn that wrote is reminded once. Both scripts read the path from `hooks/shared/session-marker.sh` rather than each spelling it out. The HC-007 validator half still blocks every stop, and every path that cannot answer "did this session write?" blocks as before.
 
@@ -96,6 +96,6 @@ The shared helper was first written to `hooks/lib/`. `obsidian-supernote-sync/.g
 
 ## Next Actions
 
-- [x] Edwin picks the predicate — option 1, chosen 2026-09-04.
+- [x] The owner picks the predicate — option 1, chosen 2026-09-04.
 - [x] Implement in the template, extend [[TST-0007-The-Hooks-Emit-What-The-Contracts-Say]] (45 to 74 assertions, three mutations run and killed), and correct HC-006's trigger line in `HOOKS.md`.
 - [x] Propagate to the eleven downstream repos, re-registering the hook set so `.claude/settings.json` gains the recorder.

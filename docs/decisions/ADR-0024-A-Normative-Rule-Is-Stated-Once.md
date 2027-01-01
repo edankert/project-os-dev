@@ -74,7 +74,8 @@ A mechanical `RULE-ONCE` validator check over a registry of rule phrases is the 
 ## Decision record
 
 > [!note] Accept — 2026-09-03 (user:edwin)
-> Let's go for option 1.
+> Where is a normative rule stated?
+> Decided: option 1.
 
 > [!note] Decline `RULE-ONCE` for now — 2026-09-03 (model:claude-fable-5-1, implementing PHASE-0003)
 > The first sweep counted 36 restatements. A mechanical check over that debt would be a permanent warning tier in all but name, and the sweep found the 36 without a registry. Declined until ISS-0048 brings the count to zero; the owner may overturn this.

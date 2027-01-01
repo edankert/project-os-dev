@@ -48,6 +48,6 @@ related: ["[[REQ-0028-A-Release-Presents-Its-Owed-Checks-As-A-Walk]]", "[[ADR-00
 ## Open questions
 
 - **Bundle or import.** ADR-0029 rule 7 says the cockpit bundles the generator the way it bundles the validator. The alternative is the generator importing the cockpit's `ledger.py`, which inverts the dependency and ties the template to the cockpit's tree. The cockpit decides and records it on FEAT-0149.
-- **Is a committed generated sheet allowed.** Rule 1 permits it as a record. If the owner prefers it never enters git, `--out` defaults to a path under `.gitignore`. Decide at TASK-0113.
+- **Is a committed generated sheet allowed.** Rule 1 permits it as a record. If it should never enter git, `--out` defaults to a path under `.gitignore`. Decide at TASK-0113.
 - **The enforcement date for "Setup: not stated".** The sheet prints the label from day one. Whether the validator also warns, and from when, is ADR-0027's acceptance box 2, not this feature's.
 - **What "surface" means in a repo without `SUR-*` notes.** The survey groups by `area:` string in that case. TASK-0113 states this in the script's help text.

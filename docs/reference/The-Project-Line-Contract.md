@@ -9,7 +9,7 @@ created: 2026-10-14
 updated: 2026-10-14
 scope: "The contract between FEAT-0041 (the project-os mod, in the template) and project-os-cockpit FEAT-0157 (the cockpit plugin's facts on the same line). Both features link here; TASK-0202 copies the settled version into the template's tools/adapters/claude-code/ADAPTER.md."
 source:
-  - "Edwin 2026-10-14, in project-os-cockpit: 'Build FEAT-0041 too', and 'only when non-zero' for the other projects' count"
+  - "Chat, 2026-10-14, in project-os-cockpit: FEAT-0041 is built too, and the count of other projects shows only above zero"
   - "The mod type declarations Claude Code 2.1.299 writes, read 2026-10-14 in project-os-cockpit desktop/plugin/claude-code/.claude-plugin/types/claude-code/index.d.ts: ui.render and AbovePrompt (~10649), RenderElement (~9755), the five tiers (~13214), On (~6893)"
   - "The coordinating session in project-os-cockpit, 2026-10-14: prefer composing through the render chain over the mod calling the sidecar, so project-os never names the cockpit"
 related:
@@ -77,13 +77,13 @@ On a terminal 120 columns wide, in project-os-cockpit, with both plugins loaded:
 FEAT-0157 doing · PHASE-046 · 2 validator errors · 61 review-stale · route: planner · 3 need you · 5 in other projects  [ Open in cockpit ]
 ```
 
-The part from `3 need you` on is the cockpit's segment. "5 in other projects" appears only when the number is above zero and fresh (Edwin, 2026-10-14). In a repo with no cockpit, or a session outside a cockpit terminal, the line stops after `route: planner`.
+The part from `3 need you` on is the cockpit's segment. "5 in other projects" appears only when the number is above zero and fresh (the owner, 2026-10-14). In a repo with no cockpit, or a session outside a cockpit terminal, the line stops after `route: planner`.
 
 The wrong-model warning is not part of the line. It is its own row above it, in the theme's `warning` colour, drawn by the project-os mod for as long as the session runs on the wrong model.
 
 ## If TASK-0198 finds that this does not work
 
-TASK-0198 found that it works (see "What a live session showed"), so this fallback is not needed. It is kept for the day a Claude Code release changes how the chain passes trees. If the outer hook cannot see the inner hook's tree, or Claude Code drops one of two `user` plugins' trees on the band, the fallback is the contract first proposed: the project-os mod reads one file named by an environment variable that project-os defines (not a cockpit one), and draws whatever segments it lists. That is Edwin's call when it arises, because it changes what project-os knows. TASK-0198 stops and records the finding; neither side builds its half of the line until it is settled.
+TASK-0198 found that it works (see "What a live session showed"), so this fallback is not needed. It is kept for the day a Claude Code release changes how the chain passes trees. If the outer hook cannot see the inner hook's tree, or Claude Code drops one of two `user` plugins' trees on the band, the fallback is the contract first proposed: the project-os mod reads one file named by an environment variable that project-os defines (not a cockpit one), and draws whatever segments it lists. That is the owner's call when it arises, because it changes what project-os knows. TASK-0198 stops and records the finding; neither side builds its half of the line until it is settled.
 
 ## Maintenance
 

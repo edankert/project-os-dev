@@ -63,4 +63,4 @@ An agent on a long job is now asked to correct its return time each time a part 
 
 ## Follow-ups
 - [ ] Commit in project-os with the hook's executable bit set.
-- [ ] Edwin looks at the return times in the cockpit, then push project-os and sync.
+- [ ] The owner looks at the return times in the cockpit, then push project-os and sync.

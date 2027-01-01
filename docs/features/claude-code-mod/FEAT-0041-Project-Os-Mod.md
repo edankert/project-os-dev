@@ -8,7 +8,7 @@ phase: ""
 owner: user:edwin
 created: 2026-10-14
 updated: 2026-10-21
-source: ["project-os-cockpit, 2026-10-08: Edwin asked for a review of Claude Code mods for project-os and the cockpit; the plan, cockpit PHASE-046, recorded two follow-ups for project-os and filed neither", "project-os-dev, 2026-10-14: Edwin asked which parts belong in project-os and which in the cockpit, then: 'yes, file them and update FEAT-0157'", "project-os-cockpit, 2026-10-14, Edwin choosing how to finish PHASE-046: 'Build FEAT-0041 too' (build project-os's mod and its line upstream first, then FEAT-0157, then test); he rejected building only the cockpit parts now, and the cockpit drawing its own temporary line"]
+source: ["project-os-cockpit, 2026-10-08: a review of Claude Code mods for project-os and the cockpit; the plan, cockpit PHASE-046, recorded two follow-ups for project-os and filed neither", "project-os-dev, 2026-10-14, on which parts belong in project-os and which in the cockpit; decided: file them and bring FEAT-0157 up to date", "project-os-cockpit, 2026-10-14, on how to finish PHASE-046; decided: project-os's mod and its line are built upstream first, then FEAT-0157, then both are tested; rejected: building only the cockpit parts now, and a temporary line drawn by the cockpit"]
 goal: "A Claude Code session in any project-os repo loads a small project-os mod that shows where the project stands on one line above the prompt, notices files changed from the shell, and warns when the session runs on a model other than the pinned one, in every repo and not only in cockpit terminals."
 requirements: []
 tasks:
@@ -42,7 +42,7 @@ related:
 
 # A project-os mod draws the project line, catches shell edits, and names a wrong model
 
-**Started 2026-10-14.** Edwin chose to finish cockpit PHASE-046 by building this feature first, upstream, then cockpit [[project-os-cockpit#FEAT-0157-The-Project-State-Sits-Above-The-Claude-Prompt|FEAT-0157]], then testing both. The delivery plan is `plan/PLAN.md`; the acceptance check is [[TST-0047-A-Claude-Session-Shows-The-Project-Line-And-Names-A-Wrong-Model-And-A-Shell-Edit|TST-0047]].
+**Started 2026-10-14.** Decided that day: cockpit PHASE-046 is finished by building this feature first, upstream, then cockpit [[project-os-cockpit#FEAT-0157-The-Project-State-Sits-Above-The-Claude-Prompt|FEAT-0157]], then testing both. The delivery plan is `plan/PLAN.md`; the acceptance check is [[TST-0047-A-Claude-Session-Shows-The-Project-Line-And-Names-A-Wrong-Model-And-A-Shell-Edit|TST-0047]].
 
 ## Acceptance Criteria
 
@@ -121,7 +121,7 @@ A Claude Code session in any project-os repo loads a small mod that project-os s
 
 ## Decisions
 
-- **Loading is ISS-0106 option (a)**, decided at start as that issue asked. The sync generates the plugin; nothing is renamed; no marketplace is published. ISS-0106 said an ADR is needed only for (b) or (c), so none is written. Recorded by the planning session on 2026-10-14; Edwin may overturn it.
+- **Loading is ISS-0106 option (a)**, decided at start as that issue asked. The sync generates the plugin; nothing is renamed; no marketplace is published. ISS-0106 said an ADR is needed only for (b) or (c), so none is written. Recorded by the planning session on 2026-10-14; the owner may overturn it.
 - **Open question 2 (a shell edit with no focus item: warn or block?)** is answered by scope item 2. A shell edit writes the same session marker an Edit-tool write does, so HC-006 treats it exactly the same way. The mod adds no rule of its own.
 - **Open question 3 (Codex parity)** is deferred to "Later". The first version is Claude Code only, like HC-010's budget.
 - **Open question 4 (do the line and the commands stay here?)** The line is in the first version, because cockpit FEAT-0157 needs it. The `/pos-*` commands stay under "Later".

@@ -55,4 +55,4 @@ The template also mandates an `## Assumptions` section, which is the durable hal
 - [ ] If adopted: add the marker to the requirement and feature templates, and a validator check that refuses `implemented` or `done` on a note that still carries one.
 - [ ] Consider the taxonomy separately from the marker. The seven categories are usable as a review prompt on their own, and they are cheaper than the marker because they need no schema change.
 - [ ] Check whether an `## Assumptions` section belongs in the requirement template regardless of the rest.
-- [x] Triaged by Edwin on 2026-09-22 and parked in [[PHASE-999-Parking-Lot|PHASE-999]]. Deferred means still wanted: the `question:` above is the decision re-adoption has to make, not one that is waiting on anyone now.
+- [x] Triaged by the owner on 2026-09-22 and parked in [[PHASE-999-Parking-Lot|PHASE-999]]. Deferred means still wanted: the `question:` above is the decision re-adoption has to make, not one that is waiting on anyone now.

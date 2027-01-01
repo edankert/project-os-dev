@@ -124,7 +124,7 @@ The `VERIFY` entries are new debt made *visible*, not new debt created: ADR-0008
 ## Amendment 2026-12-19: a rule past its date is an error only in the release check
 
 > [!note] Amend — 2026-12-19 (user:edwin)
-> "on the cutover date rule, these only needs to be considered when doing a release, they cannot stop a commit or push and should not result in errors."
+> Decided: a rule past its cutover date matters only at a release. Before that it blocks no commit and no push and gives no error.
 
 A rule in the validator's `PROMOTIONS` table still gets a date. After that date it is an error only when the validator runs with `--release`, which the release-prep and release-verification skills do. At a commit, at a push and in CI it prints as a warning on every date. A waiver past its `waiver_expires:` is treated the same way.
 
@@ -135,7 +135,7 @@ What this changes in the decision above: the sentence "a migration that stalls f
 ### Sub-amendment 2026-12-19: only the findings the repo already had warn
 
 > [!note] Amend — 2026-12-19 (user:edwin)
-> "I was only considering the old findings, new findings need to be addressed."
+> Decided: this was meant for old findings only. A new finding must be fixed.
 
 The paragraphs above went too far where they say a rule past its date warns "on every date" and that every finding of it prints as a warning. That holds only for old findings, meaning those the repo already had when the rule's date passed. A finding that appears after that is an error at a commit, a push and in CI, as well as in `--release`. In `--release` every finding of a rule past its date is an error, old or new.
 

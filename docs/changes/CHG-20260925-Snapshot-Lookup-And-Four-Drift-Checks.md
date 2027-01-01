@@ -6,7 +6,7 @@ status: merged
 owner: user:edwin
 created: 2026-09-25
 updated: 2026-09-25
-source: ["Edwin, 2026-09-25: 'Complete and test PHASE-0003 fully'"]
+source: ["Chat, 2026-09-25, on finishing and testing all of PHASE-0003"]
 commit: ""
 pr: ""
 impacts: ["tools/scripts/snapshot-query.py", "tools/scripts/snapshot-slice.py", "tools/scripts/validate-docs.py", "docs/__templates__/SCHEMAS.md", "docs/INDEX.md", "tools/adapters/claude-code/ADAPTER.md", "tools/instructions/HOOKS.md", "tools/instructions/TESTING.md", "tools/instructions/README.md"]
@@ -57,4 +57,4 @@ Risk scan: no new `RISK-*`. No dependency, variable or path contract; `snapshot-
 ## Follow-ups
 
 - [ ] Each other repo clears its INDEX-COVERAGE, FIELD-UNDOCUMENTED and CITATION warnings before 2026-12-24: most go with a sync of the template and a merge of SCHEMAS.md.
-- [ ] Edwin: whether to narrow the docs-audit drift dimension's brief, as ADR-0026's follow-up recommends.
+- [ ] The owner: whether to narrow the docs-audit drift dimension's brief, as ADR-0026's follow-up recommends.

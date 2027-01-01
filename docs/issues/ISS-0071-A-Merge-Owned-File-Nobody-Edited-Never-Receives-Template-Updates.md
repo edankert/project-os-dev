@@ -8,7 +8,7 @@ phase: "[[PHASE-0007]]"
 owner: user:edwin
 created: 2026-09-19
 updated: 2026-09-19
-source: ["your-health, 2026-09-19: Edwin asked why SCHEMAS.md differed from the template after a clean sync"]
+source: ["your-health, 2026-09-19: SCHEMAS.md differed from the template after a clean sync"]
 reported_by: user:edwin
 question: ""
 severity: medium
@@ -24,10 +24,10 @@ tests: []
 
 An agent in a downstream repo reads the note field definitions in `docs/__templates__/SCHEMAS.md` and gets a version months out of date. For example, it is told a feature lists its `tests:`, which ADR-0032 removed. It is not told about `reported_by`, which is required on an open issue from 2026-09-19. It is also not told about the `## Acceptance`, `## Verification` and `## Impact` sections that `review-packet.py` and `walk-sheet.py` parse.
 
-This happens because `tools/sync/MANIFEST.yaml` marks `SCHEMAS.md` as `merge` (the project may add its own content). The sync never writes a `merge` file. It only prints `MERGE` and a note to merge by hand, which nobody does. So a repo that never touched the file keeps its first copy forever. `test-sync-stale.sh` asserts this behaviour ("a merge-owned stale file is not overwritten"). The sync reports such a repo as fully up to date, and the dry run lists `SCHEMAS.md` beside `docs/PHASES.md`, a file that really does hold project content. So a reader takes the difference to be deliberate. On 2026-09-19 an agent in your-health told Edwin exactly that, before it checked.
+This happens because `tools/sync/MANIFEST.yaml` marks `SCHEMAS.md` as `merge` (the project may add its own content). The sync never writes a `merge` file. It only prints `MERGE` and a note to merge by hand, which nobody does. So a repo that never touched the file keeps its first copy forever. `test-sync-stale.sh` asserts this behaviour ("a merge-owned stale file is not overwritten"). The sync reports such a repo as fully up to date, and the dry run lists `SCHEMAS.md` beside `docs/PHASES.md`, a file that really does hold project content. So a reader takes the difference to be deliberate. On 2026-09-19 an agent in your-health told the owner exactly that, before it checked.
 
-> [!quote] As reported — 2026-09-19 (user:edwin)
-> Why would schemas.md be different
+> [!note] Reported — 2026-09-19
+> `SCHEMAS.md` in your-health does not match the template, and the reason is not clear.
 
 ## Evidence
 

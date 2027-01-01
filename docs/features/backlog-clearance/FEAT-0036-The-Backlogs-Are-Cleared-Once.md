@@ -7,8 +7,8 @@ phase: "[[PHASE-0007]]"
 owner: user:edwin
 created: 2026-09-18
 updated: 2026-09-20
-source: ["[[REFERENCE-REVIEW-COST-AND-ISSUE-DEBT]]", "Edwin, 2026-09-18: 'My main concern is with the your-trainer repo'"]
-goal: "Every open issue in the seven fleet repos that have any is checked against today's code, and then fixed, closed as obsolete, or kept with a plain title. Edwin receives one short list of real questions per repo."
+source: ["[[REFERENCE-REVIEW-COST-AND-ISSUE-DEBT]]", "Chat, 2026-09-18, with your-trainer named as the repo that matters most"]
+goal: "Every open issue in the seven fleet repos that have any is checked against today's code, and then fixed, closed as obsolete, or kept with a plain title. The owner receives one short list of real questions per repo."
 requirements: []
 tasks: [TASK-0138, TASK-0139, TASK-0140, TASK-0141, TASK-0143]
 release: ""
@@ -35,9 +35,9 @@ The open issues no longer say what is true of the code. `your-trainer` has 121 o
 1. **Obsolete.** The code it describes no longer exists or already behaves correctly. Close it as `fixed` or `declined`, with the command that shows this.
 2. **Fixed now.** It is a real defect and small. Fix it, with a test that fails without the fix. Several fixes to the same area share one task.
 3. **Kept.** It is real but too big to fix now. Rewrite the title and first sentence as what a user would notice, add `reported_by:`, and link it to the feature or standing phase it belongs to.
-4. **A question for Edwin.** Write the question, the options and a recommendation, and put it on one list.
+4. **A question for the owner.** Write the question, the options and a recommendation, and put it on one list.
 
-**Seven legs, one at a time** (widened by Edwin on 2026-09-18 from the first three). On that date, 290 issues were open (`triage` or `open`) across the seven repos that have any:
+**Seven legs, one at a time** (widened by the owner on 2026-09-18 from the first three). On that date, 290 issues were open (`triage` or `open`) across the seven repos that have any:
 
 | Order | Repo | Open | Older than August |
 |---|---|---|---|
@@ -51,16 +51,16 @@ The open issues no longer say what is true of the code. `your-trainer` has 121 o
 
 your-applications.com, edankert.com, yourtrainer-mcp, project-os-bench and obsidian-supernote-sync have none.
 
-**your-trainer goes first and calibrates the method.** Its 34 March review issues (ISS-0070 to ISS-0106) go first. The split across the four end states is recorded, and the method is adjusted before the next leg starts. Each sitting's questions reach Edwin as one list when it ends; where several legs run in one sitting, that is one list for the sitting (amended 2026-09-20, with the Acceptance criterion).
+**your-trainer goes first and calibrates the method.** Its 34 March review issues (ISS-0070 to ISS-0106) go first. The split across the four end states is recorded, and the method is adjusted before the next leg starts. Each sitting's questions reach the owner as one list when it ends; where several legs run in one sitting, that is one list for the sitting (amended 2026-09-20, with the Acceptance criterion).
 
-**What a leg fixes, and what it keeps** (Edwin, 2026-09-18). A real defect is fixed during the cleanup only when the fix is small and in one place, with a test that fails without it. A defect that needs a build on both platforms, a behaviour Edwin would want to see, or more than a small change is **kept**: its title and first sentence say what a user notices, and it is linked to the feature or phase it belongs to, for normal feature work.
+**What a leg fixes, and what it keeps** (the owner, 2026-09-18). A real defect is fixed during the cleanup only when the fix is small and in one place, with a test that fails without it. A defect that needs a build on both platforms, a behaviour the owner should see, or more than a small change is **kept**: its title and first sentence say what a user notices, and it is linked to the feature or phase it belongs to, for normal feature work.
 
 Each leg is a task under this feature, here. The repos have no standing phase for record upkeep, and minting a feature in each for a cleanup would be the phase inflation ISS-0077 warns about. What each issue became is recorded in that issue's own note, in its own repo. project-os-dev's leg includes ISS-0033 to ISS-0039 from the eight-round review.
 
 ## Acceptance
 
 - Every issue open in the seven repos on 2026-09-18 is in one of the four states, with evidence dated on or after 2026-09-18. **One exception, recorded rather than back-dated**, the cockpit pair: project-os-cockpit ISS-0310 and ISS-0311 were fixed on 2026-09-19 by other work, so they sit in a correct end state while their evidence is dated 2026-09-16. Writing a later date on them would be a lie about when they were checked.
-- Edwin has received the questions that remain, each with a recommendation, as one list per sitting: your-trainer, your-health and project-os-dev separately, then one combined list of 13 from the sitting that worked project-os-cockpit, your-sudoku, project-os-deck and articles. The 13 questions come from the first three; articles raised none. **Amended 2026-09-20** from "one list per repo". The point of the criterion is that questions reach Edwin gathered and with recommendations rather than one at a time; four lists arriving together out of a single sitting would have served him worse, and TASK-0141 recorded the choice when it made it.
+- The owner has received the questions that remain, each with a recommendation, as one list per sitting: your-trainer, your-health and project-os-dev separately, then one combined list of 13 from the sitting that worked project-os-cockpit, your-sudoku, project-os-deck and articles. The 13 questions come from the first three; articles raised none. **Amended 2026-09-20** from "one list per repo". The point of the criterion is that questions reach the owner gathered and with recommendations rather than one at a time; four lists arriving together out of a single sitting would have been worse for the reader, and TASK-0141 recorded the choice when it made it.
 - The open count and origin mix are measured again and written into the reference note.
 
 ## Verification
@@ -76,8 +76,8 @@ This feature carries an `acceptance_exception:`: it is a one-time cleanup of the
 | Claim | Combined verdict | Evidence |
 |---|---|---|
 | Every issue open on 2026-09-18 is in one of the four states, with evidence dated on or after that date | **refuted in part** | Both reviewers took each repo's last commit of 2026-09-17 as a baseline and checked every issue open there. 286 of 289 carry a dated check. Three do not, in two groups, below. |
-| Edwin has received one list per repo of the questions that remain | **refuted** | Both found the same thing. your-trainer, your-health and project-os-dev each got their own list. The last four repos got **one combined list of 13 questions** (TASK-0141, whose own wording says so). Every question reached Edwin with a recommendation; the count of lists is what fails. |
-| The open count and origin mix are measured again and written into the reference note | holds | Both reproduced the "Measured again, 2026-09-20" section. One matched 112 exactly, per repo and in the mix (62 agent / 31 review / 19 Edwin); the other counted 113 for a transient reason, settled below. |
+| The owner has received one list per repo of the questions that remain | **refuted** | Both found the same thing. your-trainer, your-health and project-os-dev each got their own list. The last four repos got **one combined list of 13 questions** (TASK-0141, whose own wording says so). Every question reached the owner with a recommendation; the count of lists is what fails. |
+| The open count and origin mix are measured again and written into the reference note | holds | Both reproduced the "Measured again, 2026-09-20" section. One matched 112 exactly, per repo and in the mix (62 agent / 31 review / 19 owner); the other counted 113 for a transient reason, settled below. |
 | No issue was closed by editing its status alone | holds | Independently checked by both, over every baseline-open issue now at a terminal status: 182 and 185 closures counted, **zero** status-only. Each added at least two lines of prose beyond frontmatter. |
 | `your-trainer` goes first and calibrates the method | holds | TASK-0138 records the split, and its finding — 80% of the March issues stale against 20% of recent ones — is carried into TASK-0141's method. |
 | Kept issues carry `reported_by:` and a title a user would notice | holds | All 112 carry the field. Titles sampled across three repos are user-facing and linked to a feature or phase. Not a census of all 112. |
@@ -100,8 +100,8 @@ One reviewer counted 113 where the note says 112, because your-trainer ISS-0487 
 
 ### Open, and waiting on the owner
 
-- ~~**The `articles` leg is not in the repo's record.**~~ **Landed 2026-09-20** (Edwin: "FEAT-0036 move to the main branch"). Its check had been committed to an unmerged side branch, `iss-check-0919`, while the repo worked on `internal-absorption-thesis`. The two issue notes are now committed on that working branch (`3d7f98e`), with a third added by the articles session itself (`95a8c67`), and each carries its dated check. Only the two notes were staged; the other session's files were untouched. **`master` still does not carry any of it** — it sits at 2026-08-04, 36 commits behind — so a reader who takes `master` as the record sees nothing. That is the repo's own branching to settle, not this feature's.
-- ~~**Two criteria are written wider than the work.**~~ Settled 2026-09-20 by Edwin: amend the wording where the wording was wrong, do the work where work was missing.
+- ~~**The `articles` leg is not in the repo's record.**~~ **Landed 2026-09-20** (decided the same day: bring the FEAT-0036 work onto the main branch). Its check had been committed to an unmerged side branch, `iss-check-0919`, while the repo worked on `internal-absorption-thesis`. The two issue notes are now committed on that working branch (`3d7f98e`), with a third added by the articles session itself (`95a8c67`), and each carries its dated check. Only the two notes were staged; the other session's files were untouched. **`master` still does not carry any of it** — it sits at 2026-08-04, 36 commits behind — so a reader who takes `master` as the record sees nothing. That is the repo's own branching to settle, not this feature's.
+- ~~**Two criteria are written wider than the work.**~~ Settled 2026-09-20 by the owner: amend the wording where the wording was wrong, do the work where work was missing.
   - **The list criterion is amended** to one list per sitting.
   - **The your-health gap is closed by doing the check**, not by excusing it. ISS-0164 and ISS-0180 were checked against the code on 2026-09-20 (your-health `521eb34`). Both are real, both are kept, and both stay `open`: each one's fix is written in the working tree, uncommitted, with its task still `doing`. Nothing of that other session's work was touched.
   - **The two cockpit dates are recorded, not back-dated.**

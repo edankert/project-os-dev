@@ -52,4 +52,4 @@ The loop is implement, converge, implement, converge, until converge returns cle
 - [ ] If built: settle where the appended tasks live, since project-os has one note per task rather than one list per feature, and an append-only rule has to become "create notes, never edit existing ones".
 - [ ] Check the overlap with [[ISS-0018-Traceability-Stops-At-The-Docs-Boundary]] — both are about the graph stopping at the docs boundary, and a convergence pass is a cheaper answer to the same hole than coverage tags in source.
 - [ ] Weigh against [[ADR-0016-Ceremony-Proportionate-To-The-Change]]: a pass that runs on every feature regardless of size is exactly the undeclared-cost pattern that ADR names.
-- [x] Triaged by Edwin on 2026-09-22 and parked in [[PHASE-999-Parking-Lot|PHASE-999]]. Deferred means still wanted: the `question:` above is the decision re-adoption has to make, not one that is waiting on anyone now.
+- [x] Triaged by the owner on 2026-09-22 and parked in [[PHASE-999-Parking-Lot|PHASE-999]]. Deferred means still wanted: the `question:` above is the decision re-adoption has to make, not one that is waiting on anyone now.

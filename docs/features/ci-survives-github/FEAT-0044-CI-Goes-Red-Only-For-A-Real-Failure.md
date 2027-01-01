@@ -8,7 +8,7 @@ phase: ""
 owner: user:edwin
 created: 2026-12-19
 updated: 2026-12-19
-source: ["Edwin, 2026-12-19: 'The validate-docs keep failing in all the different repos, can we please simplify the rules or make sure the actual tests are correct and robust enough to survive the github treatment'"]
+source: ["Chat, 2026-12-19, on validate-docs runs that fail on GitHub in many repos"]
 goal: "In every project-os repo, a red validate-docs run means the pushed code or its notes are broken, and the run says which of the two failed. A test that fails once and passes on a second try is named as flaky instead of turning the run red. The weekly link check fails only on a dead link in a document that is still in use."
 requirements: []
 tasks: ["[[TASK-0225]]", "[[TASK-0226]]", "[[TASK-0227]]", "[[TASK-0228]]", "[[TASK-0229]]", "[[TASK-0230]]", "[[TASK-0231]]", "[[TASK-0232]]", "[[TASK-0233]]", "[[TASK-0234]]", "[[TASK-0235]]", "[[TASK-0236]]", "[[TASK-0237]]"]
@@ -37,14 +37,14 @@ When the validate-docs workflow on GitHub turns red, the person reading it shoul
 
 ## As reported
 
-> [!quote] Edwin, 2026-12-19
-> The validate-docs keep failing in all the different repos, can we please simplify the rules or make sure the actual tests are correct and robust enough to survive the github treatment
+> [!note] Reported — 2026-12-19
+> The validate-docs runs go red again and again across the repos. Required: either simpler rules, or tests that are right and sturdy enough for GitHub's runner.
 
 The documentation rules are not the problem, so this feature does not simplify them. It makes the tests and the workflows survive GitHub's runner.
 
 ## Why
 
-Edwin read every failed CI run across 16 GitHub repos, from 2026-07 to 2026-12-19:
+The owner read every failed CI run across 16 GitHub repos, from 2026-07 to 2026-12-19:
 
 - About 60 runs of the validate-docs workflow failed. Only 4 of them failed a documentation rule. One was an ITEM-STATUS mismatch (supernote-tone-fill 06ede3c: the snapshot said doing, the note said backlog). Three were "sync-snapshot would update 1 field" (project-os-deck 26e7dcd and eb3b7ed, supernote-perspective-guides 48cb82d).
 - All four of those were a commit that differed from the working tree. `validate-docs.sh --as-committed` finds that in seconds. Only LIFECYCLE.md close-out step 8 asks for it, and the pre-push hook (`tools/scripts/hooks/pre-push`) runs only `run-tests.py --pre-push`.
@@ -90,11 +90,11 @@ Out of scope:
 
 ## Verification
 
-Built in the template, project-os commits a2092db, ce7531a, 9910f10, d99a28a, e39f0de, 19efa3e, 9745644 and 9119609. The template's test scripts pass, and GitHub run https://github.com/edankert/project-os/actions/runs/50500977178 is green in both jobs. Not yet checked on GitHub: a flaky test named on a run's page, and a run with `docs` green and `tests` red. Both are steps of the TST-0053 acceptance walk, which Edwin has not done. TASK-0225 to TASK-0229 and this feature stay `doing` until that walk and the independent review.
+Built in the template, project-os commits a2092db, ce7531a, 9910f10, d99a28a, e39f0de, 19efa3e, 9745644 and 9119609. The template's test scripts pass, and GitHub run https://github.com/edankert/project-os/actions/runs/50500977178 is green in both jobs. Not yet checked on GitHub: a flaky test named on a run's page, and a run with `docs` green and `tests` red. Both are steps of the TST-0053 acceptance walk, which the owner has not done. TASK-0225 to TASK-0229 and this feature stay `doing` until that walk and the independent review.
 
 ## Open questions
 
-These came from the impact analysis. Edwin answered all three on 2026-12-19 ("go with all your recommendations"): option 1 in each. The amendments are at the end of REQ-0040 and ADR-0025.
+These came from the impact analysis. All three were decided on 2026-12-19, as recommended: option 1 in each. The amendments are at the end of REQ-0040 and ADR-0025.
 
 1. **REQ-0040 forbids what TASK-0226 builds.** REQ-0040 says the pre-push hook "SHALL refuse a push only when a command it ran ended `failing`". TASK-0226 adds a second reason to refuse: the commit fails the docs checks. Options: amend REQ-0040's statement to allow a docs refusal (recommended, since the docs check takes seconds and only finds real faults), or keep REQ-0040 and make the docs check a warning that lets the push go.
 2. **REQ-0040 forbids what TASK-0227 builds.** REQ-0040 says "Runs other than the pre-push run SHALL behave as before, apart from exit 75". A CI run that retries a failing command does not behave as before. FEAT-0043's scope also lists "any change in CI's behaviour" as out of scope, though that feature's tasks are done. Options: amend REQ-0040 to add the retry as a second exception (recommended), or write a new requirement for CI runs and narrow REQ-0040 to the pre-push run.
@@ -107,7 +107,7 @@ These are the readings the request most directly supports. Each can be disputed 
 - TASK-0227 retries only a command that ended `failing`. It does not retry `unrunnable` (exit 75, 127, a missing tool) or `timed_out`, because a second run of those costs the full timeout and rarely changes the answer.
 - In a repo that declares `ci.suite_command`, the command retried is the whole suite, and the name reported as flaky is the suite command or the test note's ID. `run-tests.py` does not see the names of single test cases inside a Gradle or Jest run.
 - TASK-0226 checks the commit at `HEAD`, which is what `validate-docs.sh --as-committed` checks. `PROJECT_OS_SKIP_PREPUSH=1` skips only the tests, as its message says today; `--no-verify` skips both.
-- No new requirement note. The five tasks carry their own Definition of Done, and the acceptance check covers the feature. If Edwin chooses option 2 under question 2, a requirement note follows.
+- No new requirement note. The five tasks carry their own Definition of Done, and the acceptance check covers the feature. If the owner chooses option 2 under question 2, a requirement note follows.
 
 ## Links
 

@@ -7,8 +7,8 @@ phase: "[[PHASE-0007]]"
 owner: user:edwin
 created: 2026-09-18
 updated: 2026-09-19
-source: ["[[REFERENCE-REVIEW-COST-AND-ISSUE-DEBT]]", "Edwin, 2026-09-18: issues 'not reported by me or written in a way that I can understand ... not fixed as part of the features they belong to and often they are marked as needing my input'"]
-goal: "A defect found in a feature's own code is fixed before the feature closes. Only what needs a decision, lies outside the feature, or is too big is filed. Each issue says what a user would notice, and a question for Edwin reaches him in chat with a recommendation."
+source: ["[[REFERENCE-REVIEW-COST-AND-ISSUE-DEBT]]", "Chat, 2026-09-18, on agent-filed issues that are hard to read, stay open after their feature and wait for the owner"]
+goal: "A defect found in a feature's own code is fixed before the feature closes. Only what needs a decision, lies outside the feature, or is too big is filed. Each issue says what a user would notice, and a question for the owner reaches him in chat with a recommendation."
 requirements: []
 tasks: [TASK-0132, TASK-0133, TASK-0144, TASK-0197, TASK-0208]
 release: ""
@@ -62,7 +62,7 @@ Today a review's findings, and an agent's own discoveries, become issues at `tri
 | 7a | The close-out skill fixes an error the session caused | holds | `close-out/SKILL.md:59`. |
 | 7b | The cockpit's FEAT-0051 rule ("fixed or filed") is changed | **refuted** | project-os-cockpit `CLAUDE.md:137-142` still said it, and `tests/test_coverage_registers.py:366` asserted it. |
 | 8a–b | `reported_by:` and plain titles in the template and intake | holds | Template lines 11, 20; intake step 6. |
-| 8c, 10 | `question:` and the ISSUE-QUESTION warning | **refuted in part** | The template's own comment "only when it waits on the owner" made every new issue warn: the check read the frontmatter. "working for Edwin" also warned. |
+| 8c, 10 | `question:` and the ISSUE-QUESTION warning | **refuted in part** | The template's own comment "only when it waits on the owner" made every new issue warn: the check read the frontmatter. "working for the owner" also warned. |
 | 9 | Questions go in chat with a recommendation | holds | Skill lines cited. |
 | 11 | TST-0015 fails when its behaviour is broken | **refuted in part** | Removing the call in `validate()` and dropping `triage` both left it passing. |
 | 12 | TST-0006 fails when its behaviour is broken | holds | Ten words over budget fails it. |

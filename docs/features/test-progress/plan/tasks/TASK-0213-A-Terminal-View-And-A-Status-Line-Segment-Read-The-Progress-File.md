@@ -40,5 +40,5 @@ A person can run `test-status.py` in a second terminal while a push runs and see
 Built in project-os c5f0da7.
 
 - `test-test-status.sh` (TST-0049), 22 assertions passing: the header, the blocks in order, the failing, timed-out and running lines with reason and progress, the logs folder, the segment while running, with a red CI workflow, red with a newer run in progress, running after a green one, a stopped runner, a finished failing run, a passing run (prints nothing), the status-line JSON on stdin, a folder inside the repo with nothing on stdin, an unknown format version, and no run file.
-- The grid uses ⧗ for a timed-out command because ⏱ is drawn two columns wide in many terminals; the lines under it and the segment use ⏱, as Edwin's sketch does.
+- The grid uses ⧗ for a timed-out command because ⏱ is drawn two columns wide in many terminals; the lines under it and the segment use ⏱, as the owner's sketch does.
 - The rule for when a CI workflow is red is stated once, in `ci-status.py`; `test-status.py` loads it with `importlib`, as `release-test-tags.py` loads `release-test.py`.

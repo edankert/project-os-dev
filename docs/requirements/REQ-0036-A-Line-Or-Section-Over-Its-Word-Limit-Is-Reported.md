@@ -12,7 +12,7 @@ phase: "[[PHASE-0010-The-Release-Test-Reads-In-Short-Lines]]"
 owner: user:edwin
 created: 2026-09-27
 updated: 2026-09-27
-source: ["Edwin, 2026-09-27: the length guard and the rollout order", "[[ADR-0050-The-Walk-Becomes-The-Release-Test-And-Its-Expected-Results-Live-In-The-Checks]] (D3)", "Edwin, 2026-09-27, approving REQ-0033 to REQ-0037: 'approved, start stage 2'"]
+source: ["Chat, 2026-09-27, on the length guard and the rollout order", "[[ADR-0050-The-Walk-Becomes-The-Release-Test-And-Its-Expected-Results-Live-In-The-Checks]] (D3)", "Chat, 2026-09-27, approval of REQ-0033 to REQ-0037 and the start of stage 2"]
 priority: high
 scope: "the generator's --check, tools/skills/release-test-prep/, tools/skills/release-prep/"
 acceptance:
@@ -37,11 +37,11 @@ The limits:
 
 - An action line: about 20 words.
 - An expected line: about 25 words.
-- A section: a budget of printed words. The approved Equipment Hub example prints about 1,000 words for 28 checks. Edwin decided on 2026-09-27 that the pilot sets it: the rewritten Equipment section is measured, and the budget is set from it, for example as words per check.
+- A section: a budget of printed words. The approved Equipment Hub example prints about 1,000 words for 28 checks. Decided 2026-09-27: the pilot sets it. The rewritten Equipment section is measured, and the budget is set from it, for example as words per check.
 
 A limit counts the words the tester sees on the page, after the generator has picked this platform's lines.
 
-**The skill.** `tools/skills/release-test-prep/SKILL.md` runs at release preparation and prepares the whole release test in one request ([[ADR-0050-The-Walk-Becomes-The-Release-Test-And-Its-Expected-Results-Live-In-The-Checks|ADR-0050]], D3). Edwin widened it on 2026-09-27. For each platform it recaptures the screenshots and flags stale ones, finds the sections whose owed checks changed, rewrites those sections' procedures with the procedure skill, writes the what-changed lines (REQ-0035), and shortens each over-long Expect line in the test note itself (REQ-0034). A change of meaning is a change to the check and reopens it in the ledger. [[TASK-0193-A-Release-Preparation-Skill-Writes-The-Short-Text|TASK-0193]] lists the seven steps in order.
+**The skill.** `tools/skills/release-test-prep/SKILL.md` runs at release preparation and prepares the whole release test in one request ([[ADR-0050-The-Walk-Becomes-The-Release-Test-And-Its-Expected-Results-Live-In-The-Checks|ADR-0050]], D3). It was widened on 2026-09-27. For each platform it recaptures the screenshots and flags stale ones, finds the sections whose owed checks changed, rewrites those sections' procedures with the procedure skill, writes the what-changed lines (REQ-0035), and shortens each over-long Expect line in the test note itself (REQ-0034). A change of meaning is a change to the check and reopens it in the ledger. [[TASK-0193-A-Release-Preparation-Skill-Writes-The-Short-Text|TASK-0193]] lists the seven steps in order.
 
 It then runs the length check and the validator. It keeps its edits only if both pass, and the owner reviews them in the commit.
 

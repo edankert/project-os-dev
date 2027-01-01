@@ -7,7 +7,7 @@ status: accepted
 owner: user:edwin
 created: 2026-09-13
 updated: 2026-09-13
-source: ["Edwin, 2026-09-13: 'I find it increasingly difficult to understand what steps need to be done to satisfy the outstanding acceptance tests, so I am wondering is there another thing we need to create on-top of the actual tests, which goes through the things that I should be doing to satisfy these tests in a logical order (one thing I notice the tests do not suggest me doing is to look at the changed screens at all, which is strange because that is normally the first step I would do)'", "Review of your-trainer's acceptance artefacts, the cockpit's checks page and the template's release skills, 2026-09-13", "Industry survey of test procedure specifications, test runs and session-based testing, 2026-09-13"]
+source: ["Chat, 2026-09-13, on a guide above the tests that puts the open acceptance checks in order and starts with the changed screens", "Review of your-trainer's acceptance artefacts, the cockpit's checks page and the template's release skills, 2026-09-13", "Industry survey of test procedure specifications, test runs and session-based testing, 2026-09-13"]
 decision: "Option 3, accepted 2026-09-13 when the owner directed PHASE-0004 be implemented and the four acceptance boxes closed. A walk sheet is generated per release and platform from the ledger's owed set; it opens with a survey of the surfaces the release changed, derived from the ledger's invalidation events; its sittings follow one authored file per project, docs/tests/acceptance/WALK.md, and nothing about the order is inferred; each row prints the check's Setup, Steps and Expect inline. The rules are stated once in TESTING.md. The template ships the generator and the cockpit bundles it."
 context: "project-os has a check layer, a verdict layer and a list layer, and no procedure layer. Every consumer with a large suite writes the procedure by hand per release and throws it away."
 alternatives: ["Prose guidance in the release-verification skill only", "A per-release authored run plan note type"]
@@ -20,7 +20,7 @@ amended_by: ["[[ADR-0050]]"]
 
 # The walk sheet is derived, and its order is authored once
 
-> [!note] Amended 2026-09-14 by [[ADR-0045-A-Sitting-Is-Walked-From-A-Written-Procedure|ADR-0045]], accepted by Edwin the same day. Rules 2, 5 and 8 changed: the survey comes from change notes and before and after captures, a sitting may be walked from a written procedure that a validator holds to the owed set, and change notes now list the screens they changed at close-out. Rules 1, 3, 4, 6 and 7 stand. The text below is left as it was decided.
+> [!note] Amended 2026-09-14 by [[ADR-0045-A-Sitting-Is-Walked-From-A-Written-Procedure|ADR-0045]], accepted by the owner the same day. Rules 2, 5 and 8 changed: the survey comes from change notes and before and after captures, a sitting may be walked from a written procedure that a validator holds to the owed set, and change notes now list the screens they changed at close-out. Rules 1, 3, 4, 6 and 7 stand. The text below is left as it was decided.
 
 ## Rule
 

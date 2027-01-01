@@ -25,7 +25,7 @@ tasks: ["[[TASK-0149]]"]
 
 A test harness can report a result for code nobody is running. On 2026-09-20 `tools/scripts/test-metric-counts.sh` reported two failures in this repo while the same assertions pass on the source in the working tree. The harness was executing a compiled copy of `validate-docs.py` from 14 September that Python had cached outside the repo. Anyone reading that output would go looking for a bug in code that is already correct — or, in the other direction, would see a test pass against a fix that is not there.
 
-> [!quote] As reported — 2026-09-20 (an independent reviewer of FEAT-0036)
+> [!note] Reported — 2026-09-20 (an independent reviewer of FEAT-0036)
 > `bash tools/scripts/test-metric-counts.sh` in project-os-dev today prints: `FAIL a test with a command: is executable` / `FAIL a test without one is manual`. Whether the suite regressed after the recorded run or the record is wrong, the feature cannot close on a failing test in code it changed.
 
 ## Repro

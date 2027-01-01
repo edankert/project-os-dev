@@ -81,4 +81,4 @@ So "ride as a convention" is only honest paired with "and name what checks it". 
 - [[ADR-0023]] is the first application: a quantified rule rides inside `[[adr]]` as a section convention, with `DECISION-RULE` as its named discharge.
 
 > [!note] Accept — option 2: Conventions first, with a named conformance check — 2026-08-12 (user:edwin)
-> "accept the four ADRs and start the implementation" — accepted in one act with [[ADR-0023]] and the pilot's first two rule-ADRs (your-health ADR-0020/0021): the law and its first applications enter force together.
+> Decided: all four proposed ADRs are accepted and the implementation starts. Accepted in one act with [[ADR-0023]] and the pilot's first two rule-ADRs (your-health ADR-0020/0021): the law and its first applications enter force together.

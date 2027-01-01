@@ -8,7 +8,7 @@ phase: "[[PHASE-0003]]"
 owner: user:edwin
 created: 2026-09-24
 updated: 2026-09-24
-source: ["FEAT-0039, 2026-09-24: five new tasks were never added to the snapshot and every check passed", "Edwin, 2026-09-24: 'file the validator gap as an issue and fix'"]
+source: ["FEAT-0039, 2026-09-24: five new tasks were never added to the snapshot and every check passed", "Chat, 2026-09-24, on the gap in the validator"]
 reported_by: agent
 question: ""
 severity: medium
@@ -25,8 +25,8 @@ tasks: ["[[TASK-0161]]"]
 
 A task that is being worked can be absent from `SNAPSHOT.yaml`, and `validate-docs.sh` still says OK. It said OK even when that task was `focus.task`. Anything that reads the snapshot then loses the task: the session-start orientation leaves it out, and the close-out Stop hook cannot find its note, so it gives its plain reason instead of naming the open boxes.
 
-> [!quote] As reported — 2026-09-24 (user:edwin)
-> file the validator gap as an issue and fix.
+> [!note] Decided — 2026-09-24
+> The gap in the validator gets an issue and is fixed.
 
 ## Repro
 

@@ -8,7 +8,7 @@ phase: "[[PHASE-0004]]"
 owner: user:edwin
 created: 2026-09-13
 updated: 2026-09-13
-source: ["[[ADR-0029-The-Walk-Sheet-Is-Derived-And-Its-Order-Is-Authored-Once]]", "Edwin, 2026-09-13: the outstanding checks do not say what to do in what order, and never say to look at the changed screens first"]
+source: ["[[ADR-0029-The-Walk-Sheet-Is-Derived-And-Its-Order-Is-Authored-Once]]", "Chat, 2026-09-13, on the order of the outstanding checks and on seeing the changed screens first"]
 priority: high
 scope: "The project-os template: tools/instructions/TESTING.md, docs/__templates__/, tools/scripts/walk-sheet.py, and the release-prep, release-verification, close-out and test-authoring skills. The cockpit's page and the consumers' WALK.md files are downstream of this scope."
 acceptance:

@@ -8,7 +8,7 @@ phase: ""
 owner: user:edwin
 created: 2026-09-27
 updated: 2026-09-27
-source: ["your-trainer ISS-0414, decided by Edwin on 2026-09-27: 'ISS-0414: take your recommendation, option 1'"]
+source: ["your-trainer ISS-0414, decided 2026-09-27"]
 reported_by: user:edwin
 question: ""
 severity: medium
@@ -24,8 +24,8 @@ tests: []
 
 A tester can be shown a check as done after a change has made it untrue. `TESTING.md` works out each check's kind from two fields. A non-empty `command:` makes it an automated test. Otherwise, a `covers:` that names an `ISS-*` makes it a regression test, and a regression test is never invalidated (marked as needing a new result) by a later change. Some of those checks state how the product behaves now, so a change to that behaviour leaves them ticked. The check's author has no way to say "this one is a feature check" without deleting the `ISS-*` link, and that link is the only record of which defect the check guards. your-trainer's TST-0451, TST-0633 and TST-0642 are the cases that raised it ([[your-trainer#ISS-0414]]).
 
-> [!quote] As decided — 2026-09-27 (user:edwin)
-> ISS-0414: take your recommendation, option 1
+> [!note] Decided — 2026-09-27 (user:edwin)
+> Option 1 of ISS-0414, as recommended.
 
 ## Decided
 

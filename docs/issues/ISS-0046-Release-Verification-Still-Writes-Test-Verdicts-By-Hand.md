@@ -51,7 +51,7 @@ The skill describes a `last_run`-versus-task-date model with hand-written status
 
 ## Next Actions
 
-- [x] Decide the model the skill describes: Edwin, 2026-09-03, "No verdict on the note" (ADR-0025); acceptance checks keep the ledger, manual tests a hand-written verdict with `last_verified:`.
+- [x] Decide the model the skill describes. Decided 2026-09-03: the note of a test with a `command:` holds no verdict (ADR-0025); acceptance checks keep the ledger, manual tests a hand-written verdict with `last_verified:`.
 - [x] Rewrite steps 3, 4, 6 and 7 against that model; the vocabulary pass in ISS-0043 already fixed steps 5 and 9. Landed as template commit `87b64cf` (TASK-0108): step 3 settles each test by its kind, step 6 resets nothing by hand, step 7 writes a manual verdict with `last_verified:`, the matrix gains a Kind column and the final gate reads the ledger and CI.
 
 ## Sibling search
@@ -65,7 +65,7 @@ No new risks: prose only.
 ## Decision record
 
 > [!note] Accept — 2026-09-03 (user:edwin)
-> If it is possible to automate this let's do so but otherwise we leave it at writing this by hand (either me or you)
+> Decided: automate the verdict where that can be done. Where it cannot, a person or the agent writes it by hand.
 
 > [!note] Decide — 2026-09-03 (user:edwin)
-> Asked where the verdict of a test with a `command:` lives, runner-stamps recommended: "No verdict on the note". Recorded as [[ADR-0025-An-Executable-Test-Records-No-Verdict|ADR-0025]]; the skill rewrite is [[TASK-0108]] under [[FEAT-0028-Executable-Tests-Carry-No-Verdict|FEAT-0028]].
+> Where does the verdict of a test with a `command:` live? Runner-stamps was recommended. Decided: the note holds no verdict. Recorded as [[ADR-0025-An-Executable-Test-Records-No-Verdict|ADR-0025]]; the skill rewrite is [[TASK-0108]] under [[FEAT-0028-Executable-Tests-Carry-No-Verdict|FEAT-0028]].

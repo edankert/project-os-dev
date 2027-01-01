@@ -21,11 +21,11 @@ tags: [phase, acceptance, walk]
 
 ## Goal
 
-On 2026-09-13 Edwin said he finds it increasingly difficult to understand what steps to take to satisfy the outstanding acceptance checks, and that the checks never tell him to look at the changed screens first, which is the first thing he would do. The review that followed found that project-os has a good check layer, a good verdict layer and a good list layer, and no procedure layer at all. This phase builds that layer.
+Reported 2026-09-13: it gets harder and harder to see which steps the open acceptance checks need. The checks also never send the tester to the changed screens first, although that is the natural place to start. The review that followed found that project-os has a good check layer, a good verdict layer and a good list layer, and no procedure layer at all. This phase builds that layer.
 
 The vocabulary, used throughout the phase. To **walk** a check is to execute it by hand; the word is already the repo's. A **walk sheet** is a document generated per release and per platform that lists every owed check in the order a person should walk them, with each check's setup, steps and expected result inline. A **sitting** is a group of checks that share one setup state, such as one build, one tier or one piece of hardware on the bench, and are walked in one go. The **survey** is the sheet's first section: the surfaces a release changed, so the walker looks at those screens before running a scripted check. The **walk order** is one authored file per project, `docs/tests/acceptance/WALK.md`, listing sittings in product-state order with the state each needs and what must be on the bench.
 
-The rules are decided in [[ADR-0029-The-Walk-Sheet-Is-Derived-And-Its-Order-Is-Authored-Once|ADR-0029]], required by [[REQ-0028-A-Release-Presents-Its-Owed-Checks-As-A-Walk|REQ-0028]] and built by [[FEAT-0029-The-Walk-Sheet|FEAT-0029]]. Edwin's rule from PHASE-0003 applies: a coherent body of work with an order and a plan is a phase, not parking.
+The rules are decided in [[ADR-0029-The-Walk-Sheet-Is-Derived-And-Its-Order-Is-Authored-Once|ADR-0029]], required by [[REQ-0028-A-Release-Presents-Its-Owed-Checks-As-A-Walk|REQ-0028]] and built by [[FEAT-0029-The-Walk-Sheet|FEAT-0029]]. The owner's rule from PHASE-0003 applies: a coherent body of work with an order and a plan is a phase, not parking.
 
 ## Scope
 

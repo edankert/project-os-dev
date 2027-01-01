@@ -9,9 +9,9 @@ owner: user:edwin
 created: 2026-10-28
 updated: 2026-10-28
 source:
-  - "Edwin 2026-10-28, in project-os-cockpit: \"What happens when one of the sub-agents goes cold ... do we need to / can we do something to avoid the monetary cache hit?\""
-  - "Edwin 2026-10-28: \"Can you show me what the result would be if we kept the cache alive every 4 mins?\""
-  - "Edwin 2026-10-28: \"draft the rule and sync down-stream\""
+  - "Chat, 2026-10-28, in project-os-cockpit, on avoiding the cost of a sub-agent's cache going cold"
+  - "Chat, 2026-10-28, on the result of a check every four minutes"
+  - "Chat, 2026-10-28, go-ahead to write the rule and sync it downstream"
 parent: "[[FEAT-0042-Test-Runs-And-CI-Results-Can-Be-Seen]]"
 effort: "S"
 due: ""
@@ -40,7 +40,7 @@ Three ways priced over the same 214 agents:
 | `subagentPromptCacheTtl: 1h` for every sub-agent | $1,683 |
 | A check every four minutes during each wait over five minutes (484 checks) | $1,588 |
 
-The one-hour setting saves little because every sub-agent pays the higher write price (2 times instead of 1.25), and most never wait five minutes. The checks cost nothing when there is no wait. Edwin chose the checks.
+The one-hour setting saves little because every sub-agent pays the higher write price (2 times instead of 1.25), and most never wait five minutes. The checks cost nothing when there is no wait. Decided 2026-10-28: the checks.
 
 ## What changes
 

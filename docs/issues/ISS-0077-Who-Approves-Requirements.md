@@ -47,8 +47,8 @@ One file states who approves a requirement. Every other document links to it.
 
 ## Evidence
 
-- Found live on 2026-09-21: the planner scaffolding [[FEAT-0038-Note-Relevance-Harness|FEAT-0038]] stopped rather than approve [[REQ-0032-Ranking-Claims-Measured|REQ-0032]], took the ownership rule as the more specific one, and handed the approval to Edwin. A less careful pass would have read step 7 alone and approved it.
-- REQ-0032 was approved by Edwin on 2026-09-21, so this issue is not blocking that feature.
+- Found live on 2026-09-21: the planner scaffolding [[FEAT-0038-Note-Relevance-Harness|FEAT-0038]] stopped rather than approve [[REQ-0032-Ranking-Claims-Measured|REQ-0032]], took the ownership rule as the more specific one, and handed the approval to the owner. A less careful pass would have read step 7 alone and approved it.
+- REQ-0032 was approved by the owner on 2026-09-21, so this issue is not blocking that feature.
 
 ## Next Actions
 

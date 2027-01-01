@@ -20,7 +20,7 @@ tests: []
 
 # A manual test that went stale warns outside the release check
 
-A manual test counts as stale 90 days after its `last_verified:`. From that day every finished feature, task or issue that links it is a `VERIFY` error: "is passing yet stale (last_verified over 90 days ago)". Nobody changed anything; a date passed. Edwin's rule of 2026-12-19 for such findings: "these only needs to be considered when doing a release, they cannot stop a commit or push and should not result in errors."
+A manual test counts as stale 90 days after its `last_verified:`. From that day every finished feature, task or issue that links it is a `VERIFY` error: "is passing yet stale (last_verified over 90 days ago)". Nobody changed anything; a date passed. Decided 2026-12-19 for such findings: they matter only at a release. They never block a commit or a push, and outside a release they give no error.
 
 Found during the fleet sync of 2026-12-19. project-os-deck's commit, exported with no git history as GitHub's runner sees it, fails with 9 such errors, all from TST-0037 (`last_verified: 2026-09-09`, stale since 2026-12-08). Its working tree passes, because there the validator hides findings about notes finished before the last release, which it reads from git tags. That difference between the working tree and CI is a separate defect and is not fixed here.
 

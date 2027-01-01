@@ -8,7 +8,7 @@ phase: "[[PHASE-0007]]"
 owner: user:edwin
 created: 2026-09-18
 updated: 2026-09-19
-source: ["[[FEAT-0036-The-Backlogs-Are-Cleared-Once]]", "Edwin, 2026-09-18: 'I agree, please widen'"]
+source: ["[[FEAT-0036-The-Backlogs-Are-Cleared-Once]]", "Chat, 2026-09-18, agreement to widen the cleanup"]
 parent: "[[FEAT-0036-The-Backlogs-Are-Cleared-Once]]"
 effort: "Large"
 due: ""
@@ -24,7 +24,7 @@ tests: []
 - [x] The 34 March review issues (ISS-0070 to ISS-0106) are each obsolete, fixed, kept or a question, with evidence dated 2026-09-18 or later in the issue's own note. How they split is recorded here, and it calibrates the method.
 - [x] The other open issues, 116 in all on 2026-09-18, are done the same way, grouped by area.
 - [x] Each fix is small and in one place, with a test that fails without it; anything bigger is kept, with a plain title and a link to its feature.
-- [x] Edwin has received one list of the questions that remain, each with a recommendation.
+- [x] The owner has received one list of the questions that remain, each with a recommendation.
 - [x] The open count and origin mix are measured again.
 
 ## Calibration: the 35 March issues, 2026-09-18
@@ -37,7 +37,7 @@ Checked by four read-only reviewers working in parallel, about nine issues each.
 | Fixed now, small, with a test that fails without it | 1 | ISS-0092: iOS left a deleted rider's personal bests |
 | Kept, real and user-visible, retitled and linked | 1 | ISS-0106: the Android paywall shows made-up prices when products fail to load (PHASE-020) |
 | Declined: true, but no user would notice | 4 | ISS-0099, 0101, 0103, 0104 |
-| Question for Edwin | 1 | ISS-0090: raise the iOS minimum to 18 for `#Index`? Recommendation: no |
+| Question for the owner | 1 | ISS-0090: raise the iOS minimum to 18 for `#Index`? Recommendation: no |
 
 One new issue was found while checking, and filed: ISS-0482, a ride whose Strava upload was interrupted is never uploaded again (iOS).
 
@@ -45,7 +45,7 @@ One new issue was found while checking, and filed: ISS-0482, a ride whose Strava
 
 ## The other 80, 2026-09-18
 
-Eight read-only reviewers checked ten issues each: 256 seconds, about 760k tokens in total. That ran as a Workflow, which Edwin had not asked for by that tool's name. The work and its cost were what eight reviewer agents would have been, and he was told. Evidence was spot-checked on four of the already-fixed issues. Ten table rows were misaligned, because a `|` inside evidence split their cells. Those notes were caught by a scan and rewritten by hand. Committed as your-trainer `50cb082d`.
+Eight read-only reviewers checked ten issues each: 256 seconds, about 760k tokens in total. That ran as a Workflow, a tool that had not been named in the request. The work and its cost were what eight reviewer agents would have been, and this was reported. Evidence was spot-checked on four of the already-fixed issues. Ten table rows were misaligned, because a `|` inside evidence split their cells. Those notes were caught by a scan and rewritten by hand. Committed as your-trainer `50cb082d`.
 
 | End state | Count |
 |---|---|
@@ -53,7 +53,7 @@ Eight read-only reviewers checked ten issues each: 256 seconds, about 760k token
 | Declined: nobody would notice | 3 |
 | Real, kept, with what a user notices and the feature it belongs to | 29, plus ISS-0399, whose code is fixed but which awaits TASK-0881's simulator check |
 | Real and small, fix recorded and not yet made | 17 |
-| Question for Edwin, with a recommendation | 14 |
+| Question for the owner, with a recommendation | 14 |
 
 **These differ from the March batch.** Only 20% were stale, against 80% of March's. Newer issues are mostly real, because they were filed recently and against code that has not moved since. So from here the cost is the fixing and the deciding, not the checking. That is what the next legs should expect.
 
@@ -61,7 +61,7 @@ Eight read-only reviewers checked ten issues each: 256 seconds, about 760k token
 
 ## Decisions, 2026-09-18, and the count after
 
-Edwin took all fifteen recommendations ("Take your recommendations"), committed as your-trainer `4b04f41d`. Each issue records its decision under "Decided":
+Decided 2026-09-18: all fifteen recommendations are followed, committed as your-trainer `4b04f41d`. Each issue records its decision under "Decided":
 - **Closed:** ISS-0090 (the iOS minimum stays at 17), 0304, 0327, 0413, and 0286 (deferred until the library passes about 200 workouts).
 - **Done at once:** ISS-0437 and ISS-0422.
 - **Become fixes:** ISS-0248, 0277 and 0287, added to the work order [[your-trainer#ISS-0484]] (commit `b9759767`), which now lists fifteen small fixes.

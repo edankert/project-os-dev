@@ -8,7 +8,7 @@ phase: "[[PHASE-999]]"
 owner: user:edwin
 created: 2026-09-25
 updated: 2026-09-25
-source: ["[[ISS-0086-Sheet-Step-Numbers-Do-Not-Match-Procedure-Prose]]", "Edwin, 2026-09-25: 'go for option 1'"]
+source: ["[[ISS-0086-Sheet-Step-Numbers-Do-Not-Match-Procedure-Prose]]", "Chat, 2026-09-25, choice of option 1"]
 parent: "[[ISS-0086-Sheet-Step-Numbers-Do-Not-Match-Procedure-Prose]]"
 effort: S
 due: ""
@@ -36,4 +36,4 @@ tests: ["[[TST-0023]]", "[[TST-0011]]"]
 ## Notes
 The last step, handing the cockpit half over, is ISS-0086's to finish: the issue carries the handoff text and stays open until the walk page shows the same numbers and both land in one sync. This task's own change is complete.
 
-Option 1 of ISS-0086, chosen by Edwin on 2026-09-25. The cockpit keeps its own progress count ("Step 1 of 4", FEAT-0151 criterion B3) separate from the step number.
+Option 1 of ISS-0086, decided on 2026-09-25. The cockpit keeps its own progress count ("Step 1 of 4", FEAT-0151 criterion B3) separate from the step number.

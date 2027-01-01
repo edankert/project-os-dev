@@ -8,7 +8,7 @@ phase: "[[PHASE-0007]]"
 owner: user:edwin
 created: 2026-09-18
 updated: 2026-09-19
-source: ["your-trainer ISS-0414, decided by Edwin on 2026-09-18: 'Take your recommendations'"]
+source: ["your-trainer ISS-0414, decided 2026-09-18 as recommended"]
 reported_by: user:edwin
 question: ""
 severity: medium
@@ -26,7 +26,7 @@ A walker can be shown a check as settled that no longer holds. TESTING.md routes
 
 ## Decided
 
-Edwin chose option 2 on 2026-09-18. **When a change overlaps a regression check whose claim describes current behaviour, split the check in two:**
+Decided 2026-09-18: option 2. **When a change overlaps a regression check whose claim describes current behaviour, split the check in two:**
 - a regression check that keeps only the defect's own assertion;
 - a feature check for the behaviour, which a change can invalidate.
 

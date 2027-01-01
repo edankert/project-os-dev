@@ -8,7 +8,7 @@ phase: "[[PHASE-0009]]"
 owner: unassigned
 created: 2026-09-26
 updated: 2026-09-26
-source: ["ADR-0048 (proposed), from Edwin's question on 2026-09-26 and the your-trainer time review"]
+source: ["ADR-0048 (proposed), from the owner's question on 2026-09-26 and the your-trainer time review"]
 reported_by: agent
 question: ""
 severity: high

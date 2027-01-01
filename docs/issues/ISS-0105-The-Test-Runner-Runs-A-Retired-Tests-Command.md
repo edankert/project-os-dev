@@ -8,7 +8,7 @@ phase: ""
 owner: user:edwin
 created: 2026-10-06
 updated: 2026-10-06
-source: ["project-os-deck, 2026-10-06: the pre-push hook refused a push of 144 commits because retired TST-0061 still named a deleted file; Edwin: 'fix the runner upstream in project-os'"]
+source: ["project-os-deck, 2026-10-06: the pre-push hook refused a push of 144 commits because retired TST-0061 still named a deleted file; decided: the runner is fixed in project-os"]
 reported_by: user:edwin
 question: ""
 severity: medium

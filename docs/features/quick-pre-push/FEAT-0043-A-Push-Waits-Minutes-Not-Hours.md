@@ -8,7 +8,7 @@ phase: ""
 owner: user:edwin
 created: 2026-10-22
 updated: 2026-10-22
-source: ["Edwin, 2026-10-22, after your-trainer's push was refused at 2.5 hours: 'We cannot be held hostage to the testing frameworks and the tests, can you fix this?'", "Edwin, 2026-10-22: 'Can you build the suggested implementation to make sure pushing doesn't take this long in the future?'"]
+source: ["Chat, 2026-10-22, after your-trainer's push was refused at 2.5 hours", "Chat, 2026-10-22, go-ahead to build the proposed way to keep pushes short"]
 goal: "In every project-os repo, the pre-push hook finishes within a time budget the repo sets, 15 minutes by default; it runs the suites the repo declares instead of every note's command; and it refuses a push only when a test that needs nothing outside the commit fails. CI on GitHub stays the full verdict."
 requirements: []
 tasks: ["[[TASK-0217]]", "[[TASK-0218]]", "[[TASK-0219]]"]

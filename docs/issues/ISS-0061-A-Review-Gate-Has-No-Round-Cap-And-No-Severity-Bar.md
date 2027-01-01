@@ -9,7 +9,7 @@ severity: medium
 owner: user:edwin
 created: 2026-09-10
 updated: "2026-09-10"
-source: ["Edwin, 2026-09-10: 'another review cycle seems to be going on forever'"]
+source: ["Chat, 2026-09-10, on a review that kept starting new rounds"]
 component: docs
 parent: ""
 related: ["[[ADR-0028-A-Review-Gate-Runs-Two-Rounds]]", "[[ISS-0062-A-Reviews-Round-Count-Is-Recorded-Nowhere]]", "[[ISS-0033-Prune-Deletes-Entries-Whose-Notes-Cannot-Replace-Them]]", "[[ISS-0034-Cockpit-Features-Done-Still-Short-And-The-Suite-Does-Not-Guard-Either-Fix]]", "[[ISS-0035-Metric-Fix-Missed-The-Bundled-Validators-And-The-Notes-Still-Describe-Round-Two]]", "[[ISS-0036-Round-Four-Engineering-Resolved-Record-Still-Misstates-It]]", "[[ISS-0037-Round-Five-Corrections-Landed-On-One-Note-Of-Two]]", "[[ISS-0038-The-Seventeen-Names-Fourteen-Files-That-Do-Supply-Titles]]", "[[ISS-0039-The-Restatement-Reached-Three-Surfaces-Of-Four]]", "[[ADR-0026-When-A-Drift-Sweep-Stops]]"]
@@ -22,8 +22,8 @@ tests: []
 
 The independent-review gate has no round cap and no severity bar, so a reviewer's smallest true observation holds a terminal status shut for another full round. One change here was reviewed eight times, and rounds four through seven found no code defect at all — each blocked on a stale number in a note. The person waiting on the work sees a review that does not end.
 
-> [!quote] As reported — 2026-09-10 (user:edwin)
-> At the moment, I notice that another review cycle seems to be going on forever.
+> [!note] Reported — 2026-09-10
+> A review was again running round after round with no end in sight.
 
 ## Repro
 

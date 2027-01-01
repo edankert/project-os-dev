@@ -40,7 +40,7 @@ Both scripts pass in the template, and the template's CI goes green.
 
 ## Next Actions
 
-- [x] Edwin decides each question in the frontmatter. On 2026-10-21 he said "fix the issue and then push project-os-dev", after the recommendation to cut words and reword the filing bar.
+- [x] The owner decides each question in the frontmatter. Decided 2026-10-21, on the recommendation to cut words and reword the filing bar: make the fix, then push project-os-dev.
 - [x] Apply the decisions in the template, run `tools/scripts/test-word-budgets.sh` and `tools/scripts/test-review-budget.sh`, and set this issue to `fixed`.
 
 ## Resolution

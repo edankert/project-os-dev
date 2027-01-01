@@ -47,4 +47,4 @@ Since July the layer set has grown a distribution story: `extensions/catalog.jso
 - [ ] Decide (see `question:` in the frontmatter).
 - [ ] Measure first: count how many of the twelve repos currently carry a local edit to a `template`-owned path, and how often a sync reports one for hand-merge. If that number is near zero the problem is theoretical and this should be declined.
 - [ ] Settle the interaction with [[REQ-0027-Every-Normative-Rule-Is-Stated-Once]] before designing anything. An overlay that adds a rule is fine; an overlay that contradicts the template's copy means two files state the rule and the reader has to know the precedence to know which is live.
-- [x] Triaged by Edwin on 2026-09-22 and parked in [[PHASE-999-Parking-Lot|PHASE-999]]. Deferred means still wanted: the `question:` above is the decision re-adoption has to make, not one that is waiting on anyone now.
+- [x] Triaged by the owner on 2026-09-22 and parked in [[PHASE-999-Parking-Lot|PHASE-999]]. Deferred means still wanted: the `question:` above is the decision re-adoption has to make, not one that is waiting on anyone now.

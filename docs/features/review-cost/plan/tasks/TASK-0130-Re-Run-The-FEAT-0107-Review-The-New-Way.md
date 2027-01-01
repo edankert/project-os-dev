@@ -51,7 +51,7 @@ tests: []
 
 **Attempt 2 is running**: same worktree with `docs/` reset to the commit, so the first review's notes are gone, and the same brief. Its result goes to `replay-2-result.json` in the scratchpad.
 
-**Next:** record attempt 2. If it still misses ISS-0462, stop and report to Edwin; the goal allows two retries, and a second retry must not be spent on a guess. Then copy the updated skill, `review-packet.py` and `test-review-packet.sh` to your-trainer and project-os-cockpit, commit all three repos by named paths, and close TASK-0127, TASK-0128 and TASK-0130. Remove the worktree with `git -C ~/Dev/repos/your-trainer worktree remove --force <path>`.
+**Next:** record attempt 2. If it still misses ISS-0462, stop and report to the owner; the goal allows two retries, and a second retry must not be spent on a guess. Then copy the updated skill, `review-packet.py` and `test-review-packet.sh` to your-trainer and project-os-cockpit, commit all three repos by named paths, and close TASK-0127, TASK-0128 and TASK-0130. Remove the worktree with `git -C ~/Dev/repos/your-trainer worktree remove --force <path>`.
 
 **Not mine, left alone:** project-os-cockpit's focus is TASK-0631, another session's guided-walk work, with many uncommitted files. Only the files this goal changed are touched there.
 
@@ -63,19 +63,19 @@ Same worktree with `docs/` reset, packet with Scope, skill with per-part verdict
 - **ISS-0463 missed.** Claim 5 was marked "holds on Android" after checking a trainer that is data-only before the test starts. It never tried one that becomes data-only partway through. It found a different, iOS-only defect in the same test instead.
 - **ISS-0466 found**, as in attempt 1: all six write guards removed, tests still pass. It also found that removing the refusal wiring (`deliverControlPointResponse`) leaves the tests passing.
 
-**Each attempt found one of the two blocking defects, so both fail the pass rule.** Neither ran out of budget; each stopped once every claim had a verdict. The misses were depth on one claim, not a missing claim. Stopped here for Edwin's decision, as the handoff said.
+**Each attempt found one of the two blocking defects, so both fail the pass rule.** Neither ran out of budget; each stopped once every claim had a verdict. The misses were depth on one claim, not a missing claim. Stopped here for the owner's decision, as the handoff said.
 
-**Whether the missed defects should be found** (Edwin, 2026-09-18: "is it actually an issue or is it more a statement?"):
+**Whether the missed defects should be found** (assessed 2026-09-18: is each one a real issue or only an observation?):
 - ISS-0463 is a real defect on the bike the phase exists for. Paul's 800IC claims control in its feature bits and then refuses writes, so it becomes data-only partway through a compatibility test, and its control rows record FAIL instead of N/A. A review must catch this class.
 - ISS-0462 is real but minor. TASK-0823 ticked "Both platforms apply the absence after the read" and Android did not. The effect needs a bike with no Control Point at all, which the note calls rare and no known rider has. Such a bike behaves as it did before the feature, with writes failing quietly. It is a claim wider than the code, cheap to fix, and not a rider-facing regression; its `severity: high` overstates it.
 
 ## Options 1 and 2, first comparison (void: the skill carried the answers)
 
-Edwin, 2026-09-18: "Try option 1 and option 2 and see which one results in the best outcome." Option 1 means the reviewer spends its leftover budget attacking claims it marked *holds*. Option 2 means two reviewers run in parallel and their findings are combined. Four runs, each in its own worktree at `a5425c6e^`: option 1 twice (o1a, o1b), and one option 2 pair (o2a, o2b).
+Decided 2026-09-18: both options are tried and the better result wins. Option 1 means the reviewer spends its leftover budget attacking claims it marked *holds*. Option 2 means two reviewers run in parallel and their findings are combined. Four runs, each in its own worktree at `a5425c6e^`: option 1 twice (o1a, o1b), and one option 2 pair (o2a, o2b).
 
 **The comparison is void for ISS-0462 and ISS-0466.** Run o1a reported that the skill's own text named FEAT-0107's findings. The per-part example added after attempt 1 described the iOS mock gap and the missed Android detection source. The "Why this exists" paragraph said FEAT-0107's review found its main defect by deleting the write guards. So attempt 2 and all four runs could read the ISS-0462 answer, and every run, attempt 1 included, could read the ISS-0466 answer. Only ISS-0463 was a clean measure: attempt 1 found it; attempt 2, o2a and o2b missed it; o1a ran short of budget before checking it; o1b found it. The examples are now removed from the skill and the packet script, the worktrees were recreated, and the comparison is running again.
 
-**A real defect the old review missed, found by all four runs.** On Android, `onReRequestControl` in `BluetoothManager.kt` is declared and invoked but never assigned, and it is still unassigned at your-trainer HEAD on 2026-09-18. So the app never asks a trainer for control again after a refusal or a "control lost" status (0xFF), while iOS does. A drivable trainer that briefly loses control collects three refusals, is marked data-only, and is not written to for the rest of the connection. That is the failure FEAT-0107's own design-review correction was written to prevent. No your-trainer issue records it. Reported to Edwin, not filed, because FEAT-0107 is his in-flight work.
+**A real defect the old review missed, found by all four runs.** On Android, `onReRequestControl` in `BluetoothManager.kt` is declared and invoked but never assigned, and it is still unassigned at your-trainer HEAD on 2026-09-18. So the app never asks a trainer for control again after a refusal or a "control lost" status (0xFF), while iOS does. A drivable trainer that briefly loses control collects three refusals, is marked data-only, and is not written to for the rest of the connection. That is the failure FEAT-0107's own design-review correction was written to prevent. No your-trainer issue records it. Reported to the owner, not filed, because FEAT-0107 is his in-flight work.
 
 ## Options 1 and 2, clean comparison
 
@@ -97,7 +97,7 @@ The skill no longer names FEAT-0107's findings, and each run had a fresh worktre
 - **Every clean run found at least one serious defect the old review did not**, the Android re-request gap, at a third of the old review's context.
 
 ## Done, 2026-09-18
-**Outcome.** The pass rule as first written (one new-style run finds ISS-0462 and ISS-0463 within the budget) was not met by any single run. Edwin assessed the two misses on 2026-09-18. ISS-0463 is a real defect on the bike the phase exists for. ISS-0462 is real but minor: a ticked criterion wider than the code, on a bike class no rider is known to have. He then chose to run two reviewers per packet (option 2), which in the clean comparison found ISS-0463, ISS-0466 and the unrecorded Android re-request defect. It missed ISS-0462, at 10.1M context tokens against the old review's 16.3M. Four lessons are recorded above:
+**Outcome.** The pass rule as first written (one new-style run finds ISS-0462 and ISS-0463 within the budget) was not met by any single run. The two misses were assessed on 2026-09-18. ISS-0463 is a real defect on the bike the phase exists for. ISS-0462 is real but minor: a ticked criterion wider than the code, on a bike class no rider is known to have. Decided after that: two reviewers per packet (option 2), which in the clean comparison found ISS-0463, ISS-0466 and the unrecorded Android re-request defect. It missed ISS-0462, at 10.1M context tokens against the old review's 16.3M. Four lessons are recorded above:
 - a warning to finish acts as the budget;
 - single runs vary more than options differ;
 - *holds* verdicts need evidence;

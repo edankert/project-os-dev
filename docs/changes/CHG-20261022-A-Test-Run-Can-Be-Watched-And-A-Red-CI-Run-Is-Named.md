@@ -61,7 +61,7 @@ What changed for someone using a synced repo:
 
 ## Follow-ups
 
-- [x] Release the cockpit into the template's `tools/cockpit/`: project-os e001738, on Edwin's word on 2026-10-22. It also carries FEAT-0157 and FEAT-0159, whose walks are still owed. The template was pushed, its CI is green, and every repo under ~/Dev/repos took the sync that day; their CLAUDE.md files list TEST-RUNS.md.
+- [x] Release the cockpit into the template's `tools/cockpit/`: project-os e001738, approved 2026-10-22. It also carries FEAT-0157 and FEAT-0159, whose walks are still owed. The template was pushed, its CI is green, and every repo under ~/Dev/repos took the sync that day; their CLAUDE.md files list TEST-RUNS.md.
 - [ ] `npm run build` in project-os-cockpit's `desktop/` at the next restart of the desktop app; until then the cockpit's stale-build test fails.
 - [ ] Walk TST-0051 on a scratch branch.
 - [ ] Run your-trainer's `android-tests.yml` and `ios-tests.yml` tests through `run-tests.py`, then add the upload step. They call `./gradlew` and `xcodebuild` directly, so today there is no run file to upload. Their latest runs, and link-check's, have been red on cc90d5a since 2026-10-17 and 2026-10-19.

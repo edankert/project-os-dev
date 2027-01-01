@@ -22,7 +22,7 @@ tests: []
 
 A procedure step tagged `TST-0401.1` may quote any line of TST-0401's `## Expect` section, including the one that belongs to step 3. The validator compares the quote against the check's Expect lines as a **set**, so swapping two of them changes nothing it can see. A walker then reads, at step 1, the thing that should be observed at step 3, ticks it, and the ledger records a pass on TST-0401.
 
-> [!quote] As reported — 2026-09-14 (model:claude-opus-5, independent review of PHASE-0005)
+> [!note] Reported — 2026-09-14 (model:claude-opus-5, independent review of PHASE-0005)
 > **A quote may come from any `## Expect` line of the cited check, not the cited step's.** Swapping the quotes on `TST-0401.1` and `TST-0401.3` passes (`.../scratchpad/wrongline`, exit 0). Rule 9's letter allows it; its justification ("a tick ... stands as a verdict on the check itself") assumes otherwise.
 
 ## Repro
@@ -45,14 +45,14 @@ Neither. Rule 9 says the line "quotes one line of the check's own `## Expect` se
 2. **Require each of a check's Expect lines to be quoted exactly once across the procedure.** Catches the swap, costs nothing when a check has one assertion, and refuses a procedure that quotes one assertion twice for two different steps — which may be legitimate.
 3. **Number a check's Expect lines** and tag them `TST-0401.1e3`. A new field shape on 581 notes in the largest consumer, for a defect nobody has hit.
 
-Option 2 is the one worth costing. It is Edwin's call, and nothing is blocked while it waits: the procedures that would exercise it are your-trainer's TASK-0906 and none is written yet.
+Option 2 is the one worth costing. It is the owner's call, and nothing is blocked while it waits: the procedures that would exercise it are your-trainer's TASK-0906 and none is written yet.
 
 ## Next Actions
 
 - [ ] Decide between the three options above, or a fourth.
 - [ ] If option 2: measure how many of your-trainer's 39 owed checks state more Expect lines than their procedure would naturally quote.
 
-## Checked against the template, 2026-09-18: a question for Edwin
+## Checked against the template, 2026-09-18: a question for the owner
 
 `walk-sheet.py` checks the quote against all of the check's Expect lines; TESTING.md says only that it quotes one line of the check's own Expect section.
 
@@ -60,4 +60,4 @@ Checked as part of FEAT-0036 (TASK-0140).
 
 ## Answered and fixed, 2026-09-18
 
-Edwin, 2026-09-18: as recommended. Template 7595361: TESTING.md rule 9 says a quoted Expect line proves the words are the check's own, and the tag says which step. `walk-sheet.py` is unchanged.
+Decided 2026-09-18: as recommended. Template 7595361: TESTING.md rule 9 says a quoted Expect line proves the words are the check's own, and the tag says which step. `walk-sheet.py` is unchanged.

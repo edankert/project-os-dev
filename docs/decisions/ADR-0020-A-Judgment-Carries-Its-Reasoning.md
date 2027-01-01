@@ -7,7 +7,7 @@ status: accepted
 owner: user:edwin
 created: 2026-08-12
 updated: 2026-08-12
-source: ["Edwin 2026-08-12, opening ADR-0010 in project-os-cockpit to decide it: 'this is not as straight forward as simply accepting, it asks questions but I cannot answer these or provide additional comments in the tool'", "Measured 2026-08-12 across six write paths in project-os-cockpit"]
+source: ["Chat, 2026-08-12, on ADR-0010 in project-os-cockpit: it asks questions, and the tool gave no place to answer or comment", "Measured 2026-08-12 across six write paths in project-os-cockpit"]
 decision: "Every human-owned verb may carry an optional note, appended to the decided note under one `## Decision record` heading as a dated, attributed Obsidian callout. A decision note may carry an `## Acceptance` section whose criteria are its open threads, tickable one at a time with evidence."
 context: "A project-os tool could record THAT a human decided and never WHY: of six write paths, exactly one carried the person's own words and only onto a checkbox line."
 alternatives:

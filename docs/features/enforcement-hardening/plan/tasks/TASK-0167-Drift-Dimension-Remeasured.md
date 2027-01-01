@@ -8,7 +8,7 @@ phase: "[[PHASE-0003]]"
 owner: user:edwin
 created: 2026-09-25
 updated: 2026-09-25
-source: ["Edwin, 2026-09-25: 'Complete and test PHASE-0003 fully'"]
+source: ["Chat, 2026-09-25, on finishing and testing all of PHASE-0003"]
 parent: "[[ISS-0052-Three-More-Drift-Classes-Should-Be-Checks]]"
 effort: M
 due: ""
@@ -38,4 +38,4 @@ waiver_expires: 2026-12-25
 
 For indexes and fields, the checks find everything the passes found and more, in milliseconds on every commit; those two classes no longer need a sweep. For citations they find a small part: most of the 22 were a quote that does not say what the citing file claims, or a bare `ADR-####` that means a different decision, which only reading can judge. Together with the README trigger-list copies (the fifth class, decided "no") and rules restated in two files (ISS-0048's class, RULE-ONCE declined), the sweep's remaining work is reading for meaning.
 
-**Recommendation.** The drift dimension keeps its cadence slot (release-prep and grooming, ADR-0026), with a narrower brief: skip what INDEX-COVERAGE, FIELD-UNDOCUMENTED, CITATION and BASE-STATUS report, and read for citations that misquote, restated rules and README copies. That cuts a pass's reading without dropping the classes only a reader finds. Changing the docs-audit skill's brief is Edwin's call and is not done here.
+**Recommendation.** The drift dimension keeps its cadence slot (release-prep and grooming, ADR-0026), with a narrower brief: skip what INDEX-COVERAGE, FIELD-UNDOCUMENTED, CITATION and BASE-STATUS report, and read for citations that misquote, restated rules and README copies. That cuts a pass's reading without dropping the classes only a reader finds. Changing the docs-audit skill's brief is the owner's call and is not done here.

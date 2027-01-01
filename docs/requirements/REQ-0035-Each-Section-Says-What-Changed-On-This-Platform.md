@@ -12,7 +12,7 @@ phase: "[[PHASE-0010-The-Release-Test-Reads-In-Short-Lines]]"
 owner: user:edwin
 created: 2026-09-27
 updated: 2026-09-27
-source: ["Edwin, 2026-09-27: approval of the release test page example", "[[ADR-0050-The-Walk-Becomes-The-Release-Test-And-Its-Expected-Results-Live-In-The-Checks]] (D3)", "Edwin, 2026-09-27, approving REQ-0033 to REQ-0037: 'approved, start stage 2'"]
+source: ["Chat, 2026-09-27, approval of the release test page example", "[[ADR-0050-The-Walk-Becomes-The-Release-Test-And-Its-Expected-Results-Live-In-The-Checks]] (D3)", "Chat, 2026-09-27, approval of REQ-0033 to REQ-0037 and the start of stage 2"]
 priority: high
 scope: "docs/__templates__/change.md, SCHEMAS.md, the generator, TESTING.md"
 acceptance:

@@ -18,9 +18,9 @@ related: ["[[PHASE-0007-Reviews-That-Fix-And-A-Backlog-That-Is-True]]"]
 4. **project-os-dev** (37), starting with ISS-0033 to ISS-0039.
 5. **project-os-cockpit** (35), starting with ISS-0268, ISS-0307 and ISS-0301.
 6. **your-sudoku** (17), **project-os-deck** (17) and **articles** (3).
-7. **One question list per repo**, handed to Edwin when that repo's leg ends.
+7. **One question list per repo**, handed to the owner when that repo's leg ends.
 8. **Measure again** after each leg, and update the reference note.
 
-A fix during the cleanup is small and in one place, with a test that fails without it. Anything bigger is kept, with a plain title and a link to its feature (Edwin, 2026-09-18).
+A fix during the cleanup is small and in one place, with a test that fails without it. Anything bigger is kept, with a plain title and a link to its feature (the owner, 2026-09-18).
 
 A leg does not open a new phase in its repo. It is a task in that repo's standing phase for its record, per the cockpit's ISS-0077 rule.

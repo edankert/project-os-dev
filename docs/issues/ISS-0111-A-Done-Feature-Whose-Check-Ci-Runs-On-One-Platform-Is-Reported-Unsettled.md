@@ -8,7 +8,7 @@ phase: ""
 owner: user:edwin
 created: 2026-10-24
 updated: 2026-10-24
-source: ["your-trainer PHASE-021 close-out, 2026-10-24: FEAT-0110 and FEAT-0112 drew VERIFY-ACCEPTANCE for TST-0652, TST-0654, TST-0655 and TST-0657, which release-test.py counts as automated", "Edwin, 2026-10-24: '2. fix the checks in project-os-dev'"]
+source: ["your-trainer PHASE-021 close-out, 2026-10-24: FEAT-0110 and FEAT-0112 drew VERIFY-ACCEPTANCE for TST-0652, TST-0654, TST-0655 and TST-0657, which release-test.py counts as automated", "Chat, 2026-10-24, on fixing the checks in project-os-dev"]
 reported_by: agent
 question: ""
 severity: medium

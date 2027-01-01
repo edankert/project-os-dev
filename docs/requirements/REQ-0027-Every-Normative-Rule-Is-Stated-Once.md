@@ -48,8 +48,8 @@ This widens [[REQ-0018-State-Rules-Stated-Once|REQ-0018]] from state and transit
 
 **2026-09-04, criterion 1 narrowed by user:edwin (the owner).** It read "every normative rule has exactly one home file; every other document links to it rather than restating it". It now reads: no rule is stated in two places that *disagree*.
 
-> [!quote] As decided — 2026-09-04 (user:edwin)
-> How can we complete REQ-0027, do these duplicate rules contradict, if they do, that is definitely worth fixing if they don't then I am happy leaving them.
+> [!note] Decided — 2026-09-04 (user:edwin)
+> To complete REQ-0027, duplicate rules that contradict each other are fixed. Duplicates that agree may stay.
 
 Why the original could not be satisfied: it is an absolute over a corpus that keeps changing, so it has the same shape as the quiescence rule [[ADR-0026-When-A-Drift-Sweep-Stops|ADR-0026]] removed — twelve sweep passes fixed 124 restatements and the count never reached zero. An independent review on 2026-09-04 correctly refused a first attempt to tick it, because the residue on [[ISS-0048-Thirty-Six-Rules-Are-Still-Stated-In-More-Than-One-File|ISS-0048]] listed rules still stated twice.
 

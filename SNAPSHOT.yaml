@@ -46,19 +46,19 @@ counters:
 focus:
   task: ""
   feature: "FEAT-0045"
-  # 2026-12-29, later: FEAT-0046 is the focus: Edwin can talk to the main session at any time while helpers work (step 1 of the main-agent proposal, for all projects). TASK-0241 to TASK-0243 are done (project-os 1da37df, not pushed). FEAT-0046 stays doing: TST-0060, the review and the sync are open. It ends at a local commit in project-os and here; the sync waits for his word, after he has seen FEAT-0045's return times.
-  # 2026-12-29: Edwin asked that agents say when he is needed again, and to build the first version. TASK-0239 and TASK-0240 are done (project-os ff8b5ab, synced here, not pushed). FEAT-0045 waits on his TST-0054 and the independent review. The cockpit's half is project-os-cockpit FEAT-0189. FEAT-0044 stays doing until the TST-0053 walk and its review.
+  # 2026-12-29, later: FEAT-0046 is the focus: the owner can talk to the main session at any time while helpers work (step 1 of the main-agent proposal, for all projects). TASK-0241 to TASK-0243 are done (project-os 1da37df, not pushed). FEAT-0046 stays doing: TST-0060, the review and the sync are open. It ends at a local commit in project-os and here; the sync waits for the owner's approval, once FEAT-0045's return times have been looked at.
+  # 2026-12-29: agents say when the owner is needed again, and the first version is built. TASK-0239 and TASK-0240 are done (project-os ff8b5ab, synced here, not pushed). FEAT-0045 waits on the owner's TST-0054 and the independent review. The cockpit's half is project-os-cockpit FEAT-0189. FEAT-0044 stays doing until the TST-0053 walk and its review.
   # 2026-12-19, newest: TASK-0235, TASK-0236 and TASK-0237 are done, in project-os 306770c, 67c5243 and 81d8a86 (green run 50515911914), and synced here. The Supernote repos hold the template's validator.
-  # 2026-12-19, last: TASK-0234 is done in project-os e4ad1d8 and synced here: after a rule's date an old finding warns and a new finding is an error (Edwin: "new findings need to be addressed"), and the old ones are listed in tools/GRANDFATHERED.yaml.
-  # 2026-12-19, later: FEAT-0044 is built in project-os a2092db..9119609, pushed with green CI in both jobs, and synced here. Edwin decided the three open points the same day: a rule past its date is an error only under validate-docs.sh --release (TASK-0231, ADR-0011 amended), the pre-push hook refuses a commit that fails the docs checks (TASK-0226), and CI runs a failing test a second time (TASK-0227; REQ-0040 and ADR-0025 amended). TASK-0230 to TASK-0233 are done. TASK-0225 to TASK-0229 stay doing until the TST-0053 walk; then the independent review. The other repos get the changes at their next template sync.
-  # 2026-12-19: FEAT-0044 is the focus: a red validate-docs run should mean the pushed code is broken, and say whether the docs or the tests failed. TASK-0225 (the weekly link check) is doing. Before TASK-0226 and TASK-0227 are built, Edwin decides how REQ-0040 changes (see the feature note, Open questions). FEAT-0043 still waits for its independent review.
+  # 2026-12-19, last: TASK-0234 is done in project-os e4ad1d8 and synced here: after a rule's date an old finding warns and a new finding is an error (decided: a new finding must be fixed), and the old ones are listed in tools/GRANDFATHERED.yaml.
+  # 2026-12-19, later: FEAT-0044 is built in project-os a2092db..9119609, pushed with green CI in both jobs, and synced here. The three open points were decided the same day: a rule past its date is an error only under validate-docs.sh --release (TASK-0231, ADR-0011 amended), the pre-push hook refuses a commit that fails the docs checks (TASK-0226), and CI runs a failing test a second time (TASK-0227; REQ-0040 and ADR-0025 amended). TASK-0230 to TASK-0233 are done. TASK-0225 to TASK-0229 stay doing until the TST-0053 walk; then the independent review. The other repos get the changes at their next template sync.
+  # 2026-12-19: FEAT-0044 is the focus: a red validate-docs run should mean the pushed code is broken, and say whether the docs or the tests failed. TASK-0225 (the weekly link check) is doing. Before TASK-0226 and TASK-0227 are built, the owner decides how REQ-0040 changes (see the feature note, Open questions). FEAT-0043 still waits for its independent review.
   phase: ""
   issue: ""
   # 2026-10-22, later: FEAT-0043 is the focus and built (project-os ad7b307, synced here and into your-trainer); left: its independent review. The pre-push run uses declared suites, keeps to a 15-minute budget, skips needs: [network] checks, and counts exit 75 as unrunnable (TASK-0217 to TASK-0219), after your-trainer's push took 2.5 hours and was refused. FEAT-0042 waits for its TST-0051 walk and review.
-  # 2026-10-22: FEAT-0042 was the focus and is built: TASK-0211 to TASK-0215 done in project-os 7aafe6c..6f31c4f, synced here; TASK-0216 done: built in project-os-cockpit (FEAT-0161) and released into the template in project-os e001738, which is pushed with green CI and synced into every repo under ~/Dev/repos. Left: the TST-0051 walk and the independent review. FEAT-0041 waits for Edwin's TST-0047 walk.
+  # 2026-10-22: FEAT-0042 was the focus and is built: TASK-0211 to TASK-0215 done in project-os 7aafe6c..6f31c4f, synced here; TASK-0216 done: built in project-os-cockpit (FEAT-0161) and released into the template in project-os e001738, which is pushed with green CI and synced into every repo under ~/Dev/repos. Left: the TST-0051 walk and the independent review. FEAT-0041 waits for the owner's TST-0047 walk.
   # 2026-10-21: TASK-0205 (ISS-0108) and TASK-0206 (ISS-0109) are done in project-os a76657d, for your-trainer TASK-1127: a command per platform, hand steps, the budget line, the ride script and its import. Not synced anywhere yet; both issues stay open for what is left (CHG-20261021).
-  # 2026-10-14: FEAT-0041 is built: TASK-0198 to TASK-0203 done, in project-os 96cfc97, 1e09218 and 5307fd6, synced here and into project-os-cockpit (032a6f8). It waits for Edwin's TST-0047 walk, after cockpit FEAT-0157 is built (Edwin: implement the rest of PHASE-046 first, then test), and then its independent review. Not pushed.
-  note: "2026-09-27: PHASE-0010 carries out the release test redesign Edwin approved (ADR-0050). TASK-0187, the rename, is done in the project-os template (not pushed, not synced anywhere). Stage 2 is done: TASK-0188 (Expect lines marked per platform), TASK-0189 (procedure groups with a start line) and TASK-0191 (what changed per section and platform), in the template, not pushed. Stage 3 is done: TASK-0190 (the section page and its JSON, TESTING.md rule 10) and TASK-0194 (the procedure skill). Stage 4 is done: TASK-0192 (the length check, a warning) and TASK-0193 (the release-test-prep skill). Stage 5 is done: the template is synced to project-os-cockpit and your-trainer, each with its own renames (cockpit TASK-0639, your-trainer TASK-0979), and the cockpit's release test page is built (stage 6, FEAT-0155). TASK-0195 stays doing for the Equipment pilot (stage 7, your-trainer TASK-0975). The section word budget waits for the pilot (REQ-0036). PHASE-0009 stays active for its one waiting exit criterion. Open elsewhere: the cockpit's SNAPSHOT.yaml declares items.releases twice."
+  # 2026-10-14: FEAT-0041 is built: TASK-0198 to TASK-0203 done, in project-os 96cfc97, 1e09218 and 5307fd6, synced here and into project-os-cockpit (032a6f8). It waits for the owner's TST-0047 walk, after cockpit FEAT-0157 is built (decided: the rest of PHASE-046 is built first, then tested), and then its independent review. Not pushed.
+  note: "2026-09-27: PHASE-0010 carries out the release test redesign the owner approved (ADR-0050). TASK-0187, the rename, is done in the project-os template (not pushed, not synced anywhere). Stage 2 is done: TASK-0188 (Expect lines marked per platform), TASK-0189 (procedure groups with a start line) and TASK-0191 (what changed per section and platform), in the template, not pushed. Stage 3 is done: TASK-0190 (the section page and its JSON, TESTING.md rule 10) and TASK-0194 (the procedure skill). Stage 4 is done: TASK-0192 (the length check, a warning) and TASK-0193 (the release-test-prep skill). Stage 5 is done: the template is synced to project-os-cockpit and your-trainer, each with its own renames (cockpit TASK-0639, your-trainer TASK-0979), and the cockpit's release test page is built (stage 6, FEAT-0155). TASK-0195 stays doing for the Equipment pilot (stage 7, your-trainer TASK-0975). The section word budget waits for the pilot (REQ-0036). PHASE-0009 stays active for its one waiting exit criterion. Open elsewhere: the cockpit's SNAPSHOT.yaml declares items.releases twice."
 items:
   # Pruned by retention policy (ADR-0018); the notes remain the archive.
   phases:
@@ -86,7 +86,7 @@ items:
       requirements: [REQ-0032]
       tasks: [TASK-0150, TASK-0151, TASK-0152, TASK-0153, TASK-0154, TASK-0155]
       related: [TST-0021, RISK-0004, FEAT-0021, ISS-0031]
-      note: "Opened 2026-09-21 on Edwin's decision. The code lands in the template (~/Dev/repos/project-os, tools/scripts/rank-notes.py and rank-bench.py) and is dogfooded here; project-os-bench does not implement it, and the overlap with its FEAT-0007 payoff study is recorded in FEAT-0038 rather than as a new item. RISK-0004 carries this phase, so the phase cannot close while that hazard is open — which is what PHASE_RESOLVED intends for a risk."
+      note: "Opened 2026-09-21 on the owner's decision. The code lands in the template (~/Dev/repos/project-os, tools/scripts/rank-notes.py and rank-bench.py) and is dogfooded here; project-os-bench does not implement it, and the overlap with its FEAT-0007 payoff study is recorded in FEAT-0038 rather than as a new item. RISK-0004 carries this phase, so the phase cannot close while that hazard is open — which is what PHASE_RESOLVED intends for a risk."
     PHASE-0007:
       file: docs/phases/PHASE-0007-Reviews-That-Fix-And-A-Backlog-That-Is-True.md
       title: "Reviews that fix, and a backlog that is true"
@@ -154,7 +154,7 @@ items:
       requirements: [REQ-0029, REQ-0031]
       tasks: [TASK-0116, TASK-0117, TASK-0118, TASK-0119, TASK-0120, TASK-0121, TASK-0122, TASK-0123, TASK-0125]
       related: [ADR-0044, ADR-0045, ADR-0029, REQ-0028]
-      note: "Planned 2026-09-14 from Edwin's approved goal wording. Both decisions (ADR-0044, ADR-0045) were ACCEPTED by Edwin 2026-09-14. START ORDER: TASK-0116..0120 first; your-trainer TASK-0900 in parallel; cockpit PHASE-044 once TASK-0119 fixes the format; then sync, your-trainer procedures, end-to-end. Downstream: your-trainer PHASE-024 (FEAT-0120, FEAT-0121) and project-os-cockpit PHASE-044 (FEAT-0150)."
+      note: "Planned 2026-09-14 from the owner's approved goal wording. Both decisions (ADR-0044, ADR-0045) were ACCEPTED by the owner 2026-09-14. START ORDER: TASK-0116..0120 first; your-trainer TASK-0900 in parallel; cockpit PHASE-044 once TASK-0119 fixes the format; then sync, your-trainer procedures, end-to-end. Downstream: your-trainer PHASE-024 (FEAT-0120, FEAT-0121) and project-os-cockpit PHASE-044 (FEAT-0150)."
     PHASE-999:
       file: docs/phases/PHASE-999-Parking-Lot.md
       title: "Parking lot — future and unplanned work"
@@ -174,7 +174,7 @@ items:
       tasks: [TASK-0241, TASK-0242, TASK-0243]
       tests: [TST-0057, TST-0058, TST-0059, TST-0060]
       related: [FEAT-0045, REQ-0026, REQ-0005, ADR-0003, ISS-0056, ISS-0085, ISS-0112]
-      note: "BUILT 2026-12-29 in project-os 1da37df, not pushed or synced; TST-0060 and the review are open. Planned the same day. Edwin chose step 1 of One-Main-Agent-Per-Project-2026-12-29 for all projects at the next sync. No phase: one feature. No push and no sync before his word; one week after the sync the measurement is repeated."
+      note: "BUILT 2026-12-29 in project-os 1da37df, not pushed or synced; TST-0060 and the review are open. Planned the same day. Decided: step 1 of One-Main-Agent-Per-Project-2026-12-29 for all projects at the next sync. No phase: one feature. No push and no sync before the owner approves; one week after the sync the measurement is repeated."
     FEAT-0045:
       file: docs/features/time-until-needed/FEAT-0045-An-Agent-Says-When-It-Will-Need-You-Again.md
       status: doing
@@ -184,7 +184,7 @@ items:
       tasks: [TASK-0239, TASK-0240, TASK-0244, TASK-0245]
       tests: [TST-0054, TST-0055, TST-0056, TST-0061]
       related: [FEAT-0041, FEAT-0042, REQ-0026, RISK-0006]
-      note: "PLANNED 2026-12-29 on Edwin's request ('file it and build the first version'). No phase: one feature. The feature note holds the file contract until ESTIMATES.md exists; project-os-cockpit FEAT-0189 reads it. The one-main-agent mechanism he also asked about is not part of it."
+      note: "PLANNED 2026-12-29 on the owner's request, with a first version to be built. No phase: one feature. The feature note holds the file contract until ESTIMATES.md exists; project-os-cockpit FEAT-0189 reads it. The one-main-agent mechanism raised with it is not part of it."
     FEAT-0044:
       file: docs/features/ci-survives-github/FEAT-0044-CI-Goes-Red-Only-For-A-Real-Failure.md
       status: doing
@@ -194,7 +194,7 @@ items:
       tasks: [TASK-0225, TASK-0226, TASK-0227, TASK-0228, TASK-0229, TASK-0230, TASK-0231, TASK-0232, TASK-0233, TASK-0234, TASK-0235, TASK-0236, TASK-0237]
       tests: [TST-0053]
       related: [FEAT-0042, FEAT-0043, ADR-0025, REQ-0039, REQ-0040, RISK-0009, RISK-0010]
-      note: "STARTED 2026-12-19 on Edwin's request: 'The validate-docs keep failing in all the different repos'. Of about 60 failed validate-docs runs across 16 repos, 4 were documentation rules; the rest were product tests, about 10 of them flaky. All code lands in the template. No phase: one feature. REQ-0040 conflicts with TASK-0226 and TASK-0227 and waits for Edwin's decision."
+      note: "STARTED 2026-12-19 on the owner's request, because validate-docs runs went red across the repos. Of about 60 failed validate-docs runs across 16 repos, 4 were documentation rules; the rest were product tests, about 10 of them flaky. All code lands in the template. No phase: one feature. REQ-0040 conflicts with TASK-0226 and TASK-0227 and waits for the owner's decision."
     FEAT-0043:
       file: docs/features/quick-pre-push/FEAT-0043-A-Push-Waits-Minutes-Not-Hours.md
       status: doing
@@ -204,7 +204,7 @@ items:
       tasks: [TASK-0217, TASK-0218, TASK-0219]
       tests: [TST-0052]
       related: [FEAT-0042, ADR-0025, RISK-0009]
-      note: "STARTED 2026-10-22 on Edwin's request after your-trainer's pre-push ran 132 commands for 2.5 hours and was refused for a simulator crash and an unpublished website: 'We cannot be held hostage to the testing frameworks and the tests'. No phase: one feature."
+      note: "STARTED 2026-10-22 on the owner's request after your-trainer's pre-push ran 132 commands for 2.5 hours and was refused for a simulator crash and an unpublished website. Decided: test tools and tests must not block a push like that. No phase: one feature."
     FEAT-0042:
       file: docs/features/test-progress/FEAT-0042-Test-Runs-And-CI-Results-Can-Be-Seen.md
       status: doing
@@ -214,7 +214,7 @@ items:
       tasks: [TASK-0211, TASK-0212, TASK-0213, TASK-0214, TASK-0215, TASK-0216, TASK-0224, TASK-0221]
       tests: [TST-0048, TST-0049, TST-0050, TST-0051]
       related: [ADR-0025, RISK-0007, RISK-0008, FEAT-0041]
-      note: "STARTED 2026-10-22 on Edwin's request after your-trainer's long pre-push runs and the Gradle processes a timeout left running. Built in one go (Edwin). No phase: one feature (CLAUDE.md phase rule). The Tests page is built in project-os-cockpit and released into the template's tools/cockpit/ (cockpit REQ-0017)."
+      note: "STARTED 2026-10-22 on the owner's request after your-trainer's long pre-push runs and the Gradle processes a timeout left running. Built in one go. No phase: one feature (CLAUDE.md phase rule). The Tests page is built in project-os-cockpit and released into the template's tools/cockpit/ (cockpit REQ-0017)."
     FEAT-0041:
       file: docs/features/claude-code-mod/FEAT-0041-Project-Os-Mod.md
       status: doing
@@ -224,7 +224,7 @@ items:
       tasks: [TASK-0198, TASK-0199, TASK-0200, TASK-0201, TASK-0202, TASK-0203, TASK-0204, TASK-0209, TASK-0220]
       tests: [TST-0047]
       related: [ISS-0106, RISK-0006, REFERENCE-PROJECT-LINE-CONTRACT]
-      note: "STARTED 2026-10-14 on Edwin's decision in project-os-cockpit ('Build FEAT-0041 too'): the project-os mod and its line are built upstream first, then cockpit FEAT-0157, then both are tested. No phase: one feature and one issue (CLAUDE.md phase rule). Loading is ISS-0106 option (a), in scope as TASK-0199. The cockpit adds its facts to the line through the render chain, never through project-os (REFERENCE-PROJECT-LINE-CONTRACT)."
+      note: "STARTED 2026-10-14 on the owner's decision in project-os-cockpit: the project-os mod and its line are built upstream first, then cockpit FEAT-0157, then both are tested. No phase: one feature and one issue (CLAUDE.md phase rule). Loading is ISS-0106 option (a), in scope as TASK-0199. The cockpit adds its facts to the line through the render chain, never through project-os (REFERENCE-PROJECT-LINE-CONTRACT)."
     FEAT-0040:
       file: docs/features/release-test/FEAT-0040-The-Release-Test-Reads-In-Short-Lines.md
       status: done
@@ -328,7 +328,7 @@ items:
       tasks: [TASK-0110, TASK-0111, TASK-0112, TASK-0113, TASK-0114, TASK-0115]
       tests: [TST-0009]
       related: [ADR-0029, ADR-0027, ADR-0025, ISS-0059, ISS-0060, ISS-0046]
-      note: "Documented 2026-09-13 from Edwin's question about what to do, in what order, to satisfy the outstanding acceptance checks. Every file changes in the template repo; the cockpit's page is project-os-cockpit FEAT-0149 and the first consumer is your-trainer FEAT-0119. Order inside the feature matters: TASK-0110 lands the headings a sheet row prints, TASK-0111 the normative text, TASK-0112 the WALK.md syntax, then the generator, the skills, the sync."
+      note: "Documented 2026-09-13 from a question about what to do, in what order, to satisfy the outstanding acceptance checks. Every file changes in the template repo; the cockpit's page is project-os-cockpit FEAT-0149 and the first consumer is your-trainer FEAT-0119. Order inside the feature matters: TASK-0110 lands the headings a sheet row prints, TASK-0111 the normative text, TASK-0112 the WALK.md syntax, then the generator, the skills, the sync."
     FEAT-0028:
       file: "docs/features/executable-tests-no-verdict/FEAT-0028-Executable-Tests-Carry-No-Verdict.md"
       status: done
@@ -1489,7 +1489,7 @@ items:
     ISS-0078:
       file: docs/issues/ISS-0078-Link-And-Name-Forms.md
       status: open
-      note: "Two conventions nobody wrote down, both found on 2026-09-21 when PHASE-0008 rendered as a dashed label in Obsidian. Edwin ruled a link carries the full filename: 399 bare-ID wikilinks and 1057 non-link bare IDs across 347 of 459 notes, plus 108 snapshot entries. That only reads well if filenames are short, and 187 of 373 descriptors exceed 30 characters (ISS 71/78, TASK 56/155). PHASE-0008's thirteen notes were renamed to 15-25 characters as the reference shape. The checks matter more than the sweeps — without them the next scaffold reintroduces both."
+      note: "Two conventions nobody wrote down, both found on 2026-09-21 when PHASE-0008 rendered as a dashed label in Obsidian. Decided: a link carries the full filename: 399 bare-ID wikilinks and 1057 non-link bare IDs across 347 of 459 notes, plus 108 snapshot entries. That only reads well if filenames are short, and 187 of 373 descriptors exceed 30 characters (ISS 71/78, TASK 56/155). PHASE-0008's thirteen notes were renamed to 15-25 characters as the reference shape. The checks matter more than the sweeps — without them the next scaffold reintroduces both."
     ISS-0077:
       file: docs/issues/ISS-0077-Who-Approves-Requirements.md
       status: open
@@ -1499,7 +1499,7 @@ items:
       status: fixed
       severity: medium
       phase: "[[PHASE-999]]"
-      note: "From the PHASE-0005 review. A procedure line tagged TST-0401.1 may quote any line of that check's Expect section, including step 3's, and the validator compares the quote against the set. Three options costed in the note; option 2 (each Expect line quoted exactly once across the procedure) is the one worth measuring. Edwin's call, and nothing waits on it."
+      note: "From the PHASE-0005 review. A procedure line tagged TST-0401.1 may quote any line of that check's Expect section, including step 3's, and the validator compares the quote against the set. Three options costed in the note; option 2 (each Expect line quoted exactly once across the procedure) is the one worth measuring. The owner's call, and nothing waits on it."
     ISS-0067:
       file: "docs/issues/ISS-0067-Git-Rename-Detection-Can-Hide-A-New-Change-Note-From-The-Survey.md"
       status: open
@@ -1540,7 +1540,7 @@ items:
       severity: medium
       phase: "[[PHASE-0003]]"
       component: docs
-      note: "Edwin, 2026-09-10: another review cycle seems to be going on forever. The gate had no round cap and no severity bar, so any true finding a reviewer could defend held a terminal status shut for another round. One change was reviewed eight times; rounds four to seven found no code defect at all and blocked on stale figures in notes. The seven issues those rounds filed carry severities high, medium, medium, low, low, low, low -- a monotonic decay in which each low blocked exactly as hard as the high, and all seven are still open five weeks later. Fixed by ADR-0028 in QUALITY.md and independent-review/SKILL.md; the cap itself is unchecked until ISS-0062 lands."
+      note: "Reported 2026-09-10: a review kept starting new cycles without end. The gate had no round cap and no severity bar, so any true finding a reviewer could defend held a terminal status shut for another round. One change was reviewed eight times; rounds four to seven found no code defect at all and blocked on stale figures in notes. The seven issues those rounds filed carry severities high, medium, medium, low, low, low, low -- a monotonic decay in which each low blocked exactly as hard as the high, and all seven are still open five weeks later. Fixed by ADR-0028 in QUALITY.md and independent-review/SKILL.md; the cap itself is unchecked until ISS-0062 lands."
       related: [ADR-0028, ISS-0062, ISS-0033, ISS-0039, ADR-0026]
     ISS-0059:
       file: "docs/issues/ISS-0059-A-New-Project-Starts-On-The-Pre-Ledger-Write-Path.md"
@@ -1549,14 +1549,14 @@ items:
       owner: user:edwin
       severity: medium
       component: templates
-      note: "The template ships docs/releases/ with a README and no ledgers/ directory, so a new project has nowhere to put an acceptance verdict and falls back to the write path kept for repos that have not migrated -- which a project created today has not. Measured on project-os-deck, initialised 2026-09-06: six acceptance notes, no ledger, every verdict refused, and Edwin lost a page of reasoning. The cockpit's half is project-os-cockpit ISS-0285 (the dialog offers verdicts that path refuses); this half is prior, that a new project should not start on a compatibility path. Recommended: ship an empty ledgers/ with a README, the way issues/ and tests/ are shipped. What the platform should be CALLED is project-os-cockpit ISS-0286."
+      note: "The template ships docs/releases/ with a README and no ledgers/ directory, so a new project has nowhere to put an acceptance verdict and falls back to the write path kept for repos that have not migrated -- which a project created today has not. Measured on project-os-deck, initialised 2026-09-06: six acceptance notes, no ledger, every verdict refused, and the owner lost a page of reasoning. The cockpit's half is project-os-cockpit ISS-0285 (the dialog offers verdicts that path refuses); this half is prior, that a new project should not start on a compatibility path. Recommended: ship an empty ledgers/ with a README, the way issues/ and tests/ are shipped. What the platform should be CALLED is project-os-cockpit ISS-0286."
     ISS-0058:
       file: "docs/issues/ISS-0058-The-Planner-Pin-Is-The-Larger-Half-Of-The-Bill.md"
       status: fixed
       severity: low
       phase: "[[PHASE-0003]]"
       component: adapters-hooks
-      note: "Edwin, 2026-09-05, minutes after ISS-0057 landed: also change the planner to opus. The larger half of the bill - preflight fires whenever a prompt implies work, review only at gates. Separate note rather than a widened ISS-0057, so the record keeps the fact that the planner was deliberately held back and then released. No ADR-0013 equivalent applies: nothing about the planner is a gate, so this is a cost and capability question only. Leaves no Fable model in the adapter surface."
+      note: "Decided 2026-09-05, minutes after ISS-0057 landed: the planner moves to Opus too. The larger half of the bill - preflight fires whenever a prompt implies work, review only at gates. Separate note rather than a widened ISS-0057, so the record keeps the fact that the planner was deliberately held back and then released. No ADR-0013 equivalent applies: nothing about the planner is a gate, so this is a cost and capability question only. Leaves no Fable model in the adapter surface."
       related: [ISS-0057, ISS-0044, ADR-0013]
     ISS-0057:
       file: "docs/issues/ISS-0057-The-Reviewer-Pin-Costs-Twice-What-The-Gate-Requires.md"
@@ -1564,7 +1564,7 @@ items:
       severity: low
       phase: "[[PHASE-0003]]"
       component: adapters-hooks
-      note: "Edwin, 2026-09-05: make the independent reviewer Opus by default, since it is significantly cheaper. True on list price - Fable 5.1 is $10/$50 per MTok, Opus 5 is $5/$25 - and ADR-0013 makes the reviewer pin a preference rather than a gate. Reverses half of ISS-0044 (2026-09-03), whose argument was cost per task at low effort, a different measure that nobody has run on a real review here. Reviewer only; PLANNER_MODEL stays Fable."
+      note: "Decided 2026-09-05: Opus is the default for the independent reviewer, because it costs much less. True on list price - Fable 5.1 is $10/$50 per MTok, Opus 5 is $5/$25 - and ADR-0013 makes the reviewer pin a preference rather than a gate. Reverses half of ISS-0044 (2026-09-03), whose argument was cost per task at low effort, a different measure that nobody has run on a real review here. Reviewer only; PLANNER_MODEL stays Fable."
       related: [ISS-0044, ADR-0013, FEAT-0027]
     ISS-0056:
       file: "docs/issues/ISS-0056-The-Close-Out-Hook-Fires-On-Stops-That-Did-No-Work.md"
@@ -1572,7 +1572,7 @@ items:
       severity: medium
       phase: "[[PHASE-0003]]"
       component: adapters-hooks
-      note: "Reported by Edwin 2026-09-04 from a your-trainer session, three blocks in a row on a parked focus task. HC-006 read only focus.task and stop_hook_active, so it cost one forced continuation on every turn including question-only turns. Distinct from the finding retracted inside ISS-0048, which was about the loop guard. Edwin picked option 1: a PostToolUse recorder, consumed by the Stop hook. Live in all twelve repos."
+      note: "Reported 2026-09-04 from a your-trainer session, three blocks in a row on a parked focus task. HC-006 read only focus.task and stop_hook_active, so it cost one forced continuation on every turn including question-only turns. Distinct from the finding retracted inside ISS-0048, which was about the loop guard. Decided: option 1, a PostToolUse recorder, consumed by the Stop hook. Live in all twelve repos."
       related: [ISS-0048, TST-0007, ISS-0055]
     ISS-0055:
       file: "docs/issues/ISS-0055-The-Delegation-Hint-Is-Not-Executable-In-Any-Repo.md"
@@ -1580,7 +1580,7 @@ items:
       severity: medium
       phase: "[[PHASE-0003]]"
       component: adapters-hooks
-      note: "Reported by Edwin 2026-09-04 from a your-trainer session. The hook runs by bare path from .claude/settings.json, so a file without the executable bit fails. ADAPTER.md told the installer to chmod once; every hook added after that install arrived without the bit. Fixed in template e1c46bf and 2faa90f, then one mode-only commit in each of the ten other repos."
+      note: "Reported 2026-09-04 from a your-trainer session. The hook runs by bare path from .claude/settings.json, so a file without the executable bit fails. ADAPTER.md told the installer to chmod once; every hook added after that install arrived without the bit. Fixed in template e1c46bf and 2faa90f, then one mode-only commit in each of the ten other repos."
       related: [FEAT-0027, TST-0007, ISS-0003]
     ISS-0044:
       file: "docs/issues/ISS-0044-The-Adapter-Calls-The-Pinned-Subagent-Model-The-Strongest.md"
@@ -1619,7 +1619,7 @@ items:
       severity: medium
       phase: "[[PHASE-0003]]"
       component: docs
-      note: "Triaged 2026-09-04 under Edwin's rule: six rows disagreed and are fixed in template ef1f29f; three are incomplete lists that agree and are left; one remains, the stray research report at the template root."
+      note: "Triaged 2026-09-04 under the owner's rule: six rows disagreed and are fixed in template ef1f29f; three are incomplete lists that agree and are left; one remains, the stray research report at the template root."
       related: [ISS-0048, ADR-0026]
     ISS-0053:
       tasks: [TASK-0163]
@@ -1693,7 +1693,7 @@ items:
       severity: low
       phase: "[[PHASE-0003]]"
       component: docs
-      note: "Edwin's 2026-09-03 ask: the LLM's reviews and designs should live in the repo and show in the cockpit. The display exists (References group, design bench); the close-out rule does not."
+      note: "Required since 2026-09-03: the repo holds the LLM's reviews and designs, and the cockpit shows them. The display exists (References group, design bench); the close-out rule does not."
       related: [ISS-0040, FEAT-0025, FEAT-0019]
     ISS-0041:
       file: "docs/issues/ISS-0041-Four-Files-Still-Require-A-Different-Model-Family.md"
@@ -1991,7 +1991,7 @@ items:
       implements: [FEAT-0038]
       tests: [TST-0021]
       related: [RISK-0004, FEAT-0021, ISS-0031]
-      note: "Left at draft on purpose: the approval gate keeps FEAT-0038 out of doing until Edwin answers which repo implements it. Approve once that is settled."
+      note: "Left at draft on purpose: the approval gate keeps FEAT-0038 out of doing until the owner answers which repo implements it. Approve once that is settled."
     REQ-0031:
       file: docs/requirements/REQ-0031-Preparation-Is-Declared-And-Validated.md
       status: implemented
@@ -2672,15 +2672,15 @@ items:
     ADR-0045:
       file: "docs/decisions/ADR-0045-A-Sitting-Is-Walked-From-A-Written-Procedure.md"
       status: accepted
-      decision: "Option 3, accepted by Edwin 2026-09-14. Amends ADR-0029 rules 2, 5 and 8: the survey comes from change notes since the last release tag plus before/after captures; a sitting may carry an LLM-written procedure (setup once, a surface per step, expectations tagged TST-id and step) that a validator holds to the owed set; the sheet prints only owed steps."
+      decision: "Option 3, accepted by the owner 2026-09-14. Amends ADR-0029 rules 2, 5 and 8: the survey comes from change notes since the last release tag plus before/after captures; a sitting may carry an LLM-written procedure (setup once, a surface per step, expectations tagged TST-id and step) that a validator holds to the owed set; the sheet prints only owed steps."
       related: [ADR-0029, ADR-0044, ADR-0027, REQ-0028, REQ-0029, FEAT-0031, ISS-0063, ISS-0064]
       note: "Accepted 2026-09-14. Procedures: one file per sitting under docs/tests/acceptance/walk/, linked from WALK.md, written once for the whole product and aiming to cover every live check; expectation lines quote the check's Expect word for word and the validator checks it; ASCII tags TST-0648.4; unheaded prose steps are one part until numbered. The close-out Impact list is accepted despite ADR-0029 rule 8 and project-os-cockpit ADR-0036."
     ADR-0044:
       file: "docs/decisions/ADR-0044-A-Surface-Is-A-Screen-By-Default.md"
       status: accepted
-      decision: "Option 3, accepted by Edwin 2026-09-14. A SUR-* names a screen unless kind says otherwise; four rules in TAXONOMY.md: a state is not a surface, a dialog is a child with parent:, a check crossing screens names their parent, one screen stays one surface across platforms. subsystem and surface-less remain."
+      decision: "Option 3, accepted by the owner 2026-09-14. A SUR-* names a screen unless kind says otherwise; four rules in TAXONOMY.md: a state is not a surface, a dialog is a child with parent:, a check crossing screens names their parent, one screen stays one surface across platforms. subsystem and surface-less remain."
       related: [ADR-0045, ADR-0029, REQ-0029, FEAT-0030, ISS-0050]
-      note: "Accepted 2026-09-14. Edwin rejected a separate screens concept. The 12-15 target from project-os-cockpit FEAT-0130 applies to top-level screens only. Gallery keys live on the surface note as gallery: [key or key:state]."
+      note: "Accepted 2026-09-14. A separate screens concept was rejected. The 12-15 target from project-os-cockpit FEAT-0130 applies to top-level screens only. Gallery keys live on the surface note as gallery: [key or key:state]."
     ADR-0029:
       file: "docs/decisions/ADR-0029-The-Walk-Sheet-Is-Derived-And-Its-Order-Is-Authored-Once.md"
       status: accepted

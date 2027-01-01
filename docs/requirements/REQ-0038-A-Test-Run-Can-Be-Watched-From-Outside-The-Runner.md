@@ -8,7 +8,7 @@ phase: ""
 owner: user:edwin
 created: 2026-10-22
 updated: 2026-10-22
-source: ["Edwin, 2026-10-22, items 1, 2, 3 and 8 of the request that FEAT-0042 builds"]
+source: ["The owner, 2026-10-22, items 1, 2, 3 and 8 of the request that FEAT-0042 builds"]
 priority: high
 scope: "tools/scripts/run-tests.py and every reader of .project-os/runs/"
 acceptance:

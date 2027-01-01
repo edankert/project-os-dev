@@ -8,7 +8,7 @@ phase: "[[PHASE-0007]]"
 owner: user:edwin
 created: 2026-10-14
 updated: 2026-10-14
-source: ["Edwin, 2026-10-14, in project-os-cockpit: 'fix ISS-0320 ... in general why do I need to direct you to fix this, you found this, you prioritized this, you should fix this.'", "Edwin, 2026-10-14: 'Make sure this standing rule is defined in project-os and downstreamed to the enabled projects.'", "Edwin, 2026-10-14: 'Make sure the rule is complete enough and clear enough'", "Edwin, 2026-10-14: 'Can you review the need to create an issue in the first place if it is found and fixed in the same session', then 'yes, commit and sync it'"]
+source: ["Chat, 2026-10-14, in project-os-cockpit, on ISS-0320 being left for the owner to direct", "Chat, 2026-10-14, on putting the rule in project-os and syncing it to the enabled projects", "Chat, 2026-10-14, on the rule being complete and clear", "Chat, 2026-10-14, on whether a defect found and fixed in one session needs an issue, and the approval to commit and sync"]
 parent: "[[FEAT-0035-A-Finding-Is-Fixed-Before-It-Is-Filed]]"
 effort: "Small"
 due: ""
@@ -24,7 +24,7 @@ tests: []
 
 ## What happened
 
-In project-os-cockpit on 2026-10-14, an agent ran an acceptance check of its own feature and found that a `cockpit dispatch` prompt said "Read docs/ first" instead of naming the note's file. It found the cause in a few minutes. The fix was a few lines. It filed ISS-0320 and listed it as "still open" in its summary, because the filing bar lets a defect "in code the feature did not change" become an issue. Edwin then had to say "fix ISS-0320", and asked why he needed to.
+In project-os-cockpit on 2026-10-14, an agent ran an acceptance check of its own feature and found that a `cockpit dispatch` prompt said "Read docs/ first" instead of naming the note's file. It found the cause in a few minutes. The fix was a few lines. It filed ISS-0320 and listed it as "still open" in its summary, because the filing bar lets a defect "in code the feature did not change" become an issue. It was fixed only after a separate request. Reported 2026-10-14: an agent that finds and ranks a defect should fix it without being told to.
 
 ## Why the rules produced this
 
@@ -48,7 +48,7 @@ Stated once in `QUALITY.md`, beside the failing-test rule it extends:
 
 Pointers, not restatements, in `LIFECYCLE.md` "Scope of a change", `issue-intake/SKILL.md` and `close-out/SKILL.md`. The filing bar loses "code the feature did not change" as a reason to leave a defect open; such a defect is fixed under a task, with no issue.
 
-Edwin, 2026-10-14, asked whether an issue is needed at all for a defect found and fixed in the same session. It is not, and the rule says so. The cost: a defect that shipped in an earlier release and is fixed this way appears in the next release under its change note, not in its "Issues Fixed" list.
+Settled 2026-10-14: a defect found and fixed in the same session needs no issue, and the rule says so. The cost: a defect that shipped in an earlier release and is fixed this way appears in the next release under its change note, not in its "Issues Fixed" list.
 
 What the rule does not cover: a cleanup or a missing abstraction is not a defect, and still becomes an `ISS-*` or a follow-up.
 

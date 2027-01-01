@@ -23,7 +23,7 @@ tags: [phase, agent-time, derived-state]
 
 A change costs only its own work: each fact is written once, the checks answer in seconds, and finished notes stay out of the way unless someone asks for them.
 
-A your-trainer session on 2026-09-26 answered a user's question with a two-call-site code change and one test, and spent almost all of its time on documentation upkeep: re-parsing thousands of notes on every commit and stop, writing one fact in several places, and reading finished notes to rule them out. ADR-0048 (accepted 2026-09-26) set the rules; this phase carries them out. Opened by Edwin on 2026-09-26 after he accepted ISS-0087 to ISS-0102.
+A your-trainer session on 2026-09-26 answered a user's question with a two-call-site code change and one test, and spent almost all of its time on documentation upkeep: re-parsing thousands of notes on every commit and stop, writing one fact in several places, and reading finished notes to rule them out. ADR-0048 (accepted 2026-09-26) set the rules; this phase carries them out. Opened on 2026-09-26, after ISS-0087 to ISS-0102 were accepted.
 
 ## Scope
 
@@ -47,9 +47,9 @@ Measured on your-trainer (3,150 notes), the largest repo, against the baseline t
 - [x] The pre-commit hook takes under 5 s per commit (54 s on 2026-09-26). 2.2 s on a your-trainer clone with the final template and `derive_lists` on, 2026-09-26.
 - [x] The Stop hook takes under 3 s per stop after a write (40 s on 2026-09-26). 2.1 s on the same clone. The first stop after a template update, which re-reads every note, takes 3.1 to 3.4 s.
 - [x] Adding a task writes its membership in one place, the task itself (six places on 2026-09-26). With `retention.derive_lists`, which this repo turned on with this phase (TASK-0172, TST-0030).
-- [x] The validator reports nothing about a finished note except a structural fault: a link that does not resolve, or frontmatter that does not parse (581 of 1,139 findings were about finished notes on 2026-09-26). Edwin, 2026-09-26: work finished since the last release is not a finished note, and a note released earlier should only draw a finding through a newer note that changes it. TASK-0184 built that. On a your-trainer clone, no finding names a note finished at v2.1.8 except PHASE-014's PHASE-CHILDREN, which is about two items open now; 189 are hidden and counted.
+- [x] The validator reports nothing about a finished note except a structural fault: a link that does not resolve, or frontmatter that does not parse (581 of 1,139 findings were about finished notes on 2026-09-26). Decided 2026-09-26: work finished since the last release is not a finished note, and a note released earlier should only draw a finding through a newer note that changes it. TASK-0184 built that. On a your-trainer clone, no finding names a note finished at v2.1.8 except PHASE-014's PHASE-CHILDREN, which is about two items open now; 189 are hidden and counted.
 - [x] A feature filed for later produces its feature note only (FEAT-0128 produced a full set of notes over two planner runs). A planner run on a scratch template filed one note in 10 tool calls (TASK-0174).
-- [ ] The share of a session's opened and edited notes that are finished falls from ISS-0100's baseline, by an amount stated when the baseline is taken. **Not yet measurable, and left open (Edwin, 2026-09-26: "okay").** The share of opened notes depends on sessions run with the new tools, and none has run in your-trainer yet: its owner syncs the template. What can be measured now: `snapshot-query.py --search` shows no finished note by default (a count stands in for them), against 42% of search results in the baseline. A plain `rg` on an archived your-trainer clone surfaces 36 to 51% finished notes for eight everyday terms, down from 51 to 64%.
+- [ ] The share of a session's opened and edited notes that are finished falls from ISS-0100's baseline, by an amount stated when the baseline is taken. **Not yet measurable, and left open (agreed 2026-09-26).** The share of opened notes depends on sessions run with the new tools, and none has run in your-trainer yet: its owner syncs the template. What can be measured now: `snapshot-query.py --search` shows no finished note by default (a count stands in for them), against 42% of search results in the baseline. A plain `rg` on an archived your-trainer clone surfaces 36 to 51% finished notes for eight everyday terms, down from 51 to 64%.
 - [x] ISS-0087 to ISS-0102 are each fixed or deliberately declined, and the template changes are synced to this repo. All sixteen are fixed; the template is synced as of `8f524e6`.
 
 ## Baseline, 2026-09-26
@@ -82,9 +82,9 @@ The first column counts findings whose first word is a note id, so it reads 327 
 
 ## Notes
 
-- **Tasks, 2026-09-26.** One per issue, TASK-0168 to TASK-0183, filed when Edwin set the goal "implement and test PHASE-0009 fully ... ISS-091 implement as suggested, ISS-0088 also as suggested". ISS-0091 is built to the your-trainer session's recommendation in its `question:`; ISS-0088 as proposed there: a walk step cites the check's step and the sheet shows the check's current text.
+- **Tasks, 2026-09-26.** One per issue, TASK-0168 to TASK-0183, filed when the goal was set: PHASE-0009 is built and tested completely, with ISS-0091 and ISS-0088 done as proposed. ISS-0091 is built to the your-trainer session's recommendation in its `question:`; ISS-0088 as proposed there: a walk step cites the check's step and the sheet shows the check's current text.
 
 - **Order matters.** ISS-0093's index is read by ISS-0090, ISS-0095, ISS-0096 and ISS-0101, so it lands first after the baseline.
-- **Decided already** (ADR-0048, Edwin, 2026-09-26): a ticket is frozen once its release is out; a tool writes the supersession back-pointer into the old note; editing a frozen ticket is a warning, not an error.
+- **Decided already** (ADR-0048, the owner, 2026-09-26): a ticket is frozen once its release is out; a tool writes the supersession back-pointer into the old note; editing a frozen ticket is a warning, not an error.
 - **Decided 2026-09-26 (/goal):** ISS-0091 is built as the your-trainer session recommended.
 - **Crosses into the cockpit:** ISS-0088's expansion lives in `walk-sheet.py`, so the cockpit's walk page shows a check's current text once its bundled copy is refreshed. ADR-0049 amends ADR-0045's word-for-word rule and keeps a tick a verdict on the check's own words.

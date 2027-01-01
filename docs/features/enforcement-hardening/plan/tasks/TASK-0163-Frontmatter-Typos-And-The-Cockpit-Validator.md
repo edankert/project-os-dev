@@ -8,7 +8,7 @@ phase: "[[PHASE-0003]]"
 owner: user:edwin
 created: 2026-09-25
 updated: 2026-09-25
-source: ["Edwin, 2026-09-25: 'Complete and test PHASE-0003 fully'"]
+source: ["Chat, 2026-09-25, on finishing and testing all of PHASE-0003"]
 parent: "[[ISS-0053-A-Note-With-Unparseable-Frontmatter-Passes-Silently]]"
 effort: M
 due: ""

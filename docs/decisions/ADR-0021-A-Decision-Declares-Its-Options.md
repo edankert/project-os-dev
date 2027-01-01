@@ -7,7 +7,7 @@ status: accepted
 owner: user:edwin
 created: 2026-08-12
 updated: 2026-08-12
-source: ["Edwin 2026-08-12: 'why for ADR-0010 do I not have a way to select an option? (how can we make sure the LLM formats the document correctly for me to be able to make these decisions?)'"]
+source: ["Chat, 2026-08-12, on ADR-0010 offering no way to pick an option"]
 decision: "A decision offering a choice states it under `## Options`, in either of two readable forms, numbered 1..N, naming the proposed one in `## Decision`. `DECISION-OPTIONS` errors on a section that cannot be read. Recording a choice writes `decided_option:` and names it in the decision-record callout."
 context: "Three ADRs in one corpus carried an Options section in two different forms; a person opening one to decide it was offered Accept and Supersede, and which option they chose was not recordable."
 alternatives:
@@ -28,7 +28,7 @@ related: [ADR-0011, ADR-0020]
 
 A decision that lists three options and records only `accepted` has lost the answer — and choosing a path other than the proposed one was not expressible at all. Measured 2026-08-12 in `project-os-cockpit`: three decisions carried an `## Options` section in **two** forms, `N. **Label.**` in two and `### N. Label` in the third, because nothing had ever said which was right.
 
-**A control can only offer what a document declares**, which is the whole of Edwin's second question: *"how can we make sure the LLM formats the document correctly for me to be able to make these decisions?"* Writing the convention down is half an answer; the other half is checking it.
+**A control can only offer what a document declares**, which is the second half of what was raised on 2026-08-12: an agent has to write a decision in a form that lets a person choose in it. Writing the convention down is half an answer; the other half is checking it.
 
 ## Decision
 

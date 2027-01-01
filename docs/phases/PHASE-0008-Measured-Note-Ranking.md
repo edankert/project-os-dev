@@ -31,14 +31,14 @@ The order is the whole point. The harness outlives whichever ranker wins; a rank
 - [[REQ-0032-Ranking-Claims-Measured|REQ-0032]], which states the rule the phase exists to install.
 - [[TST-0021-Caveat-With-Every-Row|TST-0021]] and [[RISK-0004-Transcript-Privacy|RISK-0004]].
 
-**Where the code lands.** The notes live here; the code lands in the template, `~/Dev/repos/project-os`, as `tools/scripts/rank-notes.py` and `tools/scripts/rank-bench.py`, and is dogfooded in this repo through the vendored copy. Settled by Edwin on 2026-09-21, and it is what `CLAUDE.md` already says this repo is for.
+**Where the code lands.** The notes live here; the code lands in the template, `~/Dev/repos/project-os`, as `tools/scripts/rank-notes.py` and `tools/scripts/rank-bench.py`, and is dogfooded in this repo through the vendored copy. Settled on 2026-09-21, and it is what `CLAUDE.md` already says this repo is for.
 
 ## Out of Scope
 
 - **A semantic reranker (Jev / TypeSafe).** Deferred to evidence this phase produces, not to a later date: TASK-0154 reads the misses and records whether a rerank stage is worth pricing. No reranker work is scaffolded before that line is ticked.
 - **Wiring the ranker into the `SessionStart` hook.** That surface and its token budget belong to [[FEAT-0021-Serve-Orientation-Answer-Lookup|FEAT-0021]]. This phase produces the script and the evidence; who gets the hook is decided afterwards, with numbers in hand.
 - **Changing what `SNAPSHOT.yaml` is for.** Measuring the snapshot's ordering as a retrieval index says nothing about its role as the canonical active context.
-- **`project-os-bench`'s payoff study.** FEAT-0007 and its TASK-0008 orientation probe ask an adjacent question with a different instrument — a two-arm experiment on a live agent, where this is an offline score of a retrieval function. Edwin settled on 2026-09-21 that bench does not implement this; the overlap is recorded in FEAT-0038 and nowhere becomes a new item.
+- **`project-os-bench`'s payoff study.** FEAT-0007 and its TASK-0008 orientation probe ask an adjacent question with a different instrument — a two-arm experiment on a live agent, where this is an offline score of a retrieval function. Settled on 2026-09-21: bench does not implement this. The overlap is recorded in FEAT-0038 and nowhere becomes a new item.
 
 ## Exit Criteria
 
@@ -60,7 +60,7 @@ What is left unanswered, and recorded as unanswered: whether tuning closes 0.022
 
 ## Notes
 
-**This is a third active phase.** PHASE-0003 (prompting-guide conformance) and PHASE-0006 (Codex, parked until Codex is back) are both still `active`, and neither absorbs this work. Nothing in `STATUSES.md` or `PHASES.md` limits how many phases are active at once; what is singular is `focus.phase`, which names the milestone being worked and now names this one. If Edwin would rather close or park PHASE-0003 before a third opens, that is his to say.
+**This is a third active phase.** PHASE-0003 (prompting-guide conformance) and PHASE-0006 (Codex, parked until Codex is back) are both still `active`, and neither absorbs this work. Nothing in `STATUSES.md` or `PHASES.md` limits how many phases are active at once; what is singular is `focus.phase`, which names the milestone being worked and now names this one. If the owner would rather close or park PHASE-0003 before a third opens, that is his to say.
 
 **It passes the size test** in `tools/skills/phase-planning/SKILL.md`, "When a phase is too small". Its goal states an outcome without listing its parts, and its exit criteria say more than "the tasks are done" — three of them name a number or a reading that no task list implies. It carries nine linked items, against the three-or-fewer mark the skill warns about.
 

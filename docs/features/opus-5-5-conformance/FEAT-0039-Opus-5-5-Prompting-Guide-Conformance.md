@@ -44,7 +44,7 @@ Out of scope:
 
 - The guide's API-only settings (effort parameter, thinking display, refusals, pasted-text tags). Claude Code handles them.
 - Raising the Stop hook's automatic continuations from one to two or three. A second block would catch the handoff write that the first block asks for ([[TASK-0157]] records the reasoning).
-- The user-level `~/.claude/CLAUDE.md`. It is Edwin's file and is changed only on his word.
+- The user-level `~/.claude/CLAUDE.md`. It is the owner's file and is changed only with his approval.
 
 ## Acceptance
 

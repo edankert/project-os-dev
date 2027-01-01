@@ -8,7 +8,7 @@ phase: ""
 owner: user:edwin
 created: 2026-10-20
 updated: 2026-10-21
-source: ["Edwin, 2026-10-20, in your-trainer: 'I have no problem going on the bike and testing ... the problem is setting up all the different setups and going through each of these steps separately.'", "Edwin, 2026-10-20: 'I think we could implement something like that for each of the applications, not just the trainer?'", "your-trainer FEAT-0140"]
+source: ["Chat in your-trainer, 2026-10-20, on the effort of setups and separate steps in the release test", "Chat, 2026-10-20, on doing the same for every application", "your-trainer FEAT-0140"]
 reported_by: agent
 question: "Should release-test.py write a ride script, the owed steps in running order with a machine-readable scenario for each, and should a tool import an app's results file into the ledger?"
 severity: medium
@@ -23,7 +23,7 @@ tasks: ["[[TASK-0206]]"]
 
 ## Problem
 
-The release test is a sheet a person reads and follows. Each section starts with setup the person does by hand, such as switching a tier, turning on a mock device or loading a state. Then come numbered steps, and the person marks each one in the cockpit. In your-trainer, Edwin says the setting up and the separate steps are what cost him, not the testing itself.
+The release test is a sheet a person reads and follows. Each section starts with setup the person does by hand, such as switching a tier, turning on a mock device or loading a state. Then come numbered steps, and the person marks each one in the cockpit. Reported 2026-10-20 for your-trainer: preparing the many setups and working through the steps one by one costs the effort, not the riding and testing. The same could serve every application, not only your-trainer.
 
 The procedures already hold most of what an app would need to run them itself:
 

@@ -8,7 +8,7 @@ phase: ""
 owner: user:edwin
 created: 2026-10-22
 updated: 2026-10-22
-source: ["Edwin, 2026-10-22, items 4, 6 and 7 of the request that FEAT-0042 builds", "Edwin, 2026-10-22: no ISS note is created when CI fails; the CI line keeps showing until a later run is green"]
+source: ["The owner, 2026-10-22, items 4, 6 and 7 of the request that FEAT-0042 builds", "The owner, 2026-10-22: no ISS note is created when CI fails; the CI line keeps showing until a later run is green"]
 priority: high
 scope: "tools/scripts/ci-status.py, the session-start orientation, the status-line segment and the pre-push hook"
 acceptance:
@@ -27,7 +27,7 @@ tests: ["[[TST-0050-The-CI-Status-Script-Names-A-Failed-Run-And-Fails-Nothing-Wi
 
 ## Statement
 
-When the latest CI run of a workflow on the current branch failed or is still running, the next session start SHALL say so in one line, and the status-line segment SHALL show it until a later run of that workflow is green. The fetch SHALL be cheap and bounded: a result younger than five minutes is reused, and a missing `gh`, network or login fails nothing. No `ISS-*` is created for a failed run (Edwin, 2026-10-22).
+When the latest CI run of a workflow on the current branch failed or is still running, the next session start SHALL say so in one line, and the status-line segment SHALL show it until a later run of that workflow is green. The fetch SHALL be cheap and bounded: a result younger than five minutes is reused, and a missing `gh`, network or login fails nothing. No `ISS-*` is created for a failed run (the owner, 2026-10-22).
 
 ## Acceptance Criteria
 

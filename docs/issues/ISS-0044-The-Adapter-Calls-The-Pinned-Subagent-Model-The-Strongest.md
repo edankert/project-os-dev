@@ -54,7 +54,7 @@ Verified in the template on 2026-09-03. `.claude/settings.json` sets the session
 ## Decision record
 
 > [!note] Decide — 2026-09-03 (user:edwin)
-> Retarget the sub-agent.
+> Decided: the sub-agent gets another model.
 
 ## Resolution
 

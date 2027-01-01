@@ -8,7 +8,7 @@ phase: "[[PHASE-0009]]"
 owner: unassigned
 created: 2026-09-26
 updated: 2026-09-26
-source: ["ADR-0048 (proposed), from Edwin's question on 2026-09-26 and the your-trainer time review"]
+source: ["ADR-0048 (proposed), from a question in the chat on 2026-09-26 and the your-trainer time review"]
 reported_by: agent
 question: ""
 severity: medium
@@ -35,4 +35,4 @@ ADR-0048 was accepted with option 4 on 2026-09-26: tickets freeze at release, a 
 
 ## Fixed, 2026-09-26
 
-TASK-0178. The validator warns FROZEN-EDIT when a task or issue that was finished at the last release, or any change note, is edited in the working tree or the index. It names the ticket and the release. The tools' own writes (a supersession pointer, a derived list) and renames are not reported. It is a warning, as Edwin decided. TST-0035 tests it.
+TASK-0178. The validator warns FROZEN-EDIT when a task or issue that was finished at the last release, or any change note, is edited in the working tree or the index. It names the ticket and the release. The tools' own writes (a supersession pointer, a derived list) and renames are not reported. Decided: it is a warning. TST-0035 tests it.

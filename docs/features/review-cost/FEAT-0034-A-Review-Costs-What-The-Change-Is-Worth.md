@@ -7,7 +7,7 @@ phase: "[[PHASE-0007]]"
 owner: user:edwin
 created: 2026-09-18
 updated: 2026-09-20
-source: ["[[REFERENCE-REVIEW-COST-AND-ISSUE-DEBT]]", "Edwin, 2026-09-18: 'the review step/agent after doing an implementation seems to still take way too much effort (time and tokens)'", "Edwin, 2026-09-18: 'I think we need to ground / constrain it more because it does still go on for too long and takes too many tokens'"]
+source: ["[[REFERENCE-REVIEW-COST-AND-ISSUE-DEBT]]", "Chat, 2026-09-18, on the time and tokens a review after an implementation takes", "Chat, 2026-09-18, on limiting the review more"]
 goal: "A feature review starts from a generated packet holding the diff, checks a fixed list of claims, runs only targeted tests, and is stopped by a hook at 40 tool calls. A review then costs about 5-7M context tokens instead of 20-32M, and still finds what the current reviews find."
 requirements: []
 tasks: [TASK-0126, TASK-0127, TASK-0128, TASK-0129, TASK-0130, TASK-0131, TASK-0145, TASK-0146, TASK-0210]
@@ -60,7 +60,7 @@ The seven parts below are the change. Each names the task that builds it.
 4. **A hard limit, enforced by a hook** ([[TASK-0128-A-Hook-Stops-The-Reviewer-At-Its-Budget|TASK-0128]]). A `PreToolUse` hook counts tool calls per `agent_id` when `agent_type` is `independent-reviewer`. At call 36 it warns that 4 calls are left (`budget - max(3, budget//10)`; part 6b below says the same). At call 40 it refuses further calls with "budget reached: write your report now; mark unchecked claims *not checked*". `maxTurns: 100` stays in the agent file as a backstop only, because a subagent that hits `maxTurns` stops without writing a report (Claude Code docs, sub-agents page).
 5. **Round two is a smaller job** ([[TASK-0129-Round-Two-Verifies-Fixes-Only|TASK-0129]]). Its packet holds only the fix diff and round one's blocking findings. For each finding it answers *fixed* or *not fixed*. It may raise no new findings, and its limit is 15 calls. The round number is recorded in the note, closing [[ISS-0062-A-Reviews-Round-Count-Is-Recorded-Nowhere|ISS-0062]].
 6. **Keep the context small** (TASK-0127). Read the line ranges around each changed section, not whole files. Keep only the tail of test output. Make independent reads together in one turn. Claude Code does not document a way to force that last one, so it is an instruction. TASK-0131 was to measure whether it holds; it was cancelled on 2026-09-20, so this part rests on TASK-0130's runs alone.
-6b. **Two reviewers per packet** (Edwin, 2026-09-18, after the comparison in TASK-0130). Two reviewers run at once and the author combines their reports: a refutation with evidence wins. A single run found the hardest known defect about half the time; two catch it about three times in four. A *holds* verdict cites its evidence, one per part of a claim with several parts. The budget warning is at call 36.
+6b. **Two reviewers per packet** (the owner, 2026-09-18, after the comparison in TASK-0130). Two reviewers run at once and the author combines their reports: a refutation with evidence wins. A single run found the hardest known defect about half the time; two catch it about three times in four. A *holds* verdict cites its evidence, one per part of a claim with several parts. The budget warning is at call 36.
 7. **Tune the reviewer's settings** (TASK-0127). The reviewer agent file gets `effort: medium`. A Sonnet trial was planned here and dropped on 2026-09-19; the reviewer stays on the model the agent file names.
 
 **Also in scope:**

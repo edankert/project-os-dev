@@ -22,7 +22,7 @@ tests: []
 
 On 2026-12-19 `validate-docs.sh` fails in 11 of the 27 repos, and in ten of them nobody changed anything: nine rules turned from warnings into errors on 2026-12-17, and waivers expired on dates. The pre-commit hook runs the validator, so every commit in those repos is refused for old findings. Five more rules flip on 2026-12-23 and 2026-12-24.
 
-Edwin, 2026-12-19: "on the cutover date rule, these only needs to be considered when doing a release, they cannot stop a commit or push and should not result in errors."
+Decided 2026-12-19: a rule past its cutover date matters only at a release. It never blocks a commit or a push, and outside a release it gives no error.
 
 ## Definition of Done
 - [x] `validate-docs.py` takes `--release`. Without it, a finding from a rule in the `PROMOTIONS` table is a warning on every date. With it, the finding is an error once the rule's date has passed, as before.

@@ -10,7 +10,7 @@ owner: user:edwin
 created: 2026-09-03
 updated: 2026-09-03
 component: docs
-source: ["[[Prompting-Guide-Review-2026-09-03]]", "Edwin, 2026-09-03, in session"]
+source: ["[[Prompting-Guide-Review-2026-09-03]]", "Chat, 2026-09-03"]
 related: ["[[ISS-0040-Standing-Documents-Have-No-Manifest-And-No-Freshness-Signal]]", "[[FEAT-0025-Writing-Rules-For-The-Final-Message-And-Length-Limits]]", "[[FEAT-0019-Design-Note-Type]]"]
 tasks: []
 tests: []
@@ -20,9 +20,9 @@ tests: []
 
 ## Problem
 
-When the LLM writes a document for a person, such as a review, a report or a design, nothing in the template says where it lands. Claude Code's own harness tells the model to publish a claude.ai page, and that is where the 2026-09-03 prompting-guide review went first. The repo copy at [[Prompting-Guide-Review-2026-09-03]] was made afterwards, by hand, when Edwin asked.
+When the LLM writes a document for a person, such as a review, a report or a design, nothing in the template says where it lands. Claude Code's own harness tells the model to publish a claude.ai page, and that is where the 2026-09-03 prompting-guide review went first. The repo copy at [[Prompting-Guide-Review-2026-09-03]] was made afterwards, by hand, on request.
 
-> **As reported.** "can we make it so the LLM always provides the review/design documents in the project and ideally shows them through the cockpit?"
+> **Required since 2026-09-03.** Every review or design document the LLM writes is stored in the project, and preferably the cockpit shows it.
 
 The display side already exists. The cockpit lists `reference` notes in its References group and frames a `design` note's HTML asset in its design bench. What is missing is the rule that puts the document there.
 

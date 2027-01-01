@@ -21,9 +21,9 @@ tags: [phase, acceptance, walk, surfaces]
 
 ## Goal
 
-The walk sheet from [[PHASE-0004-The-Walk|PHASE-0004]] groups checks into sittings, but it still prints each check's Setup, Steps and Expect one after another. On your-trainer's v2.2.0 sheet that means the same "fake a connected trainer" setup is printed four times in one sitting, and the comparison against a drivable trainer recurs in four checks. The survey also lists test categories such as "Hardware", not the screens Edwin opens. This phase makes the sheet read like a script.
+The walk sheet from [[PHASE-0004-The-Walk|PHASE-0004]] groups checks into sittings, but it still prints each check's Setup, Steps and Expect one after another. On your-trainer's v2.2.0 sheet that means the same "fake a connected trainer" setup is printed four times in one sitting, and the comparison against a drivable trainer recurs in four checks. The survey also lists test categories such as "Hardware", not the screens the owner opens. This phase makes the sheet read like a script.
 
-Edwin approved this wording on 2026-09-14: *"Before v2.2.0 ships, Edwin walks the release from a sheet that works like a script. It opens with the app screens this release changed: what each one now shows, with before and after screenshots. Then it gives one procedure per sitting (checks sharing one setup): the setup stated once, each step naming the screen it happens on, and each expectation tagged with the check it satisfies. A tick in the cockpit records the verdict for every check that step satisfies."*
+The goal, in the wording approved on 2026-09-14: *Before v2.2.0 ships, the owner walks the release from a sheet that works like a script. It opens with the app screens this release changed: what each one now shows, with before and after screenshots. Then it gives one procedure per sitting (checks sharing one setup): the setup stated once, each step naming the screen it happens on, and each expectation tagged with the check it satisfies. A tick in the cockpit records the verdict for every check that step satisfies.*
 
 Words used in this phase:
 
@@ -34,7 +34,7 @@ Words used in this phase:
 
 ## Scope
 
-- **Two decisions, both accepted by Edwin on 2026-09-14.** [[ADR-0044-A-Surface-Is-A-Screen-By-Default|ADR-0044]]: a surface is a screen by default, with four rules for states, dialogs, checks that cross screens, and screens placed differently per platform. [[ADR-0045-A-Sitting-Is-Walked-From-A-Written-Procedure|ADR-0045]]: it amends ADR-0029 so the survey comes from change notes and screenshots, and a sitting may be walked from an LLM-written procedure that a script holds to the owed set.
+- **Two decisions, both accepted by the owner on 2026-09-14.** [[ADR-0044-A-Surface-Is-A-Screen-By-Default|ADR-0044]]: a surface is a screen by default, with four rules for states, dialogs, checks that cross screens, and screens placed differently per platform. [[ADR-0045-A-Sitting-Is-Walked-From-A-Written-Procedure|ADR-0045]]: it amends ADR-0029 so the survey comes from change notes and screenshots, and a sitting may be walked from an LLM-written procedure that a script holds to the owed set.
 - **One requirement**: [[REQ-0029-A-Release-Walk-Reads-As-A-Script|REQ-0029]], what a person can observe on the result.
 - **[[FEAT-0030-A-Surface-Is-A-Screen-And-A-Change-Names-Its-Screens|FEAT-0030]]**: the surface rules (TASK-0116), a change note's Impact section naming screens (TASK-0117), and the survey built from change notes and before and after captures (TASK-0118).
 - **[[FEAT-0031-A-Sitting-Is-Walked-From-A-Written-Procedure|FEAT-0031]]**: the procedure format (TASK-0119), the validator (TASK-0120), the sheet printing only owed parts (TASK-0121), the skill that regenerates a procedure (TASK-0122), and the sync to the consumers and the cockpit (TASK-0123).
@@ -50,18 +50,18 @@ Words used in this phase:
 
 ## Exit Criteria
 
-- [x] ADR-0044 and ADR-0045 are accepted, amended or declined by Edwin, and ADR-0029 carries a pointer to whichever amendment was accepted. *(Both accepted 2026-09-14; ADR-0029 carries the pointer to ADR-0045.)*
+- [x] ADR-0044 and ADR-0045 are accepted, amended or declined by the owner, and ADR-0029 carries a pointer to whichever amendment was accepted. *(Both accepted 2026-09-14; ADR-0029 carries the pointer to ADR-0045.)*
 - [x] REQ-0029 is implemented, each criterion ticked with evidence or amended with a recorded reason. *(All eight ticked 2026-09-14, each naming the code and the assertion behind it.)*
 - [x] REQ-0028's survey criterion is amended in its `## Amendments` section, not reworded silently. *(Written 2026-09-14: criterion 2 is superseded by ADR-0045 decision 1, with the measurement that decided it and a pointer to REQ-0029 criterion 3.)*
 - [x] In the template, the fixture test proves the validator fails on an owed part no step cites, on a part two steps cite, on a tag naming a retired check, on a tag naming a step the check does not have, and on a quoted expectation that does not match the check's Expect text. *(Five defects, one fixture each, plus six more the ADR did not name. 28 mutations, none survived — [[TST-0010-A-Procedure-Covers-Every-Owed-Part-Exactly-Once|TST-0010]].)*
-- [~] On your-trainer's REL-0017 Android sheet, the survey lists screens with no test id, and every sitting that has a procedure prints only steps that cite an owed part. **Cut from this phase, because it is another repo's work and Edwin decided on 2026-09-14 that v2.2.0 waits.** your-trainer's PHASE-024 has to run first: TASK-0900 (the surface mapping Edwin approves), TASK-0902 (the `area:` rewrite), TASK-0904 (captures) and TASK-0906 (the procedures). The machinery is there and synced — `walk-sheet.py --check` runs clean on that repo today, reporting thirteen sittings with no procedure and seven change notes with no Impact list, which is the worklist. Measured there 2026-09-14: 39 owed Android checks, 180 owed parts, 16 surfaces, no `gallery:` key yet.
+- [~] On your-trainer's REL-0017 Android sheet, the survey lists screens with no test id, and every sitting that has a procedure prints only steps that cite an owed part. **Cut from this phase, because it is another repo's work and v2.2.0 waits (decided 2026-09-14).** your-trainer's PHASE-024 has to run first: TASK-0900 (the surface mapping the owner approves), TASK-0902 (the `area:` rewrite), TASK-0904 (captures) and TASK-0906 (the procedures). The machinery is there and synced — `walk-sheet.py --check` runs clean on that repo today, reporting thirteen sittings with no procedure and seven change notes with no Impact list, which is the worklist. Measured there 2026-09-14: 39 owed Android checks, 180 owed parts, 16 surfaces, no `gallery:` key yet.
 - [x] TESTING.md "The walk" still states the rules once. The skills, templates, generator and cockpit link there. *(Rule 2 replaced, rules 5 and 8 narrowed, rule 9 added; "Nine rules" now. Everything downstream links by section name and restates none of it.)*
 
-## Edwin's decisions, 2026-09-14
+## The owner's decisions, 2026-09-14
 
-> "v2.2.0 should wait. go with your recommendations for the others, will I start the project-os-dev and cockpit phase first?"
+> Decided: v2.2.0 waits, and the recommendations on all other points are accepted. Still open then: which phase starts first (see "Start order").
 
-"The recommendations" he accepted, recorded as his decisions:
+The accepted recommendations, recorded as decisions:
 
 1. **The close-out step is accepted.** Change notes list the screens they changed, and an LLM drafts the sentence. ADR-0045 decision 2 stands and TASK-0117 goes ahead.
 2. **A procedure is written once per sitting for the whole product, not per release.** The validator decides what prints.
@@ -73,7 +73,7 @@ Smaller points: procedures live in one file per sitting under `docs/tests/accept
 
 ## Start order
 
-Edwin asked whether project-os-dev and the cockpit start first. The answer:
+Do project-os-dev and the cockpit start first? The order:
 
 1. **This phase goes first**: FEAT-0030's surface rules and FEAT-0031's procedure format and validator, TASK-0116 to TASK-0120.
 2. **In parallel**: your-trainer TASK-0900 (the mapping table), because it depends only on the accepted ADR-0044.
@@ -84,12 +84,12 @@ Edwin asked whether project-os-dev and the cockpit start first. The answer:
 
 - **Order inside this phase.** TASK-0116 and TASK-0119 land the text. TASK-0117 and TASK-0118 need TASK-0116. TASK-0120 and TASK-0121 need TASK-0119. TASK-0122 needs TASK-0120. TASK-0123 is last.
 - **Files change in the template repo** (`~/Dev/repos/project-os`). This repo holds the record, as in PHASE-0004. The template's own `SNAPSHOT.yaml` is a blank template and gets no planning items.
-- **Parallel work downstream.** your-trainer's screen mapping (its TASK-0900, which pauses for Edwin's approval) and the cockpit's step ticks (its TASK-0624, built against a fixture) can start before this phase finishes.
+- **Parallel work downstream.** your-trainer's screen mapping (its TASK-0900, which pauses for the owner's approval) and the cockpit's step ticks (its TASK-0624, built against a fixture) can start before this phase finishes.
 - **Risk scan.** No new external dependency or environment variable. The generator gains one input (change notes since a git tag), which means it now runs `git` to find the last release tag. That is a new runtime dependency on git history being present, which a shallow CI clone does not have. Recorded on TASK-0118 as a design constraint rather than a `RISK-*`, because the fallback is stated there.
 
 ## Added after close: FEAT-0033, 2026-09-25
 
-[[FEAT-0033-A-Walk-Keeps-Required-Preparation|FEAT-0033]], with [[TASK-0125-Retain-Declared-Preparation-And-Relevant-Setup|TASK-0125]] and [[REQ-0031-Preparation-Is-Declared-And-Validated|REQ-0031]], was placed in this phase on 2026-09-25 by Edwin's decision. It had no phase until then. It came out of Your Trainer walking this phase's procedures from 2026-09-16: filtering a procedure to its owed steps dropped the actions needed to reach them. It extends this phase's procedure format with declared prerequisites, scoped setup and platform declarations (ADR-0046). It was done on 2026-09-24 after a two-round independent review. The exit criteria above are this phase's own and are unchanged.
+[[FEAT-0033-A-Walk-Keeps-Required-Preparation|FEAT-0033]], with [[TASK-0125-Retain-Declared-Preparation-And-Relevant-Setup|TASK-0125]] and [[REQ-0031-Preparation-Is-Declared-And-Validated|REQ-0031]], was placed in this phase on 2026-09-25 by the owner's decision. It had no phase until then. It came out of Your Trainer walking this phase's procedures from 2026-09-16: filtering a procedure to its owed steps dropped the actions needed to reach them. It extends this phase's procedure format with declared prerequisites, scoped setup and platform declarations (ADR-0046). It was done on 2026-09-24 after a two-round independent review. The exit criteria above are this phase's own and are unchanged.
 
 ## What this phase landed, 2026-09-14
 
@@ -117,4 +117,4 @@ Two things about those eight are worth carrying into the next phase.
 
 **Round two found one more thing, and it was mine.** The eighth fix made `--check` carry on past any `WalkError`, which also carried a broken ledger — a filename naming no platform, an entry dated `2026-13-45` — out of everything that reads one on a commit. Fixed with a narrow `NothingToWalk` and two assertions, not filed. Twice in this phase, making something quieter made it blind; the first time was deliberate and recorded, the second took a second reviewer.
 
-**Not done and deliberately so:** the exit criterion above about your-trainer's real sheet. That is its PHASE-024, and Edwin's decision on 2026-09-14 was that v2.2.0 waits.
+**Not done and deliberately so:** the exit criterion above about your-trainer's real sheet. That is its PHASE-024, and the owner's decision on 2026-09-14 was that v2.2.0 waits.

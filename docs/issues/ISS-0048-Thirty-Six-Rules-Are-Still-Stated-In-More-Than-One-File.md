@@ -22,7 +22,7 @@ tests: []
 
 The first drift sweep under [[ADR-0024-A-Normative-Rule-Is-Stated-Once|ADR-0024]] found 36 confirmed restatements and 6 borderline pointer-plus-summary cases across the template's instruction files, skills, templates and root files. Fifteen of the 36 disagree with each other, which is the failure the rule exists to stop: an agent reading two of those files is told two different rules. The four fixed today (ISS-0041 to ISS-0043 and the pause rule) were the ones a person had noticed; a full read of the corpus found the rest.
 
-> [!quote] As reported — 2026-09-03 (the drift-sweep agent, clean context)
+> [!note] Reported — 2026-09-03 (the drift-sweep agent, clean context)
 > Every file in the domain was read (17 instruction files, 25 skills, 19 templates plus SCHEMAS.md, AGENTS.md, CONTEXT.md, PHASES.md, the four adapter docs, the eight hook scripts and three Codex helper scripts, and the generated outputs). Nothing was edited.
 
 Filed at `triage` because several rows need a decision before they can be fixed, not because the defect is unclear: which model the acceptance verdict follows (row 1, the same question as ISS-0046), whether the Codex path requires a change note before every edit (row 17), and which script owns `metrics.counts` (row 11).
@@ -102,9 +102,9 @@ Each rule has one home file; every other document links to it. The docs-audit dr
 
 ## Next Actions
 
-- [x] Decide rows 1 and 3 with ISS-0046: Edwin, 2026-09-03, no verdict on the note for a `command:` test (ADR-0025); the acceptance verdict follows the newest decision, the ledger (ADR-0037). Fixed in template commits `87b64cf` and `09ae4dc`.
-- [x] Decide row 17: Edwin, 2026-09-03, at close-out when behaviour changes; the Codex helper warns instead of failing (`01ac917`).
-- [x] Decide row 11: Edwin, 2026-09-03, the sync script owns it and the repair flag stays; SNAPSHOT.md says both (`80a5b5c`).
+- [x] Decide rows 1 and 3 with ISS-0046: the owner, 2026-09-03, no verdict on the note for a `command:` test (ADR-0025); the acceptance verdict follows the newest decision, the ledger (ADR-0037). Fixed in template commits `87b64cf` and `09ae4dc`.
+- [x] Decide row 17: the owner, 2026-09-03, at close-out when behaviour changes; the Codex helper warns instead of failing (`01ac917`).
+- [x] Decide row 11: the owner, 2026-09-03, the sync script owns it and the repair flag stays; SNAPSHOT.md says both (`80a5b5c`).
 - [x] Fix the fifteen disagreeing rows first (1, 3, 4, 8, 9, 10, 11, 12, 14, 16, 17, 18, 30, 31, 32), one commit per home file, deleting the copy and linking. Template commits `ab94b0c`, `edec25d`, `80a5b5c`, `01ac917`, `09ae4dc`.
 - [x] Then the twenty-one agreeing rows and the borderline six. Same commits; pass 2 (at `5cf6ded`) found 26 rows gone, 10 still restated and 8 new sites, all taken up in `09ae4dc`.
 - [ ] Re-run the sweep until two consecutive passes find nothing (docs-audit quiescence rule), and record the passes in a change note. No clean pass currently stands: pass 7 was clean, pass 8 re-read the corpus without the earlier tables and found 21, and passes 9 to 11 found 2, 5 and 25. Pass 11's count is the widest domain any pass has read, not a regression -- it was the first to open the `.base` views, `docs/STYLEGUIDE.md`, `docs/releases/README.md`, `MANIFEST.yaml` and the rule-bearing regions of `validate-docs.py`.
@@ -135,7 +135,7 @@ Each pass is a full read of the domain in a clean context, as the docs-audit ski
 
 **Where this stands.** Pass 12 has returned and is recorded below: 25 findings, four of four spot-checked confirmed real, and almost none of them the same findings as pass 11's. Its fixes are **not** applied -- the pass is recorded, the high-severity hook bug is filed as [[ISS-0051-The-Verification-Hook-Blocks-Every-Feature-That-Follows-The-Acceptance-Rule|ISS-0051]], and the rest await the decision below.
 
-**The quiescence rule looks unreachable and the evidence is now strong enough to say so.** Twelve passes have run. The per-pass counts are 36, 26, 2, 3, 2, 2, 0, 21, 2, 5, 25, 25. Pass 7 was clean and pass 8 found 21. Pass 11 found 25, every one was fixed, and pass 12 then found 25 more that pass 11 had not raised. A clean-context pass over ~130 files samples a different subset of the defect space each time; it does not converge on it. "Two consecutive passes find nothing" assumes convergence, and this corpus does not converge. Edwin raised exactly this concern on 2026-09-04; the options are in the reply and no decision is recorded yet.
+**The quiescence rule looks unreachable and the evidence is now strong enough to say so.** Twelve passes have run. The per-pass counts are 36, 26, 2, 3, 2, 2, 0, 21, 2, 5, 25, 25. Pass 7 was clean and pass 8 found 21. Pass 11 found 25, every one was fixed, and pass 12 then found 25 more that pass 11 had not raised. A clean-context pass over ~130 files samples a different subset of the defect space each time; it does not converge on it. "Two consecutive passes find nothing" assumes convergence, and this corpus does not converge. Exactly this concern was raised on 2026-09-04; the options are in the reply and no decision is recorded yet.
 
 **What pass 11 changed**, all committed: template `acdcccb` (retired statuses out of the shipped Obsidian views and six documents and two hooks), `7c13209` (SYNCING.md, docs/OWNERSHIP.md and SCHEMAS.md stop restating what other files own), `e2bee28` (four bad citations, four stale indexes, and homes for the staleness window and HC-005's trigger list). Synced into project-os-dev as `00b4fd8` with [[CHG-20260904-Views-Stop-Filtering-On-Retired-Statuses]].
 
@@ -143,7 +143,7 @@ Each pass is a full read of the domain in a clean context, as the docs-audit ski
 
 **Quiescence is further away than the pass numbers suggest.** Pass 7 was clean, but pass 8 re-read the corpus *without* the earlier findings tables and found 21. That is the lesson worth keeping: a pass primed with the previous table confirms the previous table. Passes 9, 10 and 11 found 2, 5 and 25, and pass 11's jump is domain, not regression — it was the first to open the `.base` views, `docs/STYLEGUIDE.md`, `docs/releases/README.md`, `tools/sync/MANIFEST.yaml` and the rule-bearing regions of `validate-docs.py`. Brief each new pass to enumerate with `find` rather than work from a list, and do not hand it this table.
 
-**Paused on a decision, 2026-09-04.** Edwin asked whether the clean-context review is worth what it costs, saying he cannot tell whether the reviewer checks the right things or steers the work wrong, and proposed capping the review cycles and putting a human acceptance test in the loop. The five options are now written up as [[ADR-0026-When-A-Drift-Sweep-Stops|ADR-0026]], `proposed`, with the measurement as its Context and three acceptance criteria for the threads it leaves open. Nothing resumes here until it is decided:
+**Paused on a decision, 2026-09-04.** The question is whether the clean-context review is worth its cost, since a person cannot see if the reviewer looks at the right things or sends the work the wrong way. Two measures were proposed: a limit on the number of review cycles, and an acceptance test by a person. The five options are now written up as [[ADR-0026-When-A-Drift-Sweep-Stops|ADR-0026]], `proposed`, with the measurement as its Context and three acceptance criteria for the threads it leaves open. Nothing resumes here until it is decided:
 
 1. Replace the quiescence rule with a bounded budget (run, fix, record, stop) instead of "two consecutive clean passes".
 2. Run passes in parallel at one commit and keep what two of three agree on, rather than sequentially after each fix.
@@ -157,7 +157,7 @@ The measurement behind that reply, kept because it is the argument: the per-pass
 
 **A retracted finding, 2026-09-04.** An earlier version of this handoff said `close-out-check.sh` keeps no record of whether a handoff was written and therefore blocks every stop, making its own message false. That was wrong, and it is corrected here rather than deleted because a retraction that leaves no trace is how a wrong finding gets re-filed. The hook reads `stop_hook_active` from the payload and exits 0 when it is true (`close-out-check.sh:16-19`), and `test-hooks.sh` asserts exactly that ("the loop guard lets the second stop through"). It blocked twice in that session because each stop followed new work and was a fresh stop, which is the intended behaviour. No defect; nothing to file.
 
-**Done since the pause, 2026-09-04.** Edwin asked for two things and both landed. [[ISS-0051-The-Verification-Hook-Blocks-Every-Feature-That-Follows-The-Acceptance-Rule|ISS-0051]] is `fixed` (template `ad61433`, synced here): the HC-003 hook gained the validator's two exemptions, HC-003 states them once for both gates to read, a waiver needs an expiry in both, and TST-0007 gained six assertions that fail against the old logic. [[ADR-0026-When-A-Drift-Sweep-Stops|ADR-0026]] is written and `proposed` at option 5, carrying Edwin's concern verbatim and three open acceptance criteria. Recorded as [[CHG-20260904-The-Verification-Gate-Stops-Blocking-Acceptance-Checks]].
+**Done since the pause, 2026-09-04.** Two things were required and both landed. [[ISS-0051-The-Verification-Hook-Blocks-Every-Feature-That-Follows-The-Acceptance-Rule|ISS-0051]] is `fixed` (template `ad61433`, synced here): the HC-003 hook gained the validator's two exemptions, HC-003 states them once for both gates to read, a waiver needs an expiry in both, and TST-0007 gained six assertions that fail against the old logic. [[ADR-0026-When-A-Drift-Sweep-Stops|ADR-0026]] is written and `proposed` at option 5, carrying the concern above and three open acceptance criteria. Recorded as [[CHG-20260904-The-Verification-Gate-Stops-Blocking-Acceptance-Checks]].
 
 **Approaches set aside.**
 
@@ -201,7 +201,9 @@ No new risks: prose and two hook scripts, already covered by TST-0007's shape of
 ## Decision record
 
 > [!note] Accept — 2026-09-03 (user:edwin)
-> Ask me for each of these decisions in plain language.
+> How are the rows that need a decision settled?
+> Decided: one question for each row, put in plain language.
 
 > [!note] Decide — 2026-09-03 (user:edwin)
-> Rows 1, 3 and 30, asked in plain language: "No verdict on the note" (ADR-0025). Row 17: "At close-out, when behaviour changes". Row 11: "sync script owns it, keep the repair flag".
+> Rows 1, 3, 30, 17 and 11, each asked in plain language.
+> Decided: rows 1, 3 and 30, the note carries no verdict (ADR-0025). Row 17, the change note is due at close-out when behaviour changes. Row 11, the sync script is the owner and the repair flag stays.

@@ -22,7 +22,7 @@ tests: []
 
 `walk-sheet.py` finds new change notes with `git diff --diff-filter=A --name-only <tag>..HEAD -- docs/changes`. Git pairs a deleted file with an added one when they are similar enough — the default is 50% — and a pair is a rename, not an addition. So deleting one change note in the same range as adding another can make the new note invisible to the survey, silently.
 
-> [!quote] As reported — 2026-09-14 (model:claude-opus-5, independent review of PHASE-0005)
+> [!note] Reported — 2026-09-14 (model:claude-opus-5, independent review of PHASE-0005)
 > **Git's default rename detection can suppress a genuinely new change note.** Deleting a pre-tag note while adding a post-tag one pairs them at 65% similarity, `--diff-filter=A` returns nothing, and the survey prints "No change note names a screen". Requires deleting a change note, which LIFECYCLE forbids.
 
 ## Repro

@@ -23,7 +23,7 @@ tags: [phase, prompting-guides]
 
 On 2026-09-03 the template was reviewed against the Claude Fable 5.1, Fable 5 and Opus 5 prompting guides ([[Prompting-Guide-Review-2026-09-03]]). The review found the rules mostly right and the delivery wrong: four contradictions, instruction files that carry history into every session, and stop-points and delegation hints tuned for a model that had to be told to pause. This phase is the work that follows from it.
 
-The items were first parked in PHASE-999. Edwin decided the same day that a coherent body of work with an order and a plan is a phase, not parking, so they moved here.
+The items were first parked in PHASE-999. Decided the same day: work that belongs together and has an order and a plan is a phase, not parking. So they moved here.
 
 ## Scope
 
@@ -33,7 +33,7 @@ The items were first parked in PHASE-999. Edwin decided the same day that a cohe
 - **Four features** carrying the other findings: FEAT-0024 (one pause rule and the scope rules), FEAT-0025 (writing rules for the final message and length limits), FEAT-0026 (trim the instruction files loaded every session), FEAT-0027 (the hint serves focus state instead of pushing delegation).
 - **Two requirements and one decision**: REQ-0026 (word budgets), REQ-0027 (every normative rule stated once, superseding REQ-0018), ADR-0024 (accepted with option 1).
 
-- **The Opus 5.5 guide, added 2026-09-24.** Edwin asked for a review of the Opus 5.5 prompting guide and then for its changes to be filed and built ([[Opus-5-5-Prompting-Guide-Review-2026-09-24]]). Five of the six changes are [[FEAT-0039-Opus-5-5-Prompting-Guide-Conformance|FEAT-0039]]. The sixth is [[TASK-0080]], which serves the in-flight part of the snapshot at session start; it was already planned under [[FEAT-0021-Serve-Orientation-Answer-Lookup|FEAT-0021]] and moved here from the parking lot. FEAT-0021's other task, TASK-0081 (a lookup query), stays in PHASE-999. Found while building it: [[ISS-0084-An-In-Flight-Task-Can-Be-Missing-From-The-Snapshot|ISS-0084]], a validator gap, fixed the same day by [[TASK-0161]].
+- **The Opus 5.5 guide, added 2026-09-24.** Required: a review of the Opus 5.5 prompting guide, and then its changes filed and built ([[Opus-5-5-Prompting-Guide-Review-2026-09-24]]). Five of the six changes are [[FEAT-0039-Opus-5-5-Prompting-Guide-Conformance|FEAT-0039]]. The sixth is [[TASK-0080]], which serves the in-flight part of the snapshot at session start; it was already planned under [[FEAT-0021-Serve-Orientation-Answer-Lookup|FEAT-0021]] and moved here from the parking lot. FEAT-0021's other task, TASK-0081 (a lookup query), stays in PHASE-999. Found while building it: [[ISS-0084-An-In-Flight-Task-Can-Be-Missing-From-The-Snapshot|ISS-0084]], a validator gap, fixed the same day by [[TASK-0161]].
 
 ## Out of Scope
 
@@ -101,9 +101,9 @@ The five failures in the first table are not caused by today's changes. The flee
 ## Notes
 
 - Sequencing follows the review's "Suggested order": the contradictions first, then the one-sentence rules, then WRITING.md and the length limits, then the trim and the hook and hint rewrites. FEAT-0027 and FEAT-0021 both serve focus state; the proposed split is that SessionStart carries the slice and the per-prompt hint carries only what changes within a session.
-- Decisions Edwin took on 2026-09-03: ADR-0024 accepted with option 1; a real phase instead of parking; retarget the subagent pins (ISS-0044); no test may sit failing, so TST-0005 to TST-0007 are draft until their harnesses exist; the word budgets for the four files other than LIFECYCLE.md are provisional and he is unsure how useful they are (REQ-0026).
+- Decisions taken on 2026-09-03: ADR-0024 accepted with option 1; a real phase instead of parking; retarget the subagent pins (ISS-0044); no test may sit failing, so TST-0005 to TST-0007 are draft until their harnesses exist; the word budgets for the four files other than LIFECYCLE.md are provisional, and their usefulness is in doubt (REQ-0026).
 - Everything lands in `~/Dev/repos/project-os` except the second half of TASK-0095, which edits this repo's review runner.
 
 ## Closed, 2026-09-25
 
-Every exit criterion is ticked with its evidence and every note naming this phase is resolved. The last session, on Edwin's instruction to complete and test the phase in full: TASK-0081 closed FEAT-0021 after a two-round review; ISS-0053 and ISS-0052 are fixed with four validator checks, each measured over the fleet and mutation-tested (TST-0025); the drift dimension was re-measured (ADR-0026). Left with Edwin: whether to narrow the drift dimension's brief, as that re-measurement recommends.
+Every exit criterion is ticked with its evidence and every note naming this phase is resolved. The last session, on the owner's instruction to complete and test the phase in full: TASK-0081 closed FEAT-0021 after a two-round review; ISS-0053 and ISS-0052 are fixed with four validator checks, each measured over the fleet and mutation-tested (TST-0025); the drift dimension was re-measured (ADR-0026). Left with the owner: whether to narrow the drift dimension's brief, as that re-measurement recommends.

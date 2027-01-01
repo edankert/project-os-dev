@@ -26,7 +26,7 @@ Three things are now false on the record:
 
 - `tools/instructions/DECISIONS.md` line 117 still says "**This is checked.** `DECISION-RULE` is an error when a decision note carries a `## Rule` heading and its `## Domain` or `## Conformance` section is missing or empty."
 - The template's own harness, `tools/scripts/test-decision-rule.py`, fails on a clean tree with `AttributeError: module 'vd' has no attribute 'validate_decision_rule'`.
-- This repo's [[TST-0004-Decision-Rule-Check|TST-0004]] carries `status: passing` with `last_run: 2026-08-12T18:17Z`. Its command is that harness. A dry run of `tools/scripts/run-tests.py --filter TST-0004` today reports the failure; the status has not been stamped because stamping it makes FEAT-0023, which is `done`, fail the verification invariant and blocks every commit in this repo until the template is fixed. That is Edwin's call, recorded here rather than taken silently.
+- This repo's [[TST-0004-Decision-Rule-Check|TST-0004]] carries `status: passing` with `last_run: 2026-08-12T18:17Z`. Its command is that harness. A dry run of `tools/scripts/run-tests.py --filter TST-0004` today reports the failure; the status has not been stamped because stamping it makes FEAT-0023, which is `done`, fail the verification invariant and blocks every commit in this repo until the template is fixed. That is the owner's call, recorded here rather than taken silently.
 
 A rule-ADR whose conformance is gone binds nothing (ADR-0023). ADR-0024, accepted today, is a rule-ADR that relies on the same convention.
 
@@ -58,7 +58,7 @@ The check is absent, the harness cannot import it, and the test note records a p
 
 - [x] Restore `validate_decision_rule` and its DECISION-RULE wiring in the template validator from `6ca15f4` and `4aa2238`, and make the harness pass.
 - [x] Check the bundled cockpit validator and the twelve vendored copies for the same loss; the removing commit was an acceptance-model change and may have been hand-merged elsewhere.
-- [x] Stamp TST-0004 with `run-tests.py --write` once the template is fixed, or now if Edwin prefers the honest red over the blocked commits.
+- [x] Stamp TST-0004 with `run-tests.py --write` once the template is fixed, or now if the honest red is better than the blocked commits.
 - [x] Ask why the harness did not catch this: it is a `TST-*` with a `command:` and nothing ran it between 2026-08-12 and today. The per-commit runner exists; it is not wired to pre-commit or CI here.
 
 ## Resolution
@@ -67,7 +67,7 @@ Fixed in the template by commit `66cd2a4` on 2026-09-03 (CHG-20260903-Decision-R
 
 The bundled cockpit validator lacks the check and was not patched: it is a separately maintained fork owned by project-os-cockpit, about 1,200 diff lines away from the template file, so the fix belongs there and is a follow-up in the template's change note. The other fleet copies are plain syncs and get the check at their next sync.
 
-[[TST-0004-Decision-Rule-Check|TST-0004]] was stamped by `run-tests.py --write` after the fix, at 2026-09-03T15:31Z, passing. Edwin chose the order: fix first, then stamp, so this repo never carried a red test that blocked commits.
+[[TST-0004-Decision-Rule-Check|TST-0004]] was stamped by `run-tests.py --write` after the fix, at 2026-09-03T15:31Z, passing. The decided order was to fix first and then stamp, so this repo never carried a red test that blocked commits.
 
 Why nothing caught it: the harness is run only by `run-tests.py`, and nothing runs that at pre-commit or in CI here. Wiring it is the second follow-up in the template's change note.
 

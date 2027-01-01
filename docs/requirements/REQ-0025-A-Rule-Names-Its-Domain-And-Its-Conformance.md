@@ -29,7 +29,7 @@ review_verdict: approved
 
 # A rule names its domain and its conformance
 
-*Status history: `draft` → `approved` 2026-08-12 (authority: Edwin, "accept the four ADRs and start the implementation" — the same act that accepted [[ADR-0022]] and [[ADR-0023]]); `approved` → `implemented` 2026-08-12 at [[FEAT-0023]] close-out, each criterion ticked below against the landed change (project-os commit `6ca15f4`).*
+*Status history: `draft` → `approved` 2026-08-12 (authority: user:edwin, who approved the four ADRs and the start of the work in one decision — the same act that accepted [[ADR-0022]] and [[ADR-0023]]); `approved` → `implemented` 2026-08-12 at [[FEAT-0023]] close-out, each criterion ticked below against the landed change (project-os commit `6ca15f4`).*
 
 ## Statement
 

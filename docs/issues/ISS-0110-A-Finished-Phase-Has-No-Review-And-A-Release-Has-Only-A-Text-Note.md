@@ -8,7 +8,7 @@ phase: ""
 owner: user:edwin
 created: 2026-10-20
 updated: 2026-10-20
-source: ["Edwin, 2026-10-20, in your-trainer: 'as part of SCRUM, the team does a sprint review, in which they show case all the functionality added in the sprint for the different stakeholders to provide some input ... that would be good to introduce here as well, when a phase is completed that we should have a phase review in which the LLM show cases all the changes?'", "Edwin, 2026-10-20: 'yes, record it upstream'", "Edwin, 2026-10-20: 'I am thinking now that actually that release-notes are a little old fashioned, can we turn this phase/review and new test infrastructure in a more interactive/visually appealing release note, not just for beta testers but for everybody?'"]
+source: ["Chat, 2026-10-20, in your-trainer, on a review at the end of each phase, like the sprint review in SCRUM", "Chat, 2026-10-20, approval to record it upstream", "Chat, 2026-10-20, on a more visual and interactive release note for everybody, beta testers included"]
 reported_by: agent
 question: "Should the template add a phase review, generated when a phase's exit criteria are met and closed by the owner's verdict on each item, and should the same data produce a public release page in place of a text release note?"
 severity: medium

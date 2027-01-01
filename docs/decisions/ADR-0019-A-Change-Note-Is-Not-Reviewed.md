@@ -7,13 +7,13 @@ status: accepted
 owner: user:edwin
 created: 2026-08-12
 updated: 2026-08-12
-source: ["Edwin 2026-08-11, using project-os-cockpit: 'Not sure why these CHG notes are open, they seem to in general store the changes that happened and do not need any review.'", "Measured 2026-08-11 in project-os-cockpit: the overview obligation badge read 87 and 87 of 87 were change-note reviews"]
+source: ["Chat, 2026-08-11, while using project-os-cockpit, on change notes shown as open", "Measured 2026-08-11 in project-os-cockpit: the overview obligation badge read 87 and 87 of 87 were change-note reviews"]
 decision: "A CHG-* note carries no independent-review obligation. REVIEW gates TST-* notes and the transitions to requirement `implemented` and feature `done`. `REVIEW_SETTLED_STATUSES` drops its `changes` entry; QUALITY.md drops `CHG-*` from the requiring sentence."
 context: "ADR-0011 promoted REVIEW on a dated cutover (2026-10-23) and named its scope an open question in its own consequences. A year of evidence answered it: the obligation was never discharged anywhere."
 alternatives:
   - "Wire review into close-out so it does run — ADR-0011's other branch. Rejected on the evidence: it HAS been wired into close-out in the adapter for months, and the notes still went unreviewed, because the step that gets skipped under context pressure is the one whose value nobody can state"
   - "Discharge in bulk at release time, one pass per release. Rejected: it keeps a gate whose value nobody can state and attaches it to the moment already carrying the most work"
-  - "Keep it and make the surface lead to the queue. Rejected by Edwin: making 87 six-month-old notes easier to work through is not the same as their being worth working through"
+  - "Keep it and make the surface lead to the queue. Rejected by the owner: making 87 six-month-old notes easier to work through is not the same as their being worth working through"
   - "Narrow to CHG-* only, the wording ADR-0011 actually used. Rejected as the exact inverse of the evidence: the TST-* half is where a second pair of eyes changes an outcome, and it is the half that was being skipped alongside"
 consequences:
   - "`REVIEW_SETTLED_STATUSES` loses its `changes` entry; the 2026-10-23 promotion still lands, for tests only, and no longer reds every repo's CI over change notes"

@@ -41,7 +41,7 @@ Builds the script that saves an estimate, the rule that tells an agent to use it
 
 ## Decided after this note was written
 
-- When an agent ends its turn with something only Edwin can answer while helpers still run, it first runs `estimate.py --finish`, because he is needed now.
+- When an agent ends its turn with something only the owner can answer while helpers still run, it first runs `estimate.py --finish`, because he is needed now.
 - A session in a second git worktree shows no estimate in this version.
 - Only the main session estimates, never a sub-agent.
 

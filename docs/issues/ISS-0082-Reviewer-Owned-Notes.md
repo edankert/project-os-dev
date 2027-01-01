@@ -52,4 +52,4 @@ Their enforcement is no better than ours — it is also prose, read by the same 
 - [ ] Decide (see `question:` in the frontmatter).
 - [ ] Inventory which fields are somebody else's judgement written by the author. `review_verdict` and `reviewed_by` are the obvious pair; the requirement approval in [[ISS-0077-Who-Approves-Requirements]] is a third, and that issue is really the same defect seen from a different file.
 - [ ] Check the overlap with [[ISS-0017-Review-Verdicts-Never-Expire]]. A verdict that cannot be self-written and a verdict that expires when the code changes are two halves of making the field mean something.
-- [x] Triaged by Edwin on 2026-09-22 and parked in [[PHASE-999-Parking-Lot|PHASE-999]]. Deferred means still wanted: the `question:` above is the decision re-adoption has to make, not one that is waiting on anyone now.
+- [x] Triaged by the owner on 2026-09-22 and parked in [[PHASE-999-Parking-Lot|PHASE-999]]. Deferred means still wanted: the `question:` above is the decision re-adoption has to make, not one that is waiting on anyone now.

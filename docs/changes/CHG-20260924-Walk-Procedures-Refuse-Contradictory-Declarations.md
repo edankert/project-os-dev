@@ -46,4 +46,4 @@ Also: a problem that holds on every platform prints once from `--check`; ADR-004
 ## Follow-ups
 
 - [ ] Your Trainer's `test-walk-corpus.py` fails 12 of 57, with or without this change, because of the procedure its PHASE-025 close-out added; its TASK-0960.
-- [ ] Edwin: sheet step numbering against procedure prose, and criterion 5's "actual parent" for screens three levels deep.
+- [ ] For the owner to decide: sheet step numbering against procedure prose, and criterion 5's "actual parent" for screens three levels deep.
