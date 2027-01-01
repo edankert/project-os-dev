@@ -48,6 +48,7 @@ focus:
   feature: "FEAT-0045"
   # 2026-12-29, later: FEAT-0046 is the focus: the owner can talk to the main session at any time while helpers work (step 1 of the main-agent proposal, for all projects). TASK-0241 to TASK-0243 are done (project-os 1da37df, not pushed). FEAT-0046 stays doing: TST-0060, the review and the sync are open. It ends at a local commit in project-os and here; the sync waits for the owner's approval, once FEAT-0045's return times have been looked at.
   # 2026-12-29: agents say when the owner is needed again, and the first version is built. TASK-0239 and TASK-0240 are done (project-os ff8b5ab, synced here, not pushed). FEAT-0045 waits on the owner's TST-0054 and the independent review. The cockpit's half is project-os-cockpit FEAT-0189. FEAT-0044 stays doing until the TST-0053 walk and its review.
+  # 2026-12-22: TASK-0238 is done, in project-os e330551 (green run 51020878793): the five subagents run on Opus 5.6 and Sonnet 5.6. All 26 repos are synced from it.
   # 2026-12-19, newest: TASK-0235, TASK-0236 and TASK-0237 are done, in project-os 306770c, 67c5243 and 81d8a86 (green run 50515911914), and synced here. The Supernote repos hold the template's validator.
   # 2026-12-19, last: TASK-0234 is done in project-os e4ad1d8 and synced here: after a rule's date an old finding warns and a new finding is an error (decided: a new finding must be fixed), and the old ones are listed in tools/GRANDFATHERED.yaml.
   # 2026-12-19, later: FEAT-0044 is built in project-os a2092db..9119609, pushed with green CI in both jobs, and synced here. The three open points were decided the same day: a rule past its date is an error only under validate-docs.sh --release (TASK-0231, ADR-0011 amended), the pre-push hook refuses a commit that fails the docs checks (TASK-0226), and CI runs a failing test a second time (TASK-0227; REQ-0040 and ADR-0025 amended). TASK-0230 to TASK-0233 are done. TASK-0225 to TASK-0229 stay doing until the TST-0053 walk; then the independent review. The other repos get the changes at their next template sync.
@@ -130,7 +131,7 @@ items:
       owner: user:edwin
       goal: "Bring the template's instructions, skills, hooks and subagents in line with the Claude 5 prompting guides: remove the contradictions, state each rule once, trim what every session loads, and stop the hooks and hints from teaching bypasses"
       features: [FEAT-0039, FEAT-0021, FEAT-0024, FEAT-0025, FEAT-0026, FEAT-0027, FEAT-0028]
-      tasks: [TASK-0156, TASK-0157, TASK-0158, TASK-0159, TASK-0160, TASK-0080, TASK-0081, TASK-0163, TASK-0164, TASK-0165, TASK-0166, TASK-0167, TASK-0090, TASK-0091, TASK-0092, TASK-0093, TASK-0094, TASK-0095, TASK-0096, TASK-0097, TASK-0098, TASK-0099, TASK-0100, TASK-0101, TASK-0102, TASK-0103, TASK-0104, TASK-0105, TASK-0106, TASK-0107, TASK-0108, TASK-0109, TASK-0161, TASK-0246]
+      tasks: [TASK-0156, TASK-0157, TASK-0158, TASK-0159, TASK-0160, TASK-0080, TASK-0081, TASK-0163, TASK-0164, TASK-0165, TASK-0166, TASK-0167, TASK-0090, TASK-0091, TASK-0092, TASK-0093, TASK-0094, TASK-0095, TASK-0096, TASK-0097, TASK-0098, TASK-0099, TASK-0100, TASK-0101, TASK-0102, TASK-0103, TASK-0104, TASK-0105, TASK-0106, TASK-0107, TASK-0108, TASK-0109, TASK-0161, TASK-0238, TASK-0246]
       note: "Reopened for new scope 2026-09-24: the Opus 5.5 guide review. The 2026-09-03 scope (FEAT-0024 to FEAT-0028) is recorded in the phase note."
     PHASE-0004:
       file: docs/phases/PHASE-0004-The-Walk.md
@@ -239,7 +240,7 @@ items:
       owner: user:edwin
       phase: "[[PHASE-0003]]"
       requirements: []
-      tasks: [TASK-0156, TASK-0157, TASK-0158, TASK-0159, TASK-0160]
+      tasks: [TASK-0156, TASK-0157, TASK-0158, TASK-0159, TASK-0160, TASK-0238]
       tests: [TST-0005, TST-0006, TST-0007, TST-0012, TST-0014]
       related: [FEAT-0021, TASK-0080]
       note: "Five of the six changes from the 2026-09-24 Opus 5.5 guide review; the sixth is TASK-0080. All in the template."
@@ -2848,8 +2849,8 @@ metrics:
     features_done: 37
     phases_total: 11
     phases_done: 8
-    tasks_total: 245
-    tasks_done: 232
+    tasks_total: 246
+    tasks_done: 233
     tests_total: 48
     tests_passing: 0
     tests_failing: 0

@@ -11,7 +11,7 @@ updated: 2026-09-24
 source: ["[[Opus-5-5-Prompting-Guide-Review-2026-09-24]]", "user request 2026-09-24: file the documents and implement"]
 goal: "The template's subagents run on the current model and record it, the close-out hook names the unticked boxes of the task in focus, the pause rule names the early stops it forbids, external material is treated as evidence rather than instructions, and the reviewer sees its tool-call count on every call."
 requirements: []
-tasks: ["[[TASK-0156]]", "[[TASK-0157]]", "[[TASK-0158]]", "[[TASK-0159]]", "[[TASK-0160]]"]
+tasks: ["[[TASK-0156]]", "[[TASK-0157]]", "[[TASK-0158]]", "[[TASK-0159]]", "[[TASK-0160]]", "[[TASK-0238]]"]
 release: ""
 acceptance_exception: "The template has no user-facing screen. The hooks, the generator and the instruction files are checked by the command tests TST-0005, TST-0006, TST-0007, TST-0012 and TST-0014, and a headless session confirmed what reaches its context."
 acceptance: ""

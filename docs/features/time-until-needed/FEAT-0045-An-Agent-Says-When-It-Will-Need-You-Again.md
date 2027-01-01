@@ -7,7 +7,7 @@ status: doing
 phase: ""
 owner: user:edwin
 created: 2026-12-29
-updated: "2026-12-29"
+updated: "2027-01-01"
 source: ["Chat, 2026-12-29: two prompts, summarised under As requested"]
 goal: "At the start of a long turn an agent says when the owner will be needed again, as a clock time with a range, and corrects it as the work goes on. The time is saved in one small file per session, so the line above the prompt and the cockpit can show it."
 requirements: []
@@ -143,3 +143,8 @@ Built and tested on 2026-12-29, committed in project-os `ff8b5ab` and not pushed
 > [!note] Answered in the bar, asked by agent:claude — 2026-12-29 (user:edwin)
 > 1. Is step 1 of the main-agent proposal built, and is it tried in a single project first? Decided: it is built for all projects and arrives with the next sync. This is faster; the accepted cost is that an error in the rule reaches every project.
 > 2. When do the return times, which work in project-os-dev and the cockpit, go to the other projects? Decided: only after the owner has restarted the cockpit, followed a job of some ten minutes there and approved what it shows. Until then nothing is copied or pushed.
+
+> [!note] Answered in the bar, asked by agent:claude — 2027-01-01 (user:edwin)
+> 1. Are the three commits that take a person's words out of the notes pushed? Decided: yes. Older commits on GitHub keep the old text.
+> 2. Are the notes of [[TASK-0238-The-Subagents-Run-On-Opus-5-6-And-Sonnet-5-6]] and the card answer in [[FEAT-0044-CI-Goes-Red-Only-For-A-Real-Failure]] rewritten and committed? Decided: yes. The drafts in `docs/reference/` stay uncommitted.
+> 3. Is the last comment in the template that names a person rewritten, and does the check for such notes reach project-os-dev? Decided: yes, after the notes in point 2. Only project-os-dev is synced.

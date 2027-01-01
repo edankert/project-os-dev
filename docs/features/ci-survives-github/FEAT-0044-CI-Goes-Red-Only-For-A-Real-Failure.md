@@ -7,7 +7,7 @@ status: doing
 phase: ""
 owner: user:edwin
 created: 2026-12-19
-updated: 2026-12-19
+updated: "2026-12-29"
 source: ["Chat, 2026-12-19, on validate-docs runs that fail on GitHub in many repos"]
 goal: "In every project-os repo, a red validate-docs run means the pushed code or its notes are broken, and the run says which of the two failed. A test that fails once and passes on a second try is named as flaky instead of turning the run red. The weekly link check fails only on a dead link in a document that is still in use."
 requirements: []
@@ -116,3 +116,8 @@ These are the readings the request most directly supports. Each can be disputed 
 - Acceptance: [[TST-0053-A-Push-Gets-A-Docs-Verdict-And-A-Tests-Verdict-And-A-Flaky-Test-Is-Named]]
 - Requirements this feature changes: [[REQ-0040-A-Push-Is-Held-Only-By-A-Real-Failure-And-Only-For-A-Set-Time]], [[REQ-0039-A-Failed-CI-Run-Reaches-The-User-Without-Asking]]
 - Template paths: `.github/workflows/validate-docs.yml`, `.github/workflows/link-check.yml`, `tools/scripts/hooks/pre-push`, `tools/scripts/run-tests.py`, `tools/instructions/TESTING.md`, `tools/instructions/TEST-RUNS.md`
+
+## Decision record
+
+> [!note] Answered in the bar, asked by agent:claude — 2026-12-29 (user:edwin)
+> Is the estimate of when the owner is needed again filed as a feature, with a first version in the project-os template? Decided: yes, it is filed and built ([[FEAT-0045-An-Agent-Says-When-It-Will-Need-You-Again]]). The agent gives a time range and keeps it current, the line above the prompt shows it, and actual times are recorded from the start. The cockpit list and learning from the history come later.
